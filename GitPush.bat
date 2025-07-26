@@ -1,26 +1,21 @@
 @echo off
 :: ==============================================
-:: Git æ™ºèƒ½ä¸Šä¼ è„šæœ¬ (Visual Studio ä¼˜åŒ–ç‰ˆ)
-:: åŠŸèƒ½ï¼šè‡ªåŠ¨æ£€æµ‹å˜æ›´ã€å¤„ç†.gitignoreã€æ¨é€ä»£ç 
+:: Git ÖÇÄÜÉÏ´«½Å±¾ (Visual Studio ÓÅ»¯°æ)
+:: ĞŞ¸´°æ£ºÒÆ³ıANSIÑÕÉ«´úÂë
 :: ==============================================
 
-:: åˆå§‹åŒ–è®¾ç½®
+:: ³õÊ¼»¯ÉèÖÃ
 setlocal enabledelayedexpansion
-chcp 65001 > nul
-set "GREEN=[32m"
-set "RED=[31m"
-set "YELLOW=[33m"
-set "RESET=[0m"
 
-:: æ£€æŸ¥æ˜¯å¦åœ¨ Git ä»“åº“
+:: ¼ì²éÊÇ·ñÔÚ Git ²Ö¿â
 call :check_git_repo || exit /b
 
-:: ä¸»èœå•
-echo %YELLOW%Git è‡ªåŠ¨åŒ–å·¥å…·%RESET%
-echo 1. æäº¤å¹¶æ¨é€æ‰€æœ‰å˜æ›´
-echo 2. ä»…æ¨é€ç°æœ‰æäº¤
-echo 3. ç”Ÿæˆ.gitignore
-set /p "choice=è¯·é€‰æ‹©æ“ä½œ (1-3): "
+:: Ö÷²Ëµ¥
+echo Git ×Ô¶¯»¯¹¤¾ß
+echo 1. Ìá½»²¢ÍÆËÍËùÓĞ±ä¸ü
+echo 2. ½öÍÆËÍÏÖÓĞÌá½»
+echo 3. Éú³É.gitignore
+set /p "choice=ÇëÑ¡Ôñ²Ù×÷ (1-3): "
 
 if "!choice!"=="1" (
     call :commit_and_push
@@ -29,36 +24,36 @@ if "!choice!"=="1" (
 ) else if "!choice!"=="3" (
     call :generate_gitignore
 ) else (
-    echo %RED%æ— æ•ˆè¾“å…¥ï¼%RESET%
+    echo ÎŞĞ§ÊäÈë£¡
     pause
     exit /b
 )
 
 exit /b
 
-:: ========== å‡½æ•°å®šä¹‰ ==========
+:: ========== º¯Êı¶¨Òå ==========
 
 :check_git_repo
 git rev-parse --is-inside-work-tree >nul 2>&1
 if errorlevel 1 (
-    echo %RED%é”™è¯¯ï¼šå½“å‰ç›®å½•ä¸æ˜¯ Git ä»“åº“ï¼%RESET%
+    echo ´íÎó£ºµ±Ç°Ä¿Â¼²»ÊÇ Git ²Ö¿â£¡
     pause
     exit /b 1
 )
 git config --get user.name >nul || (
-    echo %RED%æœªé…ç½® Git ç”¨æˆ·å%RESET%
-    set /p "username=è¯·è¾“å…¥ç”¨æˆ·å: "
+    echo Î´ÅäÖÃ Git ÓÃ»§Ãû
+    set /p "username=ÇëÊäÈëÓÃ»§Ãû: "
     git config --global user.name "!username!"
 )
 git config --get user.email >nul || (
-    echo %RED%æœªé…ç½® Git é‚®ç®±%RESET%
-    set /p "email=è¯·è¾“å…¥é‚®ç®±: "
+    echo Î´ÅäÖÃ Git ÓÊÏä
+    set /p "email=ÇëÊäÈëÓÊÏä: "
     git config --global user.email "!email!"
 )
 exit /b 0
 
 :commit_and_push
-echo %GREEN%=== æ£€æµ‹æ–‡ä»¶å˜æ›´ ===%RESET%
+echo === ¼ì²âÎÄ¼ş±ä¸ü ===
 git status -s
 
 set "has_changes=0"
@@ -66,43 +61,43 @@ git diff --quiet --exit-code || set "has_changes=1"
 git diff --cached --quiet --exit-code || set "has_changes=1"
 
 if !has_changes!==0 (
-    echo %YELLOW%æ²¡æœ‰æ£€æµ‹åˆ°æ–‡ä»¶å˜æ›´%RESET%
+    echo Ã»ÓĞ¼ì²âµ½ÎÄ¼ş±ä¸ü
     goto push_only
 )
 
 call :check_gitignore
 
-set /p "commit_msg=è¯·è¾“å…¥æäº¤ä¿¡æ¯: "
+set /p "commit_msg=ÇëÊäÈëÌá½»ĞÅÏ¢: "
 if "!commit_msg!"=="" (
-    echo %RED%æäº¤ä¿¡æ¯ä¸èƒ½ä¸ºç©ºï¼%RESET%
+    echo Ìá½»ĞÅÏ¢²»ÄÜÎª¿Õ£¡
     pause
     exit /b
 )
 
-echo %GREEN%=== æ­£åœ¨æäº¤å˜æ›´ ===%RESET%
+echo === ÕıÔÚÌá½»±ä¸ü ===
 git add .
 git commit -m "!commit_msg!"
 if errorlevel 1 (
-    echo %RED%æäº¤å¤±è´¥ï¼%RESET%
+    echo Ìá½»Ê§°Ü£¡
     pause
     exit /b
 )
 
 :push_only
-echo %GREEN%=== åŒæ­¥è¿œç¨‹ä»“åº“ ===%RESET%
+echo === Í¬²½Ô¶³Ì²Ö¿â ===
 git pull --rebase origin main
 git push origin main
 if errorlevel 1 (
-    echo %RED%æ¨é€å¤±è´¥ï¼%RESET%
+    echo ÍÆËÍÊ§°Ü£¡
     call :handle_push_error
 )
-echo %GREEN%æ“ä½œå®Œæˆï¼%RESET%
+echo ²Ù×÷Íê³É£¡
 pause
 exit /b
 
 :check_gitignore
 if not exist ".gitignore" (
-    echo %YELLOW%ç”Ÿæˆ .gitignore æ–‡ä»¶...%RESET%
+    echo Éú³É .gitignore ÎÄ¼ş...
     (
         echo # Visual Studio
         echo .vs/
@@ -123,7 +118,7 @@ if not exist ".gitignore" (
 exit /b
 
 :handle_push_error
-set /p "remote_url=è¯·è¾“å…¥è¿œç¨‹ä»“åº“URL (ç•™ç©ºä½¿ç”¨é»˜è®¤): "
+set /p "remote_url=ÇëÊäÈëÔ¶³Ì²Ö¿âURL (Áô¿ÕÊ¹ÓÃÄ¬ÈÏ): "
 if not "!remote_url!"=="" (
     git remote set-url origin "!remote_url!"
     git push -u origin main
@@ -131,10 +126,10 @@ if not "!remote_url!"=="" (
 exit /b
 
 :push_existing
-echo %GREEN%=== æ¨é€ç°æœ‰æäº¤ ===%RESET%
+echo === ÍÆËÍÏÖÓĞÌá½» ===
 git log origin/main..main --oneline
 if errorlevel 1 (
-    echo %YELLOW%æ²¡æœ‰å¾…æ¨é€çš„æäº¤%RESET%
+    echo Ã»ÓĞ´ıÍÆËÍµÄÌá½»
 ) else (
     git push origin main
 )
@@ -143,6 +138,6 @@ exit /b
 
 :generate_gitignore
 call :check_gitignore
-echo %GREEN%.gitignore å·²ç”Ÿæˆ%RESET%
+echo .gitignore ÒÑÉú³É
 pause
 exit /b
