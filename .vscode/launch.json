@@ -1,0 +1,14 @@
+{
+    "configurations": [
+      {
+        "type": "cppvsdbg",
+        "request": "launch",
+        "name": "Launch Program",
+        "program": "${workspaceFolder}/SCE-UNIVERSE/bin/SupportCardEvaluator.exe",
+        "cwd": "${workspaceFolder}/SCE-UNIVERSE/bin",
+        "stopAtEntry": false,
+        "preLaunchTask": "build",
+        "console": "externalTerminal"
+      }
+    ]
+}
