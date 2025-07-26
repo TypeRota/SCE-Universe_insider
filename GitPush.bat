@@ -1,50 +1,110 @@
 @echo off
+:: ==============================================
+:: Git æ™ºèƒ½ä¸Šä¼ è„šæœ¬ (Visual Studio ä¼˜åŒ–ç‰ˆ)
+:: åŠŸèƒ½ï¼šè‡ªåŠ¨æ£€æµ‹å˜æ›´ã€å¤„ç†.gitignoreã€æ¨é€ä»£ç 
+:: ==============================================
 
+:: åˆå§‹åŒ–è®¾ç½®
 setlocal enabledelayedexpansion
+chcp 65001 > nul
+set "GREEN=[32m"
+set "RED=[31m"
+set "YELLOW=[33m"
+set "RESET=[0m"
 
-:: ¼ì²éÊÇ·ñÔÚ Git ²Ö¿âÖĞ
+:: æ£€æŸ¥æ˜¯å¦åœ¨ Git ä»“åº“
+call :check_git_repo || exit /b
+
+:: ä¸»èœå•
+echo %YELLOW%Git è‡ªåŠ¨åŒ–å·¥å…·%RESET%
+echo 1. æäº¤å¹¶æ¨é€æ‰€æœ‰å˜æ›´
+echo 2. ä»…æ¨é€ç°æœ‰æäº¤
+echo 3. ç”Ÿæˆ.gitignore
+set /p "choice=è¯·é€‰æ‹©æ“ä½œ (1-3): "
+
+if "!choice!"=="1" (
+    call :commit_and_push
+) else if "!choice!"=="2" (
+    call :push_existing
+) else if "!choice!"=="3" (
+    call :generate_gitignore
+) else (
+    echo %RED%æ— æ•ˆè¾“å…¥ï¼%RESET%
+    pause
+    exit /b
+)
+
+exit /b
+
+:: ========== å‡½æ•°å®šä¹‰ ==========
+
+:check_git_repo
 git rev-parse --is-inside-work-tree >nul 2>&1
 if errorlevel 1 (
-    echo ´íÎó£ºµ±Ç°Ä¿Â¼²»ÊÇ Git ²Ö¿â£¡
+    echo %RED%é”™è¯¯ï¼šå½“å‰ç›®å½•ä¸æ˜¯ Git ä»“åº“ï¼%RESET%
     pause
-    exit /b
+    exit /b 1
 )
-
-:: ÉèÖÃÑÕÉ«
-set RED=[91m
-set GREEN=[92m
-set RESET=[0m
-
-:: ¼ì²é Git ÓÃ»§ĞÅÏ¢
 git config --get user.name >nul || (
-    echo %RED%Î´ÅäÖÃ Git ÓÃ»§Ãû£¡%RESET%
-    set /p "gitname=ÇëÊäÈë Git ÓÃ»§Ãû: "
-    git config --global user.name "!gitname!"
+    echo %RED%æœªé…ç½® Git ç”¨æˆ·å%RESET%
+    set /p "username=è¯·è¾“å…¥ç”¨æˆ·å: "
+    git config --global user.name "!username!"
 )
-
 git config --get user.email >nul || (
-    echo %RED%Î´ÅäÖÃ Git ÓÊÏä£¡%RESET%
-    set /p "gitemail=ÇëÊäÈë Git ÓÊÏä: "
-    git config --global user.email "!gitemail!"
+    echo %RED%æœªé…ç½® Git é‚®ç®±%RESET%
+    set /p "email=è¯·è¾“å…¥é‚®ç®±: "
+    git config --global user.email "!email!"
 )
+exit /b 0
 
-:: ÏÔÊ¾±ä¸üÎÄ¼ş
-echo %GREEN%=== ±ä¸üÎÄ¼şÁĞ±í ===%RESET%
+:commit_and_push
+echo %GREEN%=== æ£€æµ‹æ–‡ä»¶å˜æ›´ ===%RESET%
 git status -s
 
-:: ÊäÈëÌá½»ĞÅÏ¢
-set /p "commit_msg=ÇëÊäÈëÌá½»ĞÅÏ¢: "
+set "has_changes=0"
+git diff --quiet --exit-code || set "has_changes=1"
+git diff --cached --quiet --exit-code || set "has_changes=1"
+
+if !has_changes!==0 (
+    echo %YELLOW%æ²¡æœ‰æ£€æµ‹åˆ°æ–‡ä»¶å˜æ›´%RESET%
+    goto push_only
+)
+
+call :check_gitignore
+
+set /p "commit_msg=è¯·è¾“å…¥æäº¤ä¿¡æ¯: "
 if "!commit_msg!"=="" (
-    echo %RED%´íÎó£ºÌá½»ĞÅÏ¢²»ÄÜÎª¿Õ£¡%RESET%
+    echo %RED%æäº¤ä¿¡æ¯ä¸èƒ½ä¸ºç©ºï¼%RESET%
     pause
     exit /b
 )
 
-:: ×Ô¶¯Ìí¼Ó .gitignore Èç¹û²»´æÔÚ
+echo %GREEN%=== æ­£åœ¨æäº¤å˜æ›´ ===%RESET%
+git add .
+git commit -m "!commit_msg!"
+if errorlevel 1 (
+    echo %RED%æäº¤å¤±è´¥ï¼%RESET%
+    pause
+    exit /b
+)
+
+:push_only
+echo %GREEN%=== åŒæ­¥è¿œç¨‹ä»“åº“ ===%RESET%
+git pull --rebase origin main
+git push origin main
+if errorlevel 1 (
+    echo %RED%æ¨é€å¤±è´¥ï¼%RESET%
+    call :handle_push_error
+)
+echo %GREEN%æ“ä½œå®Œæˆï¼%RESET%
+pause
+exit /b
+
+:check_gitignore
 if not exist ".gitignore" (
-    echo %GREEN%´´½¨ .gitignore ÎÄ¼ş...%RESET%
+    echo %YELLOW%ç”Ÿæˆ .gitignore æ–‡ä»¶...%RESET%
     (
-        echo # Visual Studio ÁÙÊ±ÎÄ¼ş
+        echo # Visual Studio
         echo .vs/
         echo x64/
         echo Debug/
@@ -55,29 +115,34 @@ if not exist ".gitignore" (
         echo *.db
         echo *.ipch
         echo *.log
+        echo bin/
+        echo obj/
     ) > .gitignore
     git add .gitignore
 )
+exit /b
 
-:: Ö´ĞĞ Git ²Ù×÷
-echo %GREEN%=== ÕıÔÚÌá½»´úÂë... ===%RESET%
-git add .
-git commit -m "!commit_msg!"
-if errorlevel 1 (
-    echo %RED%Ìá½»Ê§°Ü£¡%RESET%
-    pause
-    exit /b
-)
-
-:: ÍÆËÍµ½Ô¶³Ì
-echo %GREEN%=== ÍÆËÍ´úÂëµ½ GitHub... ===%RESET%
-git push origin main
-if errorlevel 1 (
-    echo %RED%ÍÆËÍÊ§°Ü£¡ÊÇ·ñÉĞÎ´ÉèÖÃÔ¶³Ì²Ö¿â£¿%RESET%
-    set /p "remote_url=ÇëÊäÈëÔ¶³Ì²Ö¿âURL (Èç https://github.com/ÓÃ»§Ãû/²Ö¿âÃû.git): "
-    git remote add origin "!remote_url!"
+:handle_push_error
+set /p "remote_url=è¯·è¾“å…¥è¿œç¨‹ä»“åº“URL (ç•™ç©ºä½¿ç”¨é»˜è®¤): "
+if not "!remote_url!"=="" (
+    git remote set-url origin "!remote_url!"
     git push -u origin main
 )
+exit /b
 
-echo %GREEN%=== ²Ù×÷Íê³É£¡ ===%RESET%
+:push_existing
+echo %GREEN%=== æ¨é€ç°æœ‰æäº¤ ===%RESET%
+git log origin/main..main --oneline
+if errorlevel 1 (
+    echo %YELLOW%æ²¡æœ‰å¾…æ¨é€çš„æäº¤%RESET%
+) else (
+    git push origin main
+)
 pause
+exit /b
+
+:generate_gitignore
+call :check_gitignore
+echo %GREEN%.gitignore å·²ç”Ÿæˆ%RESET%
+pause
+exit /b
