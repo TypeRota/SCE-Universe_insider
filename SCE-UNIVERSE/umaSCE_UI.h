@@ -2,17 +2,17 @@
 #include"umaSCE_Main.h"
 #include <string>
 #include<list>
+#include <fmt/core.h>
+#include <fmt/color.h>
 
 namespace umaSCE_main::umaSCE_ui {
 namespace color {
-	constexpr unsigned short DEFAULT = 0;
-	constexpr unsigned short RED = 1;
-	constexpr unsigned short GREEN = 2;
-	constexpr unsigned short BLUE = 3;
-	constexpr unsigned short YELLOW = 4;
-	constexpr unsigned short PURPLE = 5;
-	constexpr unsigned short CYAN = 6;
-	constexpr unsigned short GRAY = 7;
+	constexpr fmt::rgb DEFAULT = fmt::rgb(253, 254, 255);
+	constexpr fmt::rgb RED = fmt::rgb(255, 107, 107);
+	constexpr fmt::rgb GREEN = fmt::rgb(83, 199, 26);
+	constexpr fmt::rgb BLUE = fmt::rgb(0,228,255);
+	constexpr fmt::rgb YELLOW = fmt::rgb(250, 173, 20);
+	constexpr fmt::rgb GRAY = fmt::rgb(127, 132, 138);
 }
 namespace type
 {
@@ -20,6 +20,7 @@ namespace type
 	constexpr unsigned short HINT = 1;
 	constexpr unsigned short TITLE = 2;
 	constexpr unsigned short LIST = 3;
+	constexpr unsigned short NEWLINE = 4;
 }
 class umaSCE_UI
 {
@@ -31,6 +32,7 @@ private:
 		* 1-提示
 		* 2-标题
 		* 3-链表
+		* 4-换行
 		*/
 		unsigned short type = 0;
 		std::string textContent = "";
@@ -44,32 +46,29 @@ private:
 		* 6-青色
 		* 7-灰色
 		*/
-		unsigned short color = 0;
+		fmt::v11::rgb color = color::DEFAULT;
 	};
 	std::list<Tiles> article{};
+	void post(const std::string& textContent, const fmt::v11::rgb& color);
 	bool build();
 public:
 	struct ListItem
 	{
-		std::string textContent = "";
-		unsigned short color = 0;
+		std::string textContent ;
+		fmt::v11::rgb color;
 	};
 
-	void insertTitle(const std::string& textContent, unsigned short color = 0);
-	void insertText(const std::string& textContent, unsigned short color = 0);
-	void insertHint(const std::string& textContent, unsigned short color = 0);
+	void insertTitle(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
+	void insertText(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
+	void insertHint(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
 
 	template<typename...args>
-	//{std::string textContent, unsigned short color}
-	void insertList(args&&...arg);
-
+	void insertList(std::initializer_list<ListItem> items) {
+		for (const auto& item : items) {
+			article.push_back(Tiles{ type::LIST, item.textContent, item.color });
+		}
+	}
 	bool run();
 };
-template<typename ...args>
-//ui.insertList(umaSCE_ui::ListItem{"Hello",umaSCE_ui::color::RED},umaSCE_ui::ListItem{"Umamusume",umaSCE_ui::color::DEFAULT});
-void umaSCE_UI::insertList(args && ...arg)
-{
-	(article.push_back({ type::LIST, args.textContent, args.color }), ...);
-}
 }
 

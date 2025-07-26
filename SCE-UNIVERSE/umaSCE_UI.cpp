@@ -2,6 +2,11 @@
 #include <iostream>
 #include<fmt/core.h>
 
+void umaSCE_main::umaSCE_ui::umaSCE_UI::post(const std::string& textContent, const fmt::v11::rgb& color)
+{
+	fmt::print(fmt::fg(color), "{}", textContent);
+}
+
 bool umaSCE_main::umaSCE_ui::umaSCE_UI::build()
 {
 	//规则：
@@ -17,43 +22,49 @@ bool umaSCE_main::umaSCE_ui::umaSCE_UI::build()
 		{
 			if(it->type == type::TITLE)
 			{
-				//插入分割线
+				it = article.insert(std::next(it), { type::NEWLINE, "" });
 				it = article.insert(std::next(it), {type::TEXT, std::string(it->textContent.size(), '-')});
-				it->color = it->color; //保持标题颜色
-				++it; //跳过分割线
+				++it;
 			}
 			else if(it->type == type::LIST)
 			{
-				//列表项前缀
 				static char listPrefix = 'a';
-				it->textContent = std::string(1, listPrefix++) + ". " + it->textContent; //添加前缀
-				it->color = color::DEFAULT; //列表项颜色设为默认颜色
-				++it; //移动到下一个元素
+				it->textContent = std::string(1, listPrefix++) + ". " + it->textContent;
+				it = article.insert(std::next(it), { type::NEWLINE, "" });
+				++it;
 			}
 			else if(it->type == type::HINT)
 			{
-				if (it->color == color::RED)
+				if (it->color.r == 255)
 				{
 					it->textContent = "×" + it->textContent + "×"; //错误提示
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
 				}
-				else if (it->color == color::YELLOW)
+				else if (it->color.r == 255)
 				{
 					it->textContent = "!" + it->textContent + "!"; //警告提示
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
 				}
-				else if (it->color == color::GREEN)
-				{
+				else if (it->color.r == 83)
+	 			{
 					it->textContent = "-" + it->textContent + "-"; //消息提示
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
 				}
 				else
 				{
 					it->textContent = "+" + it->textContent + "+"; //其他提示
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
 				}
-				++it; //移动到下一个元素
+				++it;
 			}
 			else if(it->type == type::TEXT)
 			{
-				//文本内容不变
-				++it; //移动到下一个元素
+				it = article.insert(it, { type::NEWLINE, "" });
+				++it;
+			}
+			else if(it->type == type::NEWLINE)
+			{
+				++it;
 			}
 			else
 			{
@@ -68,17 +79,17 @@ bool umaSCE_main::umaSCE_ui::umaSCE_UI::build()
 	return true;
 }
 
-void umaSCE_main::umaSCE_ui::umaSCE_UI::insertTitle(const std::string& textContent, unsigned short color)
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertTitle(const std::string& textContent, fmt::v11::rgb color)
 {
 	article.push_back({type::TITLE,textContent,color});
 }
 
-void umaSCE_main::umaSCE_ui::umaSCE_UI::insertText(const std::string& textContent, unsigned short color)
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertText(const std::string& textContent, fmt::v11::rgb color)
 {
 	article.push_back({ type::TEXT, textContent, color });
 }
 
-void umaSCE_main::umaSCE_ui::umaSCE_UI::insertHint(const std::string& textContent, unsigned short color)
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertHint(const std::string& textContent, fmt::v11::rgb color)
 {
 	article.push_back({ type::HINT, textContent, color });
 }
@@ -91,17 +102,23 @@ bool umaSCE_main::umaSCE_ui::umaSCE_UI::run()
 	}
 	for (const auto& it : article)
 	{
-		switch (it.color)
-		{
-		case color::DEFAULT:
-		default:
-			break;
-		}
-
 		switch (it.type)
 		{
 		case type::TITLE:
-			std::cout << it.textContent << std::endl;
+			post(it.textContent,it.color);
+			break;
+		case type::TEXT:
+			post(it.textContent, it.color);
+			break;
+		case type::HINT:
+			post(it.textContent, it.color);
+			break;
+		case type::LIST:
+			post(it.textContent, it.color);
+			break;
+		case type::NEWLINE:
+			std::cout << std::endl;
+			break;
 		default:
 			break;
 		}
