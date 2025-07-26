@@ -39,3 +39,15 @@
 
 # debug information files
 *.dwo
+
+# Visual Studio 临时文件
+.vs/
+x64/
+Debug/
+Release/
+*.suo
+*.user
+*.vcxproj.user
+*.db
+*.ipch
+*.log
