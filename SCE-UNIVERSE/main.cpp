@@ -1,10 +1,8 @@
-#include<iostream>
+﻿#include<iostream>
 #include "umaSCE_Main.h"
-
+#include<fmt/core.h>
+#include <fmt/color.h>
 int main()
 {
-	umaSCE_main::umaSCE_Main sce1;
-	system("pause");
-	sce1.destory();
 	system("pause");
 }

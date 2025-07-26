@@ -1,13 +1,13 @@
-#include "umaSCE_Main.h"
+﻿#include "umaSCE_Main.h"
 #include <iostream>
 using namespace umaSCE_main;
 
-bool umaSCE_main::umaSCE_Main::getAttributes(const Basic& basic, const Rate& bonuses, const Unique& unique, const Bonus& bonus)
+bool umaSCE_main::umaSCE_Main::getAttributes(const Basic& basic, const Rate& rate, const Unique& unique, const Bonus& bonus)
 {
 	try
 	{
 		_basic = basic;
-		_rate = bonuses;
+		_rate = rate;
 		_unique = unique;
 		_bonus = bonus;
 	}
@@ -17,6 +17,14 @@ bool umaSCE_main::umaSCE_Main::getAttributes(const Basic& basic, const Rate& bon
 		return false;
 	}
 	return true;
+}
+
+void umaSCE_main::umaSCE_Main::pushAttributes(Basic& basic,Rate& rate,Unique& unique,Bonus& bonus) const noexcept
+{
+	basic = _basic;
+	rate = _rate;
+	unique = _unique;
+	bonus = _bonus;
 }
 
 void umaSCE_main::umaSCE_Main::destory() noexcept
@@ -31,7 +39,7 @@ bool umaSCE_main::umaSCE_Main::checked() const
 {
 	if (_basic.type > 4)
 	{
-		throw("δ֪��typeֵ");
+		throw("未知的type值");
 	}
 	return true;
 }
@@ -45,7 +53,7 @@ void umaSCE_main::umaSCE_Main::evalV1() noexcept
 		(_rate.traningEffect + _unique.traningEffect) * 0.01f;
 }
 
-void umaSCE_main::umaSCE_Main::pullEvalV1(float& friendshipRate, float& nonSpecialtyRate) noexcept
+void umaSCE_main::umaSCE_Main::pullEvalV1(float& friendshipRate, float& nonSpecialtyRate)  noexcept
 {
 	evalV1();
 	friendshipRate = _ept.friendshipRate;
@@ -73,7 +81,7 @@ void umaSCE_main::umaSCE_Main::evalV2()
 		bonus = _bonus.wit;
 		break;
 	default:
-		throw("δ֪��typeֵ");
+		throw("未知的type值");
 		return;
 	}
 	evalV1();
@@ -110,7 +118,7 @@ void umaSCE_main::umaSCE_Main::evalV3()
 		bonus = _bonus.wit;
 		break;
 	default:
-		throw("δ֪��typeֵ");
+		throw("未知的type值");
 		return;
 	}
 	evalV2();
@@ -132,11 +140,11 @@ void umaSCE_main::umaSCE_Main::pullEvalV3(float& specialtyRate, float& unspecial
 void umaSCE_main::umaSCE_Main::evalV4()
 {
 	evalV2();
-	//ʧЧ��
+	//失效率
 	float failureRate = ((80.0f - _rate.initalFriendship) / 5.0f) / 72.0f;
 	float failureSpecialtyRate = failureRate * _ept.specialtyRate;
 	float failureUnspecialtyRate = failureRate * _ept.unspecialtyRate;
-	//��Ч��
+	//有效率
 	float successSpecialtyRate = _ept.specialtyRate - failureSpecialtyRate;
 	float successUnspecialtyRate = _ept.unspecialtyRate - failureUnspecialtyRate;
 
@@ -163,7 +171,7 @@ void umaSCE_main::umaSCE_Main::evalV4()
 		_ept.v4fold = (static_cast<int>(_ept.unspecialtyRate * (4 * _ept.nonSpecialtyRate * (_bonus.speed + _bonus.power + _bonus.guts + _bonus.stamina)) - 4.0f * _ept.unspecialtyRate) * 10000);
 		break;
 	default:
-		throw("δ֪��typeֵ");
+		throw("未知的type值");
 		break;
 	}
 }

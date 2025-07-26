@@ -1,10 +1,10 @@
-#pragma once
+ï»¿#pragma once
 ///////////////////////////////////
-// tools.h   SCE¹¦ÄÜºËĞÄ         //
-// 1.×ÊÔ´¹ÜÀí                    //
+// tools.h   SCEåŠŸèƒ½æ ¸å¿ƒ         //
+// 1.èµ„æºç®¡ç†                    //
 // 2.debug                       //
-// 3.´íÎó´¦Àí                    //
-// 4.³õÊ¼»¯                      //
+// 3.é”™è¯¯å¤„ç†                    //
+// 4.åˆå§‹åŒ–                      //
 ///////////////////////////////////
 // Developer:xingguangcuican6666 //
 ///////////////////////////////////
@@ -31,7 +31,7 @@ using json = nlohmann::json;
 extern UmaSCE_Main uma1;
 //UmaSCE_Main runtime;
 
-// ×ÊÔ´¶ÁĞ´
+// èµ„æºè¯»å†™
 
 #define ism ifstream
 #define osm ofstream
@@ -56,10 +56,10 @@ public:
         if(type=="RE"){
             string option;
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºÖ§Ô®¿¨´æ´¢ÎÄ¼ş¶ÁÈ¡Ê§°Ü£¡",1);
-            ui.print_option("ÖØĞÂÉú³É¸ÃÎÄ¼ş²¢¸²¸ÇÎÄ¼şÄÚÈİ","001",0,3,4,false,(char)32);
-            ui.print_text("(´ËÑ¡Ïî»áÖØÖÃÄã¶ÔÓ¦µÄÖ§Ô®¿¨±£´æ¼ÇÂ¼£¬Çë½÷É÷Ñ¡Ôñ)",2);
-            ui.print_option("·µ»Ø","002");
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šæ”¯æ´å¡å­˜å‚¨æ–‡ä»¶è¯»å–å¤±è´¥ï¼",1);
+            ui.print_option("é‡æ–°ç”Ÿæˆè¯¥æ–‡ä»¶å¹¶è¦†ç›–æ–‡ä»¶å†…å®¹","001",0,3,4,false,(char)32);
+            ui.print_text("(æ­¤é€‰é¡¹ä¼šé‡ç½®ä½ å¯¹åº”çš„æ”¯æ´å¡ä¿å­˜è®°å½•ï¼Œè¯·è°¨æ…é€‰æ‹©)",2);
+            ui.print_option("è¿”å›","002");
             ui.print_input();
             cin >> option;
             if(option=="001"){
@@ -74,29 +74,29 @@ public:
                 return;
             }
             else{
-                ui.print_tip("ÊäÈë´íÎó£¡",1);
+                ui.print_tip("è¾“å…¥é”™è¯¯ï¼",1);
                 //string a;
                 _pause();
-                ui.print_text("Çë°´ÈÎÒâ¼ü¼ÌĞø...");
+                ui.print_text("è¯·æŒ‰ä»»æ„é”®ç»§ç»­...");
                 //cin >> a;
                 sce_error("RE",resname,runtime);
             }
         };
         if(type=="NF"){
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºÖ§Ô®¿¨´æ´¢ÎÄ¼ş²»´æÔÚ£¡",1);
-            ui.print_text("Çë¼ì²éÎÄ¼şÊÇ·ñ´æÔÚ£¬»òÕßÊÇ·ñ±»ÒÆ¶¯¡£",2);
-            ui.print_text("Äã¿ÉÒÔÊÖ¶¯É¾³ı¸ÃÎÄ¼ş£¬SCE»á×Ô¶¯ÖØ½¨¡£",2,false);
-            ui.print_text("[×¢Òâ£º´Ë²Ù×÷Ê®·ÖÎ£ÏÕ£¬Äã»á¶ªÊ§Äã±£´æµÄÖ§Ô®¿¨Êı¾İ£¬Çë½÷É÷²Ù×÷£¡]",1);
-            ui.print_text("°´ÈÎÒâ¼ü·µ»Ø¡£",4);
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šæ”¯æ´å¡å­˜å‚¨æ–‡ä»¶ä¸å­˜åœ¨ï¼",1);
+            ui.print_text("è¯·æ£€æŸ¥æ–‡ä»¶æ˜¯å¦å­˜åœ¨ï¼Œæˆ–è€…æ˜¯å¦è¢«ç§»åŠ¨ã€‚",2);
+            ui.print_text("ä½ å¯ä»¥æ‰‹åŠ¨åˆ é™¤è¯¥æ–‡ä»¶ï¼ŒSCEä¼šè‡ªåŠ¨é‡å»ºã€‚",2,false);
+            ui.print_text("[æ³¨æ„ï¼šæ­¤æ“ä½œååˆ†å±é™©ï¼Œä½ ä¼šä¸¢å¤±ä½ ä¿å­˜çš„æ”¯æ´å¡æ•°æ®ï¼Œè¯·è°¨æ…æ“ä½œï¼]",1);
+            ui.print_text("æŒ‰ä»»æ„é”®è¿”å›ã€‚",4);
             _pause();
             return;
         };
         if(type=="WE"){
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºÖ§Ô®¿¨´æ´¢ÎÄ¼şÎŞ·¨Ğ´Èë£¡",1);
-            ui.print_text("Çë¼ì²éAssetsÎÄ¼ş¼ĞÊÇ·ñ´æÔÚ");
-            ui.print_text("°´ÈÎÒâ¼ü·µ»Ø¡£",4);
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šæ”¯æ´å¡å­˜å‚¨æ–‡ä»¶æ— æ³•å†™å…¥ï¼",1);
+            ui.print_text("è¯·æ£€æŸ¥Assetsæ–‡ä»¶å¤¹æ˜¯å¦å­˜åœ¨");
+            ui.print_text("æŒ‰ä»»æ„é”®è¿”å›ã€‚",4);
             _pause();
             return;
         }
@@ -146,8 +146,8 @@ class model {
         ifstream i(modelname);
         if(!i){
             ui.cls();
-            ui.print_text("¡Á ·¢Éú´íÎó£º ",1,0);
-            ui.print_text(modelname+" Ä£ĞÍÎÄ¼ş²»´æÔÚ£¡ ¡Á",1,1);
+            ui.print_text("Ã— å‘ç”Ÿé”™è¯¯ï¼š ",1,0);
+            ui.print_text(modelname+" æ¨¡å‹æ–‡ä»¶ä¸å­˜åœ¨ï¼ Ã—",1,1);
             return 1;
         };
         char temp_char;int line = 1; int column = 1; int column_important = 1;
@@ -168,7 +168,7 @@ class model {
                         column_important=column+1;
                         at_catch=0;
 
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","ÎŞĞ§ÉùÃ÷");
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æ— æ•ˆå£°æ˜");
                         ui.print_text("UmaSCE_Build ECheckPoint:0x0001",4,1);
                     }
                     else if(temp_word=="name"){
@@ -177,7 +177,7 @@ class model {
                         error_line_in=temp_line;
                         column_important=column+1;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
                         ui.print_text("UmaSCE_Build ECheckPoint:0x0002",4,1);
 
                     }
@@ -187,7 +187,7 @@ class model {
                         error_line_in=temp_line;
                         column_important=column+1;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
                         ui.print_text("UmaSCE_Build ECheckPoint:0x0003",4,1);
 
                     }
@@ -198,12 +198,12 @@ class model {
                     {
                         //error_line_in=temp_line;
                         //at_catch=0;
-                        //detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
+                        //detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
                         error_line=line;
                         error_column=column;
                         error_line_in=temp_line;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column+1,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
+                        detail_print(modelname,error_line,error_column+2,column+1,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
                         ui.print_text("UmaSCE_Build ECheckPoint:0x0004",4,1);
                         at_import=0;
                     }
@@ -213,14 +213,14 @@ class model {
                     at_import=0;
                     found_error=1;
                     error_line=line;
-                    error_show="Ì«¶àµÄ²ÎÊı£¬Ö»½ÓÊÜÒ»¸ö²ÎÊı£¬µ«ÊÇÕÒµ½ÁËÁ½¸ö";
+                    error_show="å¤ªå¤šçš„å‚æ•°ï¼Œåªæ¥å—ä¸€ä¸ªå‚æ•°ï¼Œä½†æ˜¯æ‰¾åˆ°äº†ä¸¤ä¸ª";
                 } else if(at_import && !found_error){
                     if(temp_word!="base_val"){
                         column_important=column_important+1;
                         error_column=column;
                         error_line=line;
                         error_line_in=temp_line;
-                        error_show="Î´ÕÒµ½×ÓÄ£¿é";
+                        error_show="æœªæ‰¾åˆ°å­æ¨¡å—";
                         found_error=1;
                         at_import=0;
                     }
@@ -281,7 +281,7 @@ class model {
                 if(error_show=="")
                 {
                     error_line_in=temp_line;
-                    detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","ÎŞĞ§ÉùÃ÷");
+                    detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","æ— æ•ˆå£°æ˜");
                     found_error=0;
                     ui.print_text("UmaSCE_Build ECheckPoint:0x0005",4,1);
 
@@ -320,7 +320,7 @@ class model {
     };
     void load_base(string name){
         if(name=="base_val"){
-            //ÇëÇóÓÃ»§ÊäÈëÖµ
+            //è¯·æ±‚ç”¨æˆ·è¾“å…¥å€¼
         }
     }
   private:
@@ -337,9 +337,9 @@ class model {
     {
         int x_show=0;
         if(errortype=="E"){
-            ui.print_text("¡Á ÔÚ¼ÓÔØÄ£ĞÍ"+modelname+"Ê±·¢Éú´íÎó£º",1,0);
-            ui.print_text(show+" ¡Á",1,1);
-            ui.print_text("´íÎó¿ÉÄÜ·¢ÉúÔÚ"+modelname+":("+to_string(line)+","+to_string(column_important)+")",4,1);
+            ui.print_text("Ã— åœ¨åŠ è½½æ¨¡å‹"+modelname+"æ—¶å‘ç”Ÿé”™è¯¯ï¼š",1,0);
+            ui.print_text(show+" Ã—",1,1);
+            ui.print_text("é”™è¯¯å¯èƒ½å‘ç”Ÿåœ¨"+modelname+":("+to_string(line)+","+to_string(column_important)+")",4,1);
         }
 
         string line_temp=to_string(line);
@@ -380,23 +380,23 @@ class model {
           x_show++;
         };
         ui.print_text("(here)",2,1);
-        ui.print_text("<µÈ´ıÆäËû¹¤×÷Íê³É>",4);
+        ui.print_text("<ç­‰å¾…å…¶ä»–å·¥ä½œå®Œæˆ>",4);
     }
   
 
 };
 
-//ÉèÖÃ¶ÁĞ´
+//è®¾ç½®è¯»å†™
 class setting_rw {
 public:
     void sce_error(string type,SCE_Setting_Struct runtime){
         if(type=="RE"){
             string option;
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºSCEÉèÖÃÎÄ¼ş¶ÁÈ¡Ê§°Ü£¡",1);
-            ui.print_option("ÖØĞÂÉú³É¸ÃÎÄ¼ş²¢¸²¸ÇÎÄ¼şÄÚÈİ","001",0,3,4,false,(char)32);
-            ui.print_text("(´ËÑ¡Ïî»áÖØÖÃÄãµÄÉèÖÃ£¬Çë½÷É÷Ñ¡Ôñ)",2);
-            ui.print_option("·µ»Ø","002");
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šSCEè®¾ç½®æ–‡ä»¶è¯»å–å¤±è´¥ï¼",1);
+            ui.print_option("é‡æ–°ç”Ÿæˆè¯¥æ–‡ä»¶å¹¶è¦†ç›–æ–‡ä»¶å†…å®¹","001",0,3,4,false,(char)32);
+            ui.print_text("(æ­¤é€‰é¡¹ä¼šé‡ç½®ä½ çš„è®¾ç½®ï¼Œè¯·è°¨æ…é€‰æ‹©)",2);
+            ui.print_option("è¿”å›","002");
             ui.print_input();
             cin >> option;
             if(option=="001"){
@@ -416,29 +416,29 @@ public:
                 return;
             }
             else{
-                ui.print_tip("ÊäÈë´íÎó£¡",1);
+                ui.print_tip("è¾“å…¥é”™è¯¯ï¼",1);
                 //string a;
                 _pause();
-                ui.print_text("Çë°´ÈÎÒâ¼ü¼ÌĞø...");
+                ui.print_text("è¯·æŒ‰ä»»æ„é”®ç»§ç»­...");
                 //cin >> a;
                 sce_error("RE",runtime);
             }
         };
         if(type=="NF"){
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºSCEÉèÖÃÎÄ¼ş²»´æÔÚ£¡",1);
-            ui.print_text("Çë¼ì²éÎÄ¼şÊÇ·ñ´æÔÚ£¬»òÕßÊÇ·ñ±»ÒÆ¶¯¡£",2);
-            ui.print_text("Äã¿ÉÒÔÊÖ¶¯É¾³ı¸ÃÎÄ¼ş£¬SCE»á×Ô¶¯ÖØ½¨¡£",2,false);
-            ui.print_text("[×¢Òâ£º´Ë²Ù×÷Ê®·ÖÎ£ÏÕ£¬Äã»á¶ªÊ§Äã±£´æµÄÖ§Ô®¿¨Êı¾İ£¬Çë½÷É÷²Ù×÷£¡]",1);
-            ui.print_text("°´ÈÎÒâ¼ü·µ»Ø¡£",4);
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šSCEè®¾ç½®æ–‡ä»¶ä¸å­˜åœ¨ï¼",1);
+            ui.print_text("è¯·æ£€æŸ¥æ–‡ä»¶æ˜¯å¦å­˜åœ¨ï¼Œæˆ–è€…æ˜¯å¦è¢«ç§»åŠ¨ã€‚",2);
+            ui.print_text("ä½ å¯ä»¥æ‰‹åŠ¨åˆ é™¤è¯¥æ–‡ä»¶ï¼ŒSCEä¼šè‡ªåŠ¨é‡å»ºã€‚",2,false);
+            ui.print_text("[æ³¨æ„ï¼šæ­¤æ“ä½œååˆ†å±é™©ï¼Œä½ ä¼šä¸¢å¤±ä½ ä¿å­˜çš„æ”¯æ´å¡æ•°æ®ï¼Œè¯·è°¨æ…æ“ä½œï¼]",1);
+            ui.print_text("æŒ‰ä»»æ„é”®è¿”å›ã€‚",4);
             _pause();
             return;
         };
         if(type=="WE"){
             system(CLS);
-            ui.print_tip("·¢Éú´íÎó£ºSCEÉèÖÃÎÄ¼şÎŞ·¨Ğ´Èë£¡",1);
-            ui.print_text("Çë¼ì²éAssetsÎÄ¼ş¼ĞÊÇ·ñ´æÔÚ");
-            ui.print_text("°´ÈÎÒâ¼ü·µ»Ø¡£",4);
+            ui.print_tip("å‘ç”Ÿé”™è¯¯ï¼šSCEè®¾ç½®æ–‡ä»¶æ— æ³•å†™å…¥ï¼",1);
+            ui.print_text("è¯·æ£€æŸ¥Assetsæ–‡ä»¶å¤¹æ˜¯å¦å­˜åœ¨");
+            ui.print_text("æŒ‰ä»»æ„é”®è¿”å›ã€‚",4);
             _pause();
             return;
         }
@@ -488,15 +488,15 @@ map <int, string> modname;
 class debug :public UmaSCE_Main {
 protected:
     void create_modlist() {
-        //ÉèÖÃmodÎ¨Ò»id
+        //è®¾ç½®modå”¯ä¸€id
         modlist_json["SCEsh"] = {
             {"x",0},
             {"y",0}
 		}; modname[0] = "SCEsh";
-		//·ÂÕÕÉÏ·½¸ñÊ½Ìí¼Ómod
-		//½áÊømodid×¢²á
+		//ä»¿ç…§ä¸Šæ–¹æ ¼å¼æ·»åŠ mod
+		//ç»“æŸmodidæ³¨å†Œ
 		modname[1] = "end";
-        //mod×¢²á
+        //modæ³¨å†Œ
         int x = 0;
         for (x = 0; x < 999; x++) {
             if (modname[x] == "end") {
@@ -520,19 +520,19 @@ protected:
             o << "loadmod" << modname << "error!" << endl;
             o.close();
         };
-		//mod¼ÓÔØ
+		//modåŠ è½½
         if (x == 0 && y == 0) {
             ;
         };
 	};
 private:
-    //SCEshÊµÏÖ
+    //SCEshå®ç°
     int is_firstload_SCEsh = 0; 
     bool is_root = 0;
     void SCEsh() {
         if (is_firstload_SCEsh == 0) {
-            cout << "SCEshell [°æ±¾ V5.0B8]\n(c) SCEshell¡£±£ÁôËùÓĞÈ¨Àû¡£\n";
-            cout << "\033[33m¾¯¸æ£º±¾ShellÃ»ÓĞÈÎºÎinput´íÎó´¦Àí£¬½ö¹©¿ª·¢ÕßÊ¹ÓÃ£¡\033["
+            cout << "SCEshell [ç‰ˆæœ¬ V5.0B8]\n(c) SCEshellã€‚ä¿ç•™æ‰€æœ‰æƒåˆ©ã€‚\n";
+            cout << "\033[33mè­¦å‘Šï¼šæœ¬Shellæ²¡æœ‰ä»»ä½•inputé”™è¯¯å¤„ç†ï¼Œä»…ä¾›å¼€å‘è€…ä½¿ç”¨ï¼\033["
                 "0m\n";
             is_firstload_SCEsh = 1;
         };

@@ -1,45 +1,45 @@
-#pragma once
+ï»¿#pragma once
 #include <string>
 namespace umaSCE_main 
 {
 class umaSCE_Main
 {
-private:
-	//ÌØÊâÊôĞÔ
+public:
+	//ç‰¹æ®Šå±æ€§
 	struct Basic
 	{
 		std::string name = "";
 		short type = 0;
-	} _basic{};
-	//»ù´¡ÊôĞÔ
+	};
+	//åŸºç¡€å±æ€§
 	struct Rate
 	{
-		//ÓÑÇé¼Ó³É
+		//å‹æƒ…åŠ æˆ
 		unsigned short friendshipBonus = 0;
-		//¸É¾¢¼Ó³É
+		//å¹²åŠ²åŠ æˆ
 		unsigned short moodEffect = 0;
-		//ÑµÁ·¼Ó³É
+		//è®­ç»ƒåŠ æˆ
 		unsigned short traningEffect = 0;
-		//³õÆÚî¿°í
+		//åˆæœŸç¾ç»Š
 		unsigned short initalFriendship = 0;
-		//µÃÒâÂÊ
+		//å¾—æ„ç‡
 		unsigned short specialtyPriority = 0;
-	} _rate{};
-	//¹ÌÓĞÊôĞÔ
+	};
+	//å›ºæœ‰å±æ€§
 	struct Unique
 	{
-		//ÓÑÇé¼Ó³É
+		//å‹æƒ…åŠ æˆ
 		unsigned short friendshipBonus = 0;
-		//¸É¾¢¼Ó³É
+		//å¹²åŠ²åŠ æˆ
 		unsigned short moodEffect = 0;
-		//ÑµÁ·¼Ó³É
+		//è®­ç»ƒåŠ æˆ
 		unsigned short traningEffect = 0;
-		//³õÆÚî¿°í
+		//åˆæœŸç¾ç»Š
 		unsigned short initalFriendship = 0;
-		//µÃÒâÂÊ
+		//å¾—æ„ç‡
 		unsigned short specialtyPriority = 0;
-	} _unique{};
-	//ÊôĞÔ¼Ó³É
+	};
+	//å±æ€§åŠ æˆ
 	struct Bonus
 	{
 		struct
@@ -51,54 +51,56 @@ private:
 			unsigned short wit = 0;
 			unsigned short sp = 0;
 		};
-	} _bonus{};
-	//·ÖÊı
+	};
+	//åˆ†æ•°
 	struct Ept
 	{
-		//»ù´¡ÓÑÇé¼Ó³É£¨v1£©
+		//åŸºç¡€å‹æƒ…åŠ æˆï¼ˆv1ï¼‰
 		float friendshipRate = 0.0f;
-		//¹ä½Ö¼Ó³É£¨v1£©
+		//é€›è¡—åŠ æˆï¼ˆv1ï¼‰
 		float nonSpecialtyRate = 0.0f;
-		//×ÜÓÑÇé¼Ó³É£¨v2£©£¨°üº¬ÊôĞÔ¼Ó³É£©
+		//æ€»å‹æƒ…åŠ æˆï¼ˆv2ï¼‰ï¼ˆåŒ…å«å±æ€§åŠ æˆï¼‰
 		float allFriendshipRate = 0.0f;
-		//×Ü¹ä½Ö¼Ó³É£¨v2£©
+		//æ€»é€›è¡—åŠ æˆï¼ˆv2ï¼‰
 		float allNonSpecialtyRate = 0.0f;
-		//»ù´¡SP¼Ó³É£¨v2£©²»°üº¬ÓÑÇé¼Ó³É£¬½ö¼ÆËãÁËµ¥¸ö¹ä½ÖÑµÁ·£©
+		//åŸºç¡€SPåŠ æˆï¼ˆv2ï¼‰ä¸åŒ…å«å‹æƒ…åŠ æˆï¼Œä»…è®¡ç®—äº†å•ä¸ªé€›è¡—è®­ç»ƒï¼‰
 		float nonSpecialtySpRate = 0.0f;
-		//ÓÑÇéÑµÁ·SP¼Ó³É£¨v2£©
+		//å‹æƒ…è®­ç»ƒSPåŠ æˆï¼ˆv2ï¼‰
 		float specialtySpRate = 0.0f;
 
-		//ÕæÊµµÃÒâÑµÁ·ÂÊ£¨v3£©
+		//çœŸå®å¾—æ„è®­ç»ƒç‡ï¼ˆv3ï¼‰
 		float specialtyRate = 0.0f;
-		//¹ä½ÖÑµÁ·ÂÊ£¨v3£©
+		//é€›è¡—è®­ç»ƒç‡ï¼ˆv3ï¼‰
 		float unspecialtyRate = 0.0f;
-		//ÌÓÑµÂÊ£¨v3£©
+		//é€ƒè®­ç‡ï¼ˆv3ï¼‰
 		float nonTrainingRate = 0.0f;
 
 		int v3 = 0;
 		int v4main = 0;
 		int v4fold = 0;
 		int v4sp = 0;
-	} _ept{};
+	};
 
-public:
-	//¹¹Ôìº¯Êı
+	//æ„é€ å‡½æ•°
 	umaSCE_Main() = default;
-	//Îö¹¹º¯Êı
+	//ææ„å‡½æ•°
 	~umaSCE_Main() = default;
-	//¸´ÖÆ¹¹Ôìº¯Êı
+	//å¤åˆ¶æ„é€ å‡½æ•°
 	umaSCE_Main(const umaSCE_Main& other) = default;
 	umaSCE_Main& operator=(const umaSCE_Main& other) = default;
-	//ÒÆ¶¯¹¹Ôìº¯Êı
+	//ç§»åŠ¨æ„é€ å‡½æ•°
 	umaSCE_Main(umaSCE_Main&& other) noexcept = default;
 
-	//»ñÈ¡»ù´¡ÊôĞÔ
-	bool getAttributes(const Basic& basic, const Rate& bonuses, const Unique& unique, const Bonus& bonus);
-	//ÊÍ·ÅÊôĞÔ
+	//è·å–åŸºç¡€å±æ€§
+	bool getAttributes(const Basic& basic, const Rate& rate, const Unique& unique, const Bonus& bonus);
+	//è¿”å›ç±»çš„å€¼
+	void pushAttributes(Basic& basic,Rate& rate,Unique& unique,Bonus& bonus) const noexcept;
+
+	//é‡Šæ”¾å±æ€§
 	void destory() noexcept;
-	//¼ì²éÀàÊÇ·ñÓĞÒâÍâµÄÖµ
+	//æ£€æŸ¥ç±»æ˜¯å¦æœ‰æ„å¤–çš„å€¼
 	[[nodiscard]] bool checked() const;
-	//¼ÆËã
+	//è®¡ç®—
 	void evalV1() noexcept;
 	void pullEvalV1(float& friendshipRate,float& nonSpecialtyRate) noexcept;
 	void evalV2();
@@ -107,5 +109,13 @@ public:
 	void pullEvalV3(float& specialtyRate, float& unspecialtyRate, float& nonTrainingRate);
 	void evalV4();
 	void pullEvalV4(int& v4main, int& v4fold, int& v4sp);
+
+
+private:
+		Basic _basic;
+		Rate _rate;
+		Unique _unique;
+		Bonus _bonus;
+		Ept _ept;
 };
 }

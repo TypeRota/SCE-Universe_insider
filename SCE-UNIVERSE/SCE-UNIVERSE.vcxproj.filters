@@ -21,9 +21,15 @@
     <ClCompile Include="umaSCE_Main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="umaSCE_UI.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="umaSCE_Main.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_UI.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

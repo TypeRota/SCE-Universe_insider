@@ -51,3 +51,6 @@ Release/
 *.db
 *.ipch
 *.log
+
+#vcpkg
+vcpkg/
