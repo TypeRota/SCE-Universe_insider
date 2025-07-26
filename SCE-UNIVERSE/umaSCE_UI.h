@@ -21,6 +21,7 @@ namespace type
 	constexpr unsigned short TITLE = 2;
 	constexpr unsigned short LIST = 3;
 	constexpr unsigned short NEWLINE = 4;
+	constexpr unsigned short OPTION = 5;
 }
 class umaSCE_UI
 {
@@ -33,6 +34,7 @@ private:
 		* 2-标题
 		* 3-链表
 		* 4-换行
+		* 5-选项
 		*/
 		unsigned short type = 0;
 		std::string textContent = "";
@@ -49,18 +51,26 @@ private:
 		fmt::v11::rgb color = color::DEFAULT;
 	};
 	std::list<Tiles> article{};
+	bool isBuild = false;
 	void post(const std::string& textContent, const fmt::v11::rgb& color);
 	bool build();
+	bool destory()
+	{
+		article.clear();
+	}
 public:
 	struct ListItem
 	{
 		std::string textContent ;
-		fmt::v11::rgb color;
+		fmt::rgb color;
 	};
 
-	void insertTitle(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
-	void insertText(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
-	void insertHint(const std::string& textContent, fmt::v11::rgb color = color::DEFAULT);
+	void insertTitle(const std::string& textContent, fmt::rgb color = color::DEFAULT);
+	void insertText(const std::string& textContent, fmt::rgb color = color::DEFAULT);
+	void insertHint(const std::string& textContent, fmt::rgb color = color::DEFAULT);
+	void insertNewLine();
+
+	void insertOption(const std::string& textContent, const short& index, fmt::rgb color = color::DEFAULT);
 
 	template<typename...args>
 	void insertList(std::initializer_list<ListItem> items) {
