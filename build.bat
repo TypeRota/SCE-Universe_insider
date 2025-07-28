@@ -6,5 +6,5 @@ if %errorlevel% NEQ 0 (
     exit /b 1
 )
 robocopy /mir .\x64\Debug\ .\bin\
-xcopy /Y .\Debug\fmtd.dll .\bin\
+xcopy /Y .\fmtdll\fmtd.dll .\bin\
 rem //powershell --command "./bin/SupportCardEvaluator.exe"

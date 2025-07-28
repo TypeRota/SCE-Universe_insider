@@ -45,234 +45,6 @@ namespace umaColor = umaSCE_main::umaSCE_ui::color;
 //res-rw
 namespace umaSCE_main::umaSCE_tools::Resources{};
 // model sideload
-namespace umaSCE_main::umaSCE_tools::model::old_ui {
-class UmaSCE_UI
-{
-public:
-	//1:Red,2:Yellow,3:Green,4:White,5:紫色,6:青色,Another:Default.
-	void UIcolor(int color);
-
-	void UIspecific(char spec);
-	void UIreset();
-
-	void print_title(string title, int color=0, bool enter=1, char spec=' ');
-
-	void print_text(string text, int color=0, bool enter=1, char spec=' ');
-	void print_text(char text, int color = 0, bool enter = 1, char spec = ' ');
-
-	void print_status(int level = 0);
-
-	void print_option(string option, string key, bool is_stuts = 0, int status_level = 3, int color = 4, bool enter = 1, char spec = ' ');
-
-	void print_tip(string tip, int color=0, bool enter=1, char spec=' ');
-
-	void print_retrack(int width_, int level=1);
-
-	void print_compare(int bv,int cv,string txt);
-
-
-	void print_input(int level=2);
-
-	void endl_();
-	void cls();
-};
-void UmaSCE_UI::UIcolor(int color)//1:Red,2:Yellow,3:Green,4:White,5:紫色,6:青色,Another:Default.
-
-{
-	switch (color)
-	{
-	case 1:cout << "\033[1m\033[31m"; break;
-	case 2:cout << "\033[1m\033[33m"; break;
-	case 3:cout << "\033[1m\033[32m"; break;
-	case 4:cout << "\033[1m\033[37m"; break;
-	case 5:cout << "\033[1m\033[35m"; break;
-	case 6:cout << "\033[1m\033[36m"; break;
-	default:cout << "\033[39m"; break;
-	}
-}
-
-void UmaSCE_UI::UIspecific(char spec)
-{
-	if (spec == '_')
-		cout << "\033[1m\033[4m";
-	else if (spec == '-')
-		cout << "\033[1m\033[9m";
-}
-
-void UmaSCE_UI::UIreset()
-{
-	cout << "\033[0m";
-}
-
-void UmaSCE_UI::print_title(string title, int color, bool enter, char spec)
-{
-	UIcolor(color);
-	UIspecific(spec);
-	UIspecific('_');
-	cout << setw(40) << setfill(' ');
-	cout << "\b\b\b\b\b\b\b\b\b\b" << "\b\b\b\b\b\b\b\b\b\b" << "\b\b\b\b\b\b\b\b\b\b" << "\b\b\b\b\b\b\b\b\b\b";
-	cout << "-> " << title ;
-	UIreset();
-	if (enter)
-	{
-		cout << endl;
-
-	}
-}
-
-
-void UmaSCE_UI::print_text(string text, int color, bool enter, char spec)
-{
-	UIcolor(color);
-	UIspecific(spec);
-	cout << text;
-	UIreset();
-	if (enter)
-	{
-		cout << endl;
-	}
-}
-
-void UmaSCE_UI::print_text(char text, int color, bool enter, char spec)
-{
-	UIcolor(color);
-	UIspecific(spec);
-	cout<<text;
-	UIreset();
-	if (enter)
-	{
-		cout << endl;
-	}
-}
-
-void UmaSCE_UI::print_option(string option, string key, bool is_status, int status_level, int color, bool enter, char spec)
-{
-	UIcolor(color);
-	UIspecific(spec);
-	cout << "  [" << key << "] " << option;
-	if (is_status)
-	{
-		print_status(status_level);
-	}
-	UIreset();
-	if (enter)
-	{
-		cout << endl;
-	}
-}
-
-void UmaSCE_UI::print_tip(string tip, int color, bool enter, char spec)
-{
-	UIcolor(color);
-	UIspecific(spec);
-	switch (color)
-	{
-	case 1:cout << "× " << tip << " ×"; break;
-	case 2:cout << "! " << tip << " !"; break;
-	default:cout << "- " << tip << " -"; break;
-	}
-	UIreset();
-	if (enter)
-	{
-		cout << endl;
-	}
-
-}
-
-void UmaSCE_UI::print_retrack(int width_, int level)
-{
-	string blank;
-	for (int i = 0; i < width_; i++)
-	{
-		blank[i] = ' ';
-	}
-	for (int i = 1; i <= level; i++)
-	{
-		cout << blank;
-	}
-	UIreset();
-}
-
-void UmaSCE_UI::print_input(int level)
-{
-	UIcolor(level);
-	cout << "# ";
-	UIreset();
-}
-
-void UmaSCE_UI::print_status(int level)
-{
-	UIcolor(level);
-	cout << " ·";
-}
-
-void UmaSCE_UI::endl_()
-{
-	cout << endl;
-}
-
-void UmaSCE_UI::cls()
-{
-    #ifdef _WIN32
-	system("cls");
-	#endif
-	#ifdef __unix__
-	system("clear");
-	#endif
-}
-
-void UmaSCE_UI::print_compare(int bv, int cv, string txt)
-{
-	if(bv==0)
-	{
-		for(int i=0;i<10;i++)
-		{
-			cout<<"\033[2m\033[46m ";
-			return;
-		}
-	}
-	else if(cv==0)
-	{
-		for(int i=0;i<10;i++)
-		{
-			cout<<"\033[2m\033[41m ";
-			return;
-		}
-	}
-	int sum=cv+bv;
-	double bvr=bv/static_cast<double>(sum);
-	double cvr=1-bvr;
-
-	int bvi=bvr*10;
-	int cvi=cvr*10;
-	if(10 != bvi+cvi)
-	{
-		if(bvi>cvi)
-		{
-			++bvi;
-		}
-		else
-		{
-			++cvi;
-		}
-	}
-	cout<<"sum:"<<bvi+cvi;
-	cout<<" "<<txt<<" ";
-	cout<<"\033[2m\033[46m";
-	for(int i=0;i<bvi;i++)
-	{
-		cout<<"  ";
-	}
-	cout<<"\033[2m\033[41m";
-	for(int i=0;i<cvi;i++)
-	{
-		cout<<"  ";
-	}
-	cout<<"\033[0m";
-	cout<<" "<<txt<<" ";
-}
-
-}
 namespace umaSCE_main::umaSCE_tools::model {
 template<typename... Args>
 inline std::string mix_string(Args&&... args) {
@@ -480,7 +252,6 @@ class model {
   private:
     // umaSCE_main::old_umaSCE_ui::UmaSCE_UI ui;
     umaSCE_main::umaSCE_ui::umaSCE_UI ui;
-    umaSCE_main::umaSCE_tools::model::old_ui::UmaSCE_UI oui;
     void _pause(){
       #ifdef _WIN32
       system("pause > nul");
@@ -502,40 +273,41 @@ class model {
         ui.run();
         ui.reset();
         while(x_show<4-line_form){
-          oui.print_text(" ",1,0);
+          ui.insertSpan(" ");
           x_show++;
         }
-        oui.print_text(to_string(line),6,0);
-        oui.print_text("| ",5,0);
+        ui.insertSpan(to_string(line),umaColor::BLUE);
+        ui.insertSpan("| ",fmt::rgb(128,0,128));
         //char temp_char_a;
 
 
 
-        oui.print_text(line_in,4,1);
+        ui.insertSpan(line_in+"\n",umaColor::DEFAULT);
         //ui.print_retrack(4);
-        oui.print_text("    ",4,0);
-        oui.print_text("| ",5,0);
+        ui.insertSpan("    ",4);
+        ui.insertSpan("| ",fmt::rgb(128,0,128));
         x_show=1;
         int e_line_length=(column)-column_important;
         while(x_show<column_important){
-          oui.print_text(" ",1,0);
+          ui.insertSpan(" ",1);
           x_show++;
         };
         x_show=0;
         while(x_show<e_line_length){
-          oui.print_text("^",3,0);
+          ui.insertSpan("^",umaColor::GREEN);
           x_show++;
         };
-        oui.print_text(" ",1,1);
+        ui.insertSpan(" ",1);
         x_show=1;
         //ui.print_retrack(4);
-        oui.print_text("    ",4,0);
-        oui.print_text("| ",5,0);
+        ui.insertSpan("\n");
+        ui.insertSpan("    ");
+        ui.insertSpan("| ",fmt::rgb(128,0,128));
         while(x_show<column_important){
-          oui.print_text(" ",1,0);
+          ui.insertSpan(" ",1);
           x_show++;
         };
-        oui.print_text("(here)",2,1);
+        ui.insertSpan("(here)\n",umaColor::YELLOW);
         ui.insertText("<等待其他工作完成>",umaColor::DEFAULT);
         ui.run();
     }
