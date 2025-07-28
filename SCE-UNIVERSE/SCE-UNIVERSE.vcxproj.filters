@@ -38,5 +38,11 @@
     <ClInclude Include="umaSCE_Page.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="umaSCE_DetailPage.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Core.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
