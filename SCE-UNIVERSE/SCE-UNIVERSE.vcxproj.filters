@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="头文件\PageBundle">
+      <UniqueIdentifier>{77f4ac07-1e8f-496d-860d-d7059c2994dd}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -38,11 +41,28 @@
     <ClInclude Include="umaSCE_Page.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="examplePage.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="umaSCE_Core.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="examplePage.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="welcome.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="main.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\docks\umaSCE_Page.html">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\docks\umaSCE_UI.html">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="..\MyGit.bat">
+      <Filter>资源文件</Filter>
+    </None>
   </ItemGroup>
 </Project>

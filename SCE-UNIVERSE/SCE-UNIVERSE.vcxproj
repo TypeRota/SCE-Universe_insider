@@ -131,11 +131,18 @@
     <ClCompile Include="umaSCE_UI.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="main.h" />
     <ClInclude Include="umaSCE_Core.h" />
     <ClInclude Include="examplePage.h" />
     <ClInclude Include="umaSCE_Main.h" />
     <ClInclude Include="umaSCE_Page.h" />
     <ClInclude Include="umaSCE_UI.h" />
+    <ClInclude Include="welcome.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\docks\umaSCE_Page.html" />
+    <None Include="..\docks\umaSCE_UI.html" />
+    <None Include="..\MyGit.bat" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
