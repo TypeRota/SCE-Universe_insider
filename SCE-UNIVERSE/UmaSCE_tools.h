@@ -1,10 +1,10 @@
 #pragma once
 ///////////////////////////////////
-// tools.h   SCE¹¦ÄÜºËĞÄ         //
-// 1.×ÊÔ´¹ÜÀí                    //
+// tools.h   SCEåŠŸèƒ½æ ¸å¿ƒ         //
+// 1.èµ„æºç®¡ç†                    //
 // 2.debug                       //
-// 3.´íÎó´¦Àí                    //
-// 4.³õÊ¼»¯                      //
+// 3.é”™è¯¯å¤„ç†                    //
+// 4.åˆå§‹åŒ–                      //
 ///////////////////////////////////
 // Developer:xingguangcuican6666 //
 ///////////////////////////////////
@@ -19,7 +19,7 @@
 #include "json.hpp"
 #include <fstream>
 #include <cstring>
-#include "UmaSCE_Main.h"
+#include "umaSCE_Main.h"
 #include <iostream>
 #include <filesystem>
 #ifdef _WIN32
@@ -28,8 +28,8 @@
 using namespace std;
 using json = nlohmann::json;    
 //UmaSCE_Main runtime;
-
-// ×ÊÔ´¶ÁĞ´
+namespace umaColor = umaSCE_main::umaSCE_ui::color;
+// èµ„æºè¯»å†™
 
 // #define ism ifstream
 // #define osm ofstream
@@ -43,13 +43,13 @@ using json = nlohmann::json;
 // #define oresp o("../assets/res",ios_base::binary)
 
 //res-rw
-
-//¾ÉUI¼æÈİ
-namespace umaSCE_main::old_umaSCE_ui {
+namespace umaSCE_main::umaSCE_tools::Resources{};
+// model sideload
+namespace umaSCE_main::umaSCE_tools::model::old_ui {
 class UmaSCE_UI
 {
 public:
-	//1:Red,2:Yellow,3:Green,4:White,5:×ÏÉ«,6:ÇàÉ«,Another:Default.
+	//1:Red,2:Yellow,3:Green,4:White,5:ç´«è‰²,6:é’è‰²,Another:Default.
 	void UIcolor(int color);
 
 	void UIspecific(char spec);
@@ -70,15 +70,14 @@ public:
 
 	void print_compare(int bv,int cv,string txt);
 
-	void print_emojicomp(int bv,int cv,int lv);
 
 	void print_input(int level=2);
 
 	void endl_();
 	void cls();
 };
+void UmaSCE_UI::UIcolor(int color)//1:Red,2:Yellow,3:Green,4:White,5:ç´«è‰²,6:é’è‰²,Another:Default.
 
-void UmaSCE_UI::UIcolor(int color)//1:Red,2:Yellow,3:Green,4:White,5:×ÏÉ«,6:ÇàÉ«,Another:Default.
 {
 	switch (color)
 	{
@@ -168,7 +167,7 @@ void UmaSCE_UI::print_tip(string tip, int color, bool enter, char spec)
 	UIspecific(spec);
 	switch (color)
 	{
-	case 1:cout << "¡Á " << tip << " ¡Á"; break;
+	case 1:cout << "Ã— " << tip << " Ã—"; break;
 	case 2:cout << "! " << tip << " !"; break;
 	default:cout << "- " << tip << " -"; break;
 	}
@@ -204,7 +203,7 @@ void UmaSCE_UI::print_input(int level)
 void UmaSCE_UI::print_status(int level)
 {
 	UIcolor(level);
-	cout << " ¡¤";
+	cout << " Â·";
 }
 
 void UmaSCE_UI::endl_()
@@ -274,17 +273,20 @@ void UmaSCE_UI::print_compare(int bv, int cv, string txt)
 }
 
 }
-
-
-// model sideload
+namespace umaSCE_main::umaSCE_tools::model {
+template<typename... Args>
+inline std::string mix_string(Args&&... args) {
+    std::string result;
+    (result.append(std::forward<Args>(args)), ...);
+    return result;
+};
 class model {
   public:
     bool check_model(string modelname){
         ifstream i(modelname);
         if(!i){
-            ui.cls();
-            ui.print_text("¡Á ·¢Éú´íÎó£º ",1,0);
-            ui.print_text(modelname+" Ä£ĞÍÎÄ¼ş²»´æÔÚ£¡ ¡Á",1,1);
+            ui.reset();
+            ui.insertText(mix_string("Ã— å‘ç”Ÿé”™è¯¯ï¼š ",modelname," æ¨¡å‹æ–‡ä»¶ä¸å­˜åœ¨ï¼ Ã—"),umaColor::RED);
             return 1;
         };
         char temp_char;int line = 1; int column = 1; int column_important = 1;
@@ -305,8 +307,11 @@ class model {
                         column_important=column+1;
                         at_catch=0;
 
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","ÎŞĞ§ÉùÃ÷");
-                        ui.print_text("UmaSCE_Build ECheckPoint:0x0001",4,1);
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æ— æ•ˆå£°æ˜");
+                        ui.reset();
+                        ui.insertText("UmaSCE_Build ECheckPoint:0x0001",umaColor::DEFAULT);
+                        ui.run();
+                        ui.reset();
                     }
                     else if(temp_word=="name"){
                         error_line=line;
@@ -314,9 +319,11 @@ class model {
                         error_line_in=temp_line;
                         column_important=column+1;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
-                        ui.print_text("UmaSCE_Build ECheckPoint:0x0002",4,1);
-
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
+                        ui.reset();
+                        ui.insertText("UmaSCE_Build ECheckPoint:0x0002",umaColor::DEFAULT);
+                        ui.run();
+                        ui.reset();
                     }
                     else if(temp_word=="by"){
                         error_line=line;
@@ -324,9 +331,11 @@ class model {
                         error_line_in=temp_line;
                         column_important=column+1;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
-                        ui.print_text("UmaSCE_Build ECheckPoint:0x0003",4,1);
-
+                        detail_print(modelname,error_line,error_column+2,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
+                        ui.reset();
+                        ui.insertText("UmaSCE_Build ECheckPoint:0x0003",umaColor::DEFAULT);
+                        ui.run();
+                        ui.reset();
                     }
                     else if(temp_word=="eof"){
                         return 0;
@@ -335,13 +344,16 @@ class model {
                     {
                         //error_line_in=temp_line;
                         //at_catch=0;
-                        //detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
+                        //detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
                         error_line=line;
                         error_column=column;
                         error_line_in=temp_line;
                         at_catch=0;
-                        detail_print(modelname,error_line,error_column+2,column+1,error_line_in,"E","Î´ÕÒµ½ÓĞĞ§×Ö·û´®");
-                        ui.print_text("UmaSCE_Build ECheckPoint:0x0004",4,1);
+                        detail_print(modelname,error_line,error_column+2,column+1,error_line_in,"E","æœªæ‰¾åˆ°æœ‰æ•ˆå­—ç¬¦ä¸²");
+                        ui.reset();
+                        ui.insertText("UmaSCE_Build ECheckPoint:0x0004",umaColor::DEFAULT);
+                        ui.run();
+                        ui.reset();
                         at_import=0;
                     }
                     
@@ -350,14 +362,14 @@ class model {
                     at_import=0;
                     found_error=1;
                     error_line=line;
-                    error_show="Ì«¶àµÄ²ÎÊı£¬Ö»½ÓÊÜÒ»¸ö²ÎÊı£¬µ«ÊÇÕÒµ½ÁËÁ½¸ö";
+                    error_show="å¤ªå¤šçš„å‚æ•°ï¼Œåªæ¥å—ä¸€ä¸ªå‚æ•°ï¼Œä½†æ˜¯æ‰¾åˆ°äº†ä¸¤ä¸ª";
                 } else if(at_import && !found_error){
                     if(temp_word!="base_val"){
                         column_important=column_important+1;
                         error_column=column;
                         error_line=line;
                         error_line_in=temp_line;
-                        error_show="Î´ÕÒµ½×ÓÄ£¿é";
+                        error_show="æœªæ‰¾åˆ°å­æ¨¡å—";
                         found_error=1;
                         at_import=0;
                     }
@@ -418,16 +430,21 @@ class model {
                 if(error_show=="")
                 {
                     error_line_in=temp_line;
-                    detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","ÎŞĞ§ÉùÃ÷");
+                    detail_print(modelname,error_line,error_column,column_important,error_line_in,"E","æ— æ•ˆå£°æ˜");
                     found_error=0;
-                    ui.print_text("UmaSCE_Build ECheckPoint:0x0005",4,1);
-
+                    ui.reset();
+                    ui.insertText("UmaSCE_Build ECheckPoint:0x0005",umaColor::DEFAULT);
+                    ui.run();
+                    ui.reset();
                 }
                 else {
                     error_line_in=temp_line;
                     detail_print(modelname,error_line,error_column,column_important,error_line_in,"E",error_show);
                     found_error=0; 
-                    ui.print_text("UmaSCE_Build ECheckPoint:0x0006",4,1);
+                    ui.reset();
+                    ui.insertText("UmaSCE_Build ECheckPoint:0x0006",umaColor::DEFAULT);
+                    ui.run();
+                    ui.reset();
                     error_show="";
                 }
             };
@@ -457,11 +474,13 @@ class model {
     };
     void load_base(string name){
         if(name=="base_val"){
-            //ÇëÇóÓÃ»§ÊäÈëÖµ
+            //è¯·æ±‚ç”¨æˆ·è¾“å…¥å€¼
         }
     }
   private:
-    umaSCE_main::old_umaSCE_ui::UmaSCE_UI ui;
+    // umaSCE_main::old_umaSCE_ui::UmaSCE_UI ui;
+    umaSCE_main::umaSCE_ui::umaSCE_UI ui;
+    umaSCE_main::umaSCE_tools::model::old_ui::UmaSCE_UI oui;
     void _pause(){
       #ifdef _WIN32
       system("pause > nul");
@@ -474,55 +493,57 @@ class model {
     {
         int x_show=0;
         if(errortype=="E"){
-            ui.print_text("¡Á ÔÚ¼ÓÔØÄ£ĞÍ"+modelname+"Ê±·¢Éú´íÎó£º",1,0);
-            ui.print_text(show+" ¡Á",1,1);
-            ui.print_text("´íÎó¿ÉÄÜ·¢ÉúÔÚ"+modelname+":("+to_string(line)+","+to_string(column_important)+")",4,1);
+            ui.insertText(mix_string("Ã— åœ¨åŠ è½½æ¨¡å‹"+modelname+"æ—¶å‘ç”Ÿé”™è¯¯ï¼š",show," Ã—"),umaColor::RED);
+            ui.insertText("é”™è¯¯å¯èƒ½å‘ç”Ÿåœ¨"+modelname+":("+to_string(line)+","+to_string(column_important)+")",umaColor::DEFAULT);
         }
 
         string line_temp=to_string(line);
         size_t line_form=line_temp.length();
-
+        ui.run();
+        ui.reset();
         while(x_show<4-line_form){
-          ui.print_text(" ",1,0);
+          oui.print_text(" ",1,0);
           x_show++;
         }
-        ui.print_text(to_string(line),6,0);
-        ui.print_text("| ",5,0);
+        oui.print_text(to_string(line),6,0);
+        oui.print_text("| ",5,0);
         //char temp_char_a;
 
 
 
-        ui.print_text(line_in,4,1);
+        oui.print_text(line_in,4,1);
         //ui.print_retrack(4);
-        ui.print_text("    ",4,0);
-        ui.print_text("| ",5,0);
+        oui.print_text("    ",4,0);
+        oui.print_text("| ",5,0);
         x_show=1;
         int e_line_length=(column)-column_important;
         while(x_show<column_important){
-          ui.print_text(" ",1,0);
+          oui.print_text(" ",1,0);
           x_show++;
         };
         x_show=0;
         while(x_show<e_line_length){
-          ui.print_text("^",3,0);
+          oui.print_text("^",3,0);
           x_show++;
         };
-        ui.print_text(" ",1,1);
+        oui.print_text(" ",1,1);
         x_show=1;
         //ui.print_retrack(4);
-        ui.print_text("    ",4,0);
-        ui.print_text("| ",5,0);
+        oui.print_text("    ",4,0);
+        oui.print_text("| ",5,0);
         while(x_show<column_important){
-          ui.print_text(" ",1,0);
+          oui.print_text(" ",1,0);
           x_show++;
         };
-        ui.print_text("(here)",2,1);
-        ui.print_text("<µÈ´ıÆäËû¹¤×÷Íê³É>",4);
+        oui.print_text("(here)",2,1);
+        ui.insertText("<ç­‰å¾…å…¶ä»–å·¥ä½œå®Œæˆ>",umaColor::DEFAULT);
+        ui.run();
     }
   
 
 };
 
-//ÉèÖÃ¶ÁĞ´
-
+};
+//è®¾ç½®è¯»å†™
+namespace umaSCE_main::umaSCE_tools::Settings{};
 
