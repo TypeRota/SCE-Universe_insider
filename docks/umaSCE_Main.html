@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>umaSCE_Main 用户文档</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #0056b3;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #004085;
+            border-bottom: 3px solid #004085;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            font-size: 1.8em;
+        }
+        h3 {
+            font-size: 1.4em;
+            color: #0069d9;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #c7254e;
+        }
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+            position: relative;
+        }
+        pre .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #61afef;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        pre .copy-btn:hover {
+            opacity: 1;
+        }
+        .container {
+            padding: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #fff;
+            border-left: 5px solid #007bff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        ol {
+            list-style-type: decimal;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .note {
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-left: 6px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            color: #721c24;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left: 6px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>umaSCE_Main 用户文档</h1>
+
+        <div class="section">
+            <h2>1. 简介</h2>
+            <p><code>umaSCE_Main</code> 类是 <code>umaSCE_main</code> 命名空间的核心组件，它旨在管理和计算与支援卡属性相关的各种评估指标。通过封装支援卡基础属性、成长率、固有属性和额外加成，它能够进行多阶段的复杂计算，并提供详细的评估结果。这个类是您理解支援卡潜力、优化策略的得力助手。</p>
+        </div>
+
+        <div class="section">
+            <h2>2. 核心数据结构</h2>
+            <p><code>umaSCE_Main</code> 类内部维护着多个结构体，用于清晰地组织和存储支援卡的各项属性和计算结果。</p>
+
+            <h3>2.1. <code>Basic</code> (特殊属性)</h3>
+            <p>这个结构体定义了支援卡的基本识别信息和类型。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>成员</th>
+                        <th>类型</th>
+                        <th>描述</th>
+                        <th>默认值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>name</code></td>
+                        <td><code>std::string</code></td>
+                        <td>支援卡的名称。</td>
+                        <td><code>""</code> (空字符串)</td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td><code>short</code></td>
+                        <td>支援卡的类型，用于在计算中进行分类判断。有效值范围为 0 到 4。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.2. <code>Rate</code> (基础属性)</h3>
+            <p>这个结构体包含了支援卡在成长过程中影响各项率的基础数值。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>成员</th>
+                        <th>类型</th>
+                        <th>描述</th>
+                        <th>默认值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>friendshipBonus</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>友情加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>moodEffect</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>干劲加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>traningEffect</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>训练加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>initalFriendship</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>初期羁绊。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>specialtyPriority</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>得意率。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.3. <code>Unique</code> (固有属性)</h3>
+            <p>与 <code>Rate</code> 类似，但这些属性是支援卡独有的，通常是其特殊能力或天赋的体现。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>成员</th>
+                        <th>类型</th>
+                        <th>描述</th>
+                        <th>默认值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>friendshipBonus</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>友情加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>moodEffect</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>干劲加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>traningEffect</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>训练加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>initalFriendship</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>初期羁绊。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>specialtyPriority</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>得意率。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.4. <code>Bonus</code> (属性加成)</h3>
+            <p>这个结构体包含了各项具体属性的额外加成值。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>成员</th>
+                        <th>类型</th>
+                        <th>描述</th>
+                        <th>默认值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>speed</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>速度加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>stamina</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>耐力加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>power</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>力量加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>guts</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>毅力加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>wit</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>智力加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>sp</code></td>
+                        <td><code>unsigned short</code></td>
+                        <td>SP (技能点) 加成。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>2.5. <code>Ept</code> (评估分数)</h3>
+            <p>这个结构体用于存储各种计算阶段的中间结果和最终评估分数。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>成员</th>
+                        <th>类型</th>
+                        <th>描述</th>
+                        <th>默认值</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>friendshipRate</code></td>
+                        <td><code>float</code></td>
+                        <td>基础友情加成 (V1)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>nonSpecialtyRate</code></td>
+                        <td><code>float</code></td>
+                        <td>逛街加成 (V1)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>allFriendshipRate</code></td>
+                        <td><code>float</code></td>
+                        <td>总友情加成 (V2)，包含属性加成。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>allNonSpecialtyRate</code></td>
+                        <td><code>float</code></td>
+                        <td>总逛街加成 (V2)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>nonSpecialtySpRate</code></td>
+                        <td><code>float</code></td>
+                        <td>基础 SP 加成 (V2)，不包含友情加成，仅计算了单个逛街训练。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>specialtySpRate</code></td>
+                        <td><code>float</code></td>
+                        <td>友情训练 SP 加成 (V2)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>specialtyRate</code></td>
+                        <td><code>float</code></td>
+                        <td>真实得意训练率 (V3)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>unspecialtyRate</code></td>
+                        <td><code>float</code></td>
+                        <td>逛街训练率 (V3)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>nonTrainingRate</code></td>
+                        <td><code>float</code></td>
+                        <td>逃训率 (V3)。</td>
+                        <td><code>0.0f</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>v3</code></td>
+                        <td><code>int</code></td>
+                        <td>V3 阶段的综合评估分数。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>v4main</code></td>
+                        <td><code>int</code></td>
+                        <td>V4 阶段的主评估分数。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>v4fold</code></td>
+                        <td><code>int</code></td>
+                        <td>V4 阶段的折叠评估分数。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>v4sp</code></td>
+                        <td><code>int</code></td>
+                        <td>V4 阶段的 SP 评估分数。</td>
+                        <td><code>0</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>3. 构造函数与析构函数</h2>
+            <p><code>umaSCE_Main</code> 类提供了默认的构造函数、析构函数、复制构造函数和移动构造函数，确保了对象的正确创建、销毁和赋值操作。</p>
+            <ul>
+                <li><code>umaSCE_Main() = default;</code>: 默认构造函数。</li>
+                <li><code>~umaSCE_Main() = default;</code>: 默认析构函数。</li>
+                <li><code>umaSCE_Main(const umaSCE_Main& other) = default;</code>: 复制构造函数，允许您创建现有对象的副本。</li>
+                <li><code>umaSCE_Main& operator=(const umaSCE_Main& other) = default;</code>: 复制赋值运算符，允许您将一个对象的值赋给另一个对象。</li>
+                <li><code>umaSCE_Main(umaSCE_Main&& other) noexcept = default;</code>: 移动构造函数，用于高效地转移资源。</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>4. 核心方法</h2>
+            <p>以下是 <code>umaSCE_Main</code> 类提供的主要方法，用于设置属性、执行计算和获取结果。</p>
+
+            <h3>4.1. 属性管理</h3>
+
+            <h4><code>bool getAttributes(const Basic& basic, const Rate& rate, const Unique& unique, const Bonus& bonus)</code></h4>
+            <p>这个方法用于将外部提供的支援卡属性（<code>Basic</code>, <code>Rate</code>, <code>Unique</code>, <code>Bonus</code>）设置到 <code>umaSCE_Main</code> 实例的内部成员中。这是进行任何计算之前的重要一步。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>umaSCE_main::Basic myBasic = {"我的支援卡", 0};
+umaSCE_main::Rate myRate = {10, 50, 20, 30, 40};
+umaSCE_main::Unique myUnique = {5, 10, 5, 0, 10};
+umaSCE_main::Bonus myBonus = {{10, 5, 8, 3, 7, 2}}; // 注意 Bonus 的初始化方式
+
+if (mainCalculator.getAttributes(myBasic, myRate, myUnique, myBonus)) {
+    std::cout << "属性设置成功！" << std::endl;
+} else {
+    std::cerr << "属性设置失败，请检查输入。" << std::endl;
+}
+</code></pre>
+            <div class="note">
+                <strong>温馨提示：</strong> 如果在设置属性时发生错误（例如，传入了无效的指针或数据），该方法会捕获异常并返回 <code>false</code>。建议您在使用此方法时进行错误检查。
+            </div>
+
+            <h4><code>void pushAttributes(Basic& basic, Rate& rate, Unique& unique, Bonus& bonus) const noexcept</code></h4>
+            <p>此方法用于将 <code>umaSCE_Main</code> 实例内部存储的属性值（<code>_basic</code>, <code>_rate</code>, <code>_unique</code>, <code>_bonus</code>）“推送”到您提供的引用变量中。这对于获取当前计算器中正在使用的属性非常有用。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>umaSCE_main::Basic retrievedBasic;
+umaSCE_main::Rate retrievedRate;
+umaSCE_main::Unique retrievedUnique;
+umaSCE_main::Bonus retrievedBonus;
+
+mainCalculator.pushAttributes(retrievedBasic, retrievedRate, retrievedUnique, retrievedBonus);
+
+std::cout << "检索到的支援卡名称: " << retrievedBasic.name << std::endl;
+</code></pre>
+
+            <h4><code>void pushEpt(Ept& ept) const noexcept</code></h4>
+            <p>此方法用于将 <code>umaSCE_Main</code> 实例内部计算得到的评估分数 (<code>_ept</code>) 推送到您提供的 <code>Ept</code> 引用变量中。通过此方法，您可以获取所有计算完成后的结果。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>umaSCE_main::Ept currentEpt;
+mainCalculator.pushEpt(currentEpt);
+
+std::cout << "当前友情率: " << currentEpt.friendshipRate << std::endl;
+</code></pre>
+
+            <h4><code>void destory() noexcept</code></h4>
+            <p>这个方法用于“销毁”或重置 <code>umaSCE_Main</code> 实例内部存储的所有属性数据，将其恢复到默认的空/零状态。这在您希望重复使用同一实例进行新支援卡的计算时非常有用，可以确保数据不混淆。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>mainCalculator.destory(); // 清除所有内部属性数据
+std::cout << "内部属性已重置。" << std::endl;
+</code></pre>
+
+            <h4><code>[[nodiscard]] bool checked() const</code></h4>
+            <p>此方法用于检查 <code>_basic.type</code> 成员的值是否在有效范围内（0 到 4）。如果 <code>type</code> 值超出此范围，它将抛出异常。这是一个重要的内部检查，确保后续计算的有效性。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>try {
+    if (mainCalculator.checked()) {
+        std::cout << "支援卡类型检查通过。" << std::endl;
+    }
+} catch (const char* err) {
+    std::cerr << "错误: " << err << std::endl;
+}
+</code></pre>
+            <div class="error">
+                <strong>注意：</strong> 如果 <code>_basic.type</code> 值无效，此方法将抛出 <code>"未知的type值"</code> 异常。请务必在调用依赖于有效 <code>type</code> 值的计算方法之前调用此方法，或在外部进行适当的类型验证。
+            </div>
+
+            <h3>4.2. 评估计算方法</h3>
+            <p><code>umaSCE_Main</code> 类通过一系列分阶段的 <code>evalVn()</code> 方法来执行复杂的计算。这些方法通常会依赖于前一阶段的计算结果。为了方便您获取这些中间结果，每个 <code>evalVn()</code> 方法都对应一个 <code>pullEvalVn()</code> 方法。</p>
+
+            <h4><code>void evalV1() noexcept</code></h4>
+            <p>计算并更新 <code>_ept.friendshipRate</code> (基础友情加成) 和 <code>_ept.nonSpecialtyRate</code> (逛街加成)。这些是评估过程中的第一阶段基础率。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>mainCalculator.evalV1();
+// 您现在可以通过 pushEpt() 获取更新后的 _ept 结构体
+</code></pre>
+
+            <h4><code>void pullEvalV1(float& friendshipRate, float& nonSpecialtyRate) noexcept</code></h4>
+            <p>调用 <code>evalV1()</code> 执行计算，然后将计算出的 <code>friendshipRate</code> 和 <code>nonSpecialtyRate</code> 值通过引用参数返回给您。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>float fRate, nsRate;
+mainCalculator.pullEvalV1(fRate, nsRate);
+std::cout << "V1 友情率: " << fRate << ", 逛街率: " << nsRate << std::endl;
+</code></pre>
+
+            <h4><code>void evalV2()</code></h4>
+            <p>在 <code>evalV1()</code> 的基础上，计算并更新 <code>_ept.allFriendshipRate</code> (总友情加成), <code>_ept.allNonSpecialtyRate</code> (总逛街加成), <code>_ept.nonSpecialtySpRate</code> (基础 SP 加成) 和 <code>_ept.specialtySpRate</code> (友情训练 SP 加成)。此阶段考虑了 <code>Bonus</code> 属性对总加成的影响。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>mainCalculator.evalV2();
+// 您现在可以通过 pushEpt() 获取更新后的 _ept 结构体
+</code></pre>
+            <div class="error">
+                <strong>注意：</strong> 此方法内部会根据 <code>_basic.type</code> 获取对应的 <code>Bonus</code> 属性。如果 <code>_basic.type</code> 值无效，它将抛出 <code>"未知的type值"</code> 异常。
+            </div>
+
+            <h4><code>void pullEvalV2(float& allFriendshipRate)</code></h4>
+            <p>调用 <code>evalV2()</code> 执行计算，然后将计算出的 <code>allFriendshipRate</code> 值通过引用参数返回给您。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>float allFRate;
+mainCalculator.pullEvalV2(allFRate);
+std::cout << "V2 总友情率: " << allFRate << std::endl;
+</code></pre>
+
+            <h4><code>void evalV3()</code></h4>
+            <p>在 <code>evalV2()</code> 的基础上，计算并更新 <code>_ept.specialtyRate</code> (真实得意训练率), <code>_ept.unspecialtyRate</code> (逛街训练率), <code>_ept.nonTrainingRate</code> (逃训率) 和 <code>_ept.v3</code> (V3 综合评估分数)。此阶段引入了得意率、逛街率和逃训率的计算。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>mainCalculator.evalV3();
+// 您现在可以通过 pushEpt() 获取更新后的 _ept 结构体
+</code></pre>
+            <div class="error">
+                <strong>注意：</strong> 此方法内部会根据 <code>_basic.type</code> 获取对应的 <code>Bonus</code> 属性。如果 <code>_basic.type</code> 值无效，它将抛出 <code>"未知的type值"</code> 异常。
+            </div>
+
+            <h4><code>void pullEvalV3(float& specialtyRate, float& unspecialtyRate, float& nonTrainingRate)</code></h4>
+            <p>调用 <code>evalV3()</code> 执行计算，然后将计算出的 <code>specialtyRate</code>, <code>unspecialtyRate</code> 和 <code>nonTrainingRate</code> 值通过引用参数返回给您。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>float sRate, uRate, ntRate;
+mainCalculator.pullEvalV3(sRate, uRate, ntRate);
+std::cout << "V3 得意率: " << sRate << ", 逛街率: " << uRate << ", 逃训率: " << ntRate << std::endl;
+</code></pre>
+
+            <h4><code>void evalV4()</code></h4>
+            <p>在 <code>evalV2()</code> 的基础上，计算并更新 <code>_ept.v4main</code> (V4 主评估分数), <code>_ept.v4fold</code> (V4 折叠评估分数) 和 <code>_ept.v4sp</code> (V4 SP 评估分数)。这个阶段涉及失效率、有效率以及更复杂的综合分数计算。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>mainCalculator.evalV4();
+// 您现在可以通过 pushEpt() 获取更新后的 _ept 结构体
+</code></pre>
+            <div class="error">
+                <strong>注意：</strong> 此方法内部会根据 <code>_basic.type</code> 获取对应的 <code>Bonus</code> 属性。如果 <code>_basic.type</code> 值无效，它将抛出 <code>"未知的type值"</code> 异常。
+            </div>
+
+            <h4><code>void pullEvalV4(int& v4main, int& v4fold, int& v4sp)</code></h4>
+            <p>调用 <code>evalV4()</code> 执行计算，然后将计算出的 <code>v4main</code>, <code>v4fold</code> 和 <code>v4sp</code> 值通过引用参数返回给您。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>int v4m, v4f, v4s;
+mainCalculator.pullEvalV4(v4m, v4f, v4s);
+std::cout << "V4 主分数: " << v4m << ", 折叠分数: " << v4f << ", SP 分数: " << v4s << std::endl;
+</code></pre>
+        </div>
+
+        <div class="section">
+            <h2>5. 示例代码</h2>
+            <p>这里提供一个完整的示例，演示如何使用 <code>umaSCE_Main</code> 类进行属性设置和多阶段评估计算。</p>
+<pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>#include "umaSCE_Main.h"
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    // 创建 umaSCE_Main 实例
+    umaSCE_main::umaSCE_Main mainCalculator;
+
+    // 1. 定义支援卡属性
+    umaSCE_main::Basic basic = {"我的支援卡", 0}; // type 0 对应 speed
+    umaSCE_main::Rate rate = {
+        /* friendshipBonus */ 10,
+        /* moodEffect */ 50,
+        /* traningEffect */ 20,
+        /* initalFriendship */ 80, // 初期羁绊
+        /* specialtyPriority */ 100 // 得意率
+    };
+    umaSCE_main::Unique unique = {
+        /* friendshipBonus */ 5,
+        /* moodEffect */ 10,
+        /* traningEffect */ 5,
+        /* initalFriendship */ 0,
+        /* specialtyPriority */ 50
+    };
+    umaSCE_main::Bonus bonus = {{
+        /* speed */ 15,
+        /* stamina */ 5,
+        /* power */ 8,
+        /* guts */ 3,
+        /* wit */ 7,
+        /* sp */ 10
+    }};
+
+    // 2. 设置属性
+    std::cout << "--- 设置支援卡属性 ---" << std::endl;
+    if (!mainCalculator.getAttributes(basic, rate, unique, bonus)) {
+        std::cerr << "错误: 无法设置支援卡属性。程序退出。" << std::endl;
+        return 1;
+    }
+    std::cout << "支援卡属性设置成功！" << std::endl;
+
+    // 3. 检查属性有效性
+    try {
+        if (!mainCalculator.checked()) {
+            std::cerr << "错误: 支援卡属性值无效。程序退出。" << std::endl;
+            return 1;
+        }
+        std::cout << "支援卡属性检查通过。" << std::endl;
+    } catch (const char* err) {
+        std::cerr << "错误: 属性检查失败 - " << err << std::endl;
+        return 1;
+    }
+
+    // 4. 执行 V1 评估并获取结果
+    std::cout << "\n--- 执行 V1 评估 ---" << std::endl;
+    float friendshipRate_v1, nonSpecialtyRate_v1;
+    mainCalculator.pullEvalV1(friendshipRate_v1, nonSpecialtyRate_v1);
+    std::cout << "V1 基础友情加成: " << friendshipRate_v1 << std::endl;
+    std::cout << "V1 逛街加成: " << nonSpecialtyRate_v1 << std::endl;
+
+    // 5. 执行 V2 评估并获取结果
+    std::cout << "\n--- 执行 V2 评估 ---" << std::endl;
+    float allFriendshipRate_v2;
+    try {
+        mainCalculator.pullEvalV2(allFriendshipRate_v2);
+        std::cout << "V2 总友情加成: " << allFriendshipRate_v2 << std::endl;
+        // 也可以通过 pushEpt 获取其他 V2 结果
+        umaSCE_main::Ept currentEpt_v2;
+        mainCalculator.pushEpt(currentEpt_v2);
+        std::cout << "V2 总逛街加成: " << currentEpt_v2.allNonSpecialtyRate << std::endl;
+        std::cout << "V2 基础SP加成: " << currentEpt_v2.nonSpecialtySpRate << std::endl;
+        std::cout << "V2 友情训练SP加成: " << currentEpt_v2.specialtySpRate << std::endl;
+    } catch (const char* err) {
+        std::cerr << "错误: V2 评估失败 - " << err << std::endl;
+        return 1;
+    }
+
+    // 6. 执行 V3 评估并获取结果
+    std::cout << "\n--- 执行 V3 评估 ---" << std::endl;
+    float specialtyRate_v3, unspecialtyRate_v3, nonTrainingRate_v3;
+    try {
+        mainCalculator.pullEvalV3(specialtyRate_v3, unspecialtyRate_v3, nonTrainingRate_v3);
+        std::cout << "V3 真实得意训练率: " << specialtyRate_v3 << std::endl;
+        std::cout << "V3 逛街训练率: " << unspecialtyRate_v3 << std::endl;
+        std::cout << "V3 逃训率: " << nonTrainingRate_v3 << std::endl;
+        umaSCE_main::Ept currentEpt_v3;
+        mainCalculator.pushEpt(currentEpt_v3);
+        std::cout << "V3 综合评估分数: " << currentEpt_v3.v3 << std::endl;
+    } catch (const char* err) {
+        std::cerr << "错误: V3 评估失败 - " << err << std::endl;
+        return 1;
+    }
+
+    // 7. 执行 V4 评估并获取结果
+    std::cout << "\n--- 执行 V4 评估 ---" << std::endl;
+    int v4main_res, v4fold_res, v4sp_res;
+    try {
+        mainCalculator.pullEvalV4(v4main_res, v4fold_res, v4sp_res);
+        std::cout << "V4 主评估分数: " << v4main_res << std::endl;
+        std::cout << "V4 折叠评估分数: " << v4fold_res << std::endl;
+        std::cout << "V4 SP 评估分数: " << v4sp_res << std::endl;
+    } catch (const char* err) {
+        std::cerr << "错误: V4 评估失败 - " << err << std::endl;
+        return 1;
+    }
+
+    // 8. 重置属性
+    std::cout << "\n--- 重置属性 ---" << std::endl;
+    mainCalculator.destory();
+    umaSCE_main::Basic emptyBasic;
+    umaSCE_main::Rate emptyRate;
+    umaSCE_main::Unique emptyUnique;
+    umaSCE_main::Bonus emptyBonus;
+    mainCalculator.pushAttributes(emptyBasic, emptyRate, emptyUnique, emptyBonus);
+    std::cout << "重置后支援卡名称: " << emptyBasic.name << std::endl; // 应该为空
+    std::cout << "所有内部属性已重置到默认值。" << std::endl;
+
+    return 0;
+}
+</code></pre>
+        </div>
+
+        <div class="section">
+            <h2>6. 错误处理</h2>
+            <p><code>umaSCE_Main</code> 类中的一些方法可能会在遇到无效输入或内部错误时抛出 <code>const char*</code> 类型的异常。为了确保程序的健壮性，我们强烈建议您在使用这些方法时，采用 <code>try-catch</code> 块来捕获并处理可能发生的异常。</p>
+            <pre><button class="copy-btn" onclick="copyCode(this)">复制代码</button><code>try {
+    // 尝试执行可能抛出异常的操作
+    umaSCE_main::Basic invalidBasic = {"测试", 99}; // 错误的type值
+    umaSCE_main::Rate someRate = {0};
+    umaSCE_main::Unique someUnique = {0};
+    umaSCE_main::Bonus someBonus = {{0}};
+
+    umaSCE_main::umaSCE_Main testCalculator;
+    testCalculator.getAttributes(invalidBasic, someRate, someUnique, someBonus); // 设置无效属性
+    testCalculator.checked(); // 检查会抛出异常
+} catch (const char* err) {
+    std::cerr << "捕获到错误: " << err << std::endl;
+    // 在这里您可以根据错误类型进行日志记录、用户提示或采取其他恢复措施
+}
+</code></pre>
+            <div class="note">
+                <strong>重要提示：</strong> 仔细阅读每个方法的文档，了解其可能抛出的具体异常类型和条件，以便进行精确的错误处理。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(button) {
+            const pre = button.parentElement;
+            const code = pre.querySelector('code');
+            const range = document.createRange();
+            range.selectNode(code);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            try {
+                document.execCommand('copy');
+                button.textContent = '已复制!';
+                setTimeout(() => {
+                    button.textContent = '复制代码';
+                }, 2000);
+            } catch (err) {
+                console.error('无法复制代码: ', err);
+            }
+            window.getSelection().removeAllRanges();
+        }
+    </script>
+</body>
+</html>
