@@ -142,8 +142,6 @@
     <ClInclude Include="welcome.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\docks\umaSCE_Page.html" />
-    <None Include="..\docks\umaSCE_UI.html" />
     <None Include="..\MyGit.bat" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

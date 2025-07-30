@@ -61,12 +61,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\docks\umaSCE_Page.html">
-      <Filter>资源文件</Filter>
-    </None>
-    <None Include="..\docks\umaSCE_UI.html">
-      <Filter>资源文件</Filter>
-    </None>
     <None Include="..\MyGit.bat">
       <Filter>资源文件</Filter>
     </None>
