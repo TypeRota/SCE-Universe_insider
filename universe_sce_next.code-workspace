@@ -5,7 +5,7 @@
 		}
 	],
 	"settings": {
-		"files.encoding": "gbk",
+		"files.encoding": "utf8",
 		"files.associations": {
 			"xiosbase": "cpp",
 			"cstdint": "cpp",
