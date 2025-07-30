@@ -44,13 +44,19 @@
     <ClInclude Include="umaSCE_Core.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="examplePage.h">
-      <Filter>头文件\PageBundle</Filter>
-    </ClInclude>
     <ClInclude Include="welcome.h">
       <Filter>头文件\PageBundle</Filter>
     </ClInclude>
     <ClInclude Include="main.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="start.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="setting.h">
+      <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="about.h">
       <Filter>头文件\PageBundle</Filter>
     </ClInclude>
   </ItemGroup>

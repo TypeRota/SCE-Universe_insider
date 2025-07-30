@@ -131,9 +131,11 @@
     <ClCompile Include="umaSCE_UI.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="about.h" />
     <ClInclude Include="main.h" />
+    <ClInclude Include="setting.h" />
+    <ClInclude Include="start.h" />
     <ClInclude Include="umaSCE_Core.h" />
-    <ClInclude Include="examplePage.h" />
     <ClInclude Include="umaSCE_Main.h" />
     <ClInclude Include="umaSCE_Page.h" />
     <ClInclude Include="umaSCE_UI.h" />
