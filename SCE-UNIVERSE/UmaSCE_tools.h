@@ -10,7 +10,7 @@
 ///////////////////////////////////
 #include <string>
 #include<filesystem>
-#include "UmaSCE_UI.h"
+#include "umaSCE_UI.h"
 #ifdef _WIN32
 #define CLS "cls"
 #else
