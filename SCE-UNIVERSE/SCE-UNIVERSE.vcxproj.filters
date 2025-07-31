@@ -16,6 +16,9 @@
     <Filter Include="头文件\PageBundle">
       <UniqueIdentifier>{77f4ac07-1e8f-496d-860d-d7059c2994dd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\umaCore">
+      <UniqueIdentifier>{88b50eec-dc53-4034-980a-b526569381a4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -32,18 +35,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="umaSCE_Main.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="umaSCE_UI.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="umaSCE_Page.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="umaSCE_Core.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="welcome.h">
       <Filter>头文件\PageBundle</Filter>
     </ClInclude>
@@ -58,6 +49,18 @@
     </ClInclude>
     <ClInclude Include="about.h">
       <Filter>头文件\PageBundle</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Main.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Page.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_UI.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Core.h">
+      <Filter>头文件\umaCore</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
