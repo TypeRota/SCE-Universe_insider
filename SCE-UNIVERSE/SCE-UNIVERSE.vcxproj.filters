@@ -62,6 +62,9 @@
     <ClInclude Include="umaSCE_Core.h">
       <Filter>头文件\umaCore</Filter>
     </ClInclude>
+    <ClInclude Include="UmaSCE_tools.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\MyGit.bat">

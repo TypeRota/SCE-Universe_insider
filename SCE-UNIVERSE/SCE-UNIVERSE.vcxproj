@@ -138,6 +138,7 @@
     <ClInclude Include="umaSCE_Core.h" />
     <ClInclude Include="umaSCE_Main.h" />
     <ClInclude Include="umaSCE_Page.h" />
+    <ClInclude Include="UmaSCE_tools.h" />
     <ClInclude Include="umaSCE_UI.h" />
     <ClInclude Include="welcome.h" />
   </ItemGroup>
