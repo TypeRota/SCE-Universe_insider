@@ -317,6 +317,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
+				//Windows
+				#ifdef _WIN32
 				std::wstring filePath = selectFile();
 				if (!filePath.empty()) 
 				{
@@ -330,6 +332,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 					_ui.getUserInput();
 					return page::CURRENT;
 				}
+				#endif
 			}
 			else
 			{
@@ -404,6 +407,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
+				//windows
+				#ifdef _WIN32
 				std::wstring filePath = selectFile();
 				if (!filePath.empty())
 				{
@@ -417,6 +422,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 					_ui.getUserInput();
 					return page::CURRENT;
 				}
+				#endif
 			}
 			else if (input == "2")
 			{

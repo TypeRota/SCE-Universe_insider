@@ -21,8 +21,10 @@
 #include <cstring>
 #include "umaSCE_Main.h"
 #include <iostream>
+#ifdef _WIN32
 #include <commdlg.h>
 #include <windows.h>
+#endif
 #include <filesystem>
 #ifdef _WIN32
 #include <direct.h>
@@ -321,6 +323,7 @@ class model {
 //设置读写
 namespace umaSCE_main::umaSCE_tools::Settings{};
 
+#ifdef _WIN32
 //调用WindowsAPI读取文件
 std::wstring selectFile() {
     OPENFILENAME ofn;
@@ -361,3 +364,4 @@ void setWindowSize(int height, int width)
         SetWindowPos(owner, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOMOVE);
     }
 }
+#endif
