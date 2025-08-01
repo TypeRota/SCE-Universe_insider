@@ -19,19 +19,22 @@
     <Filter Include="头文件\umaCore">
       <UniqueIdentifier>{88b50eec-dc53-4034-980a-b526569381a4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="源文件\umaCore">
+      <UniqueIdentifier>{831b2fde-0bc2-49a1-b046-7cf74a1cda36}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="umaSCE_Main.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="umaSCE_UI.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\umaCore</Filter>
     </ClCompile>
     <ClCompile Include="umaSCE_Page.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\umaCore</Filter>
+    </ClCompile>
+    <ClCompile Include="umaSCE_UI.cpp">
+      <Filter>源文件\umaCore</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
