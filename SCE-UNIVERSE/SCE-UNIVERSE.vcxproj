@@ -128,6 +128,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="umaSCE_Main.cpp" />
     <ClCompile Include="umaSCE_Page.cpp" />
+    <ClCompile Include="umaSCE_Setting.cpp" />
     <ClCompile Include="umaSCE_UI.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -138,6 +139,7 @@
     <ClInclude Include="umaSCE_Core.h" />
     <ClInclude Include="umaSCE_Main.h" />
     <ClInclude Include="umaSCE_Page.h" />
+    <ClInclude Include="umaSCE_Setting.h" />
     <ClInclude Include="UmaSCE_tools.h" />
     <ClInclude Include="umaSCE_UI.h" />
     <ClInclude Include="welcome.h" />
