@@ -51,6 +51,8 @@ namespace page
 	constexpr short CHANGELOG = 16;
 	//开源许可证
 	constexpr short LICENSE = 17;
+	//开源许可证-引导
+	constexpr short LICENSE2 = 25;
 	//贡献指南
 	constexpr short CONTRIBUTION = 18;
 	//源代码

@@ -1,14 +1,33 @@
 {
-    "configurations": [
-      {
-        "type": "cppvsdbg",
-        "request": "launch",
-        "name": "Launch Program",
-        "program": "${workspaceFolder}/SCE-UNIVERSE/bin/SupportCardEvaluator.exe",
-        "cwd": "${workspaceFolder}/SCE-UNIVERSE/bin",
-        "stopAtEntry": false,
-        "preLaunchTask": "build",
-        "console": "externalTerminal"
-      }
-    ]
+  "configurations": [
+    {
+      "type": "cppvsdbg",
+      "request": "launch",
+      "name": "Launch Program",
+      "program": "${workspaceFolder}/SCE-UNIVERSE/bin/SupportCardEvaluator.exe",
+      "cwd": "${workspaceFolder}/SCE-UNIVERSE/bin",
+      "stopAtEntry": false,
+      "preLaunchTask": "build",
+      "console": "externalTerminal"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "cwd": "/home/xingguangcuican/SCE-Universe_insider/SCE-UNIVERSE",
+      "program": "/home/xingguangcuican/SCE-Universe_insider/SCE-UNIVERSE/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
 }
