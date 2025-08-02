@@ -36,9 +36,6 @@
     <ClCompile Include="umaSCE_UI.cpp">
       <Filter>源文件\umaCore</Filter>
     </ClCompile>
-    <ClCompile Include="umaSCE_Setting.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="welcome.h">
