@@ -325,59 +325,59 @@ class model {
 };
 //设置读写
 namespace umaSCE_main::umaSCE_tools::Settings{
-   class Setting_rw {
-       //Windows
-       #ifdef _WIN32
-       bool read(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime){
-           wstring wfilepath = selectFile();
-           std::ifstream i;
-           filesystem::path filepath = wfilepath;
-           i.open(filepath,ios_base::binary|ios_base::in);
-           i.read((char*)&runtime,sizeof(runtime));
-           if(!i){
-               return false;
-           } else if (i){
-               return true;
-           };
-       };
-       bool write(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime){
-           wstring wfilepath = L"./Assets/Conf/Settings.umaSCE_settings"
-           filesystem::path filepath = wfilepath;
-           ofstream o(filepath,ios_base::out|ios_base::binary);
-           o.write((char*)&runtime, sizeof(runtime));
-           if(!o){
-               return false;
-           }else if (o){
-               return true;
-           }
-       }
-       #else
-       //Linux
-       bool read(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime,string filepath){
-           //setting page
-           std::ifstream i;
-           i.open(filepath,ios_base::binary|ios_base::in);
-           i.read((char*)&runtime,sizeof(runtime));
-           if(!i){
-               return false;
-           } else if (i){
-               return true;
-           };
-       };
-       bool write(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime,string filepath){
-           //setting page
-           std::ofstream o;
-           o.open(filepath,ios_base::binary|ios_base::out);
-           o.write((char*)&runtime,sizeof(runtime));
-           if(!o){
-               return false;
-           } else if (o){
-               return true;
-           };
-       };
+//    class Setting_rw {
+//        //Windows
+//        #ifdef _WIN32
+//        bool read(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime){
+//            wstring wfilepath = selectFile();
+//            std::ifstream i;
+//            filesystem::path filepath = wfilepath;
+//            i.open(filepath,ios_base::binary|ios_base::in);
+//            i.read((char*)&runtime,sizeof(runtime));
+//            if(!i){
+//                return false;
+//            } else if (i){
+//                return true;
+//            };
+//        };
+//        bool write(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime){
+//            wstring wfilepath = L"./Assets/Conf/Settings.umaSCE_settings"
+//            filesystem::path filepath = wfilepath;
+//            ofstream o(filepath,ios_base::out|ios_base::binary);
+//            o.write((char*)&runtime, sizeof(runtime));
+//            if(!o){
+//                return false;
+//            }else if (o){
+//                return true;
+//            }
+//        }
+//        #else
+//        //Linux
+//        bool read(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime,string filepath){
+//            //setting page
+//            std::ifstream i;
+//            i.open(filepath,ios_base::binary|ios_base::in);
+//            i.read((char*)&runtime,sizeof(runtime));
+//            if(!i){
+//                return false;
+//            } else if (i){
+//                return true;
+//            };
+//        };
+//        bool write(umaSCE_main::umaSCE_setting::umaSCE_Setting runtime,string filepath){
+//            //setting page
+//            std::ofstream o;
+//            o.open(filepath,ios_base::binary|ios_base::out);
+//            o.write((char*)&runtime,sizeof(runtime));
+//            if(!o){
+//                return false;
+//            } else if (o){
+//                return true;
+//            };
+//        };
        
-       #endif
-   };
+//        #endif
+//    };
 };
 
 #ifdef _WIN32

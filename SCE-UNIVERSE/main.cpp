@@ -17,9 +17,10 @@ umaSet::umaSCE_SettingManager set1;
 int main()
 {
 	//Windows控制台使用UTF-8编码
+	#ifdef _WIN32
 	SetConsoleOutputCP(CP_UTF8);
 	SetConsoleCP(CP_UTF8);
-
+	#endif
 	//注册设置项
 	{
 		set1.addSetting(std::make_unique<umaSet::umaSCE_SettingBool>("isShowFriendshipRate", false));
