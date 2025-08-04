@@ -1,7 +1,4 @@
 #include<iostream>
-#ifdef _WIN32
-#include<Windows.h>
-#endif
 #include<vector>
 #include "umaSCE_Core.h"
 
@@ -16,11 +13,7 @@ umaSet::umaSCE_SettingManager set1;
 
 int main()
 {
-	//Windows控制台使用UTF-8编码
-	#ifdef _WIN32
-	SetConsoleOutputCP(CP_UTF8);
-	SetConsoleCP(CP_UTF8);
-	#endif
+
 	//注册设置项
 	{
 		set1.addSetting(std::make_unique<umaSet::umaSCE_SettingBool>("isShowFriendshipRate", false));
@@ -38,7 +31,7 @@ int main()
 		set1.addSetting(std::make_unique<umaSet::umaSCE_SettingString>("homeTitle", "SCE-UNIVERSE"));
 	}
 	//修改控制台大小
-	setWindowSize(set1.getSetting<unsigned short>("height"), set1.getSetting<unsigned short>("width"));
+	// setWindowSize(set1.getSetting<unsigned short>("height"), set1.getSetting<unsigned short>("width"));
 
 	//加载模型
 	umaSCE_main::umaSCE_tools::model::model mo;

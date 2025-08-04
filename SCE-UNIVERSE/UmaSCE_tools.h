@@ -380,48 +380,6 @@ namespace umaSCE_main::umaSCE_tools::Settings{
 //    };
 };
 
-#ifdef _WIN32
-//调用WindowsAPI读取文件
-std::wstring selectFile() {
-    OPENFILENAME ofn;
-    // 使用 wchar_t 类型的缓冲区来存储宽字符路径
-    wchar_t szFile[MAX_PATH] = { 0 };
-
-    ZeroMemory(&ofn, sizeof(ofn));
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = NULL;
-    ofn.lpstrFile = szFile;
-    ofn.lpstrFile[0] = L'\0'; // 使用宽字符空终止符
-    ofn.nMaxFile = sizeof(szFile) / sizeof(wchar_t); // 缓冲区大小按宽字符数计算
-    // 使用 L 前缀将字符串字面量转换为宽字符
-    ofn.lpstrFilter = L"支援卡文件\0*.umaSCE_Data\0所有文件\0*.*\0";
-    ofn.nFilterIndex = 1;
-    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
-
-    if (GetOpenFileName(&ofn) == TRUE) {
-        return std::wstring(ofn.lpstrFile); // 返回 std::wstring
-    }
-    else {
-        return L"";
-    }
-}
-
-//调用WindowsAPI控制窗口大小
-void setWindowSize(int height, int width)
-{
-    HWND hwnd = GetConsoleWindow();
-    //Sleep(10);
-    HWND owner = GetWindow(hwnd, GW_OWNER);
-    if (owner == NULL) {
-        // Windows 10
-        SetWindowPos(hwnd, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOMOVE);
-    }
-    else {
-        // Windows 11
-        SetWindowPos(owner, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOMOVE);
-    }
-}
-#endif
 
 bool openWebPage(const std::string& url) 
 {

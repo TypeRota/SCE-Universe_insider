@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include "umaSCE_Core.h"
-
+#include "selector_for_linux.h"
 extern umaSCE_main::umaSCE_Main uma1;
 extern std::vector<umaSCE_main::umaSCE_Main> compareUma;
 extern umaSCE_main::umaSCE_setting::umaSCE_SettingManager set1;
@@ -352,7 +352,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = selectFile();
+				std::wstring filePath = select_file_linux(".UmaSCE_Card");
 				if (!filePath.empty()) 
 				{
 					//后续使用接口对接
@@ -439,7 +439,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = selectFile();
+				std::wstring filePath = select_file_linux(".UmaSCE_Card");
 				if (!filePath.empty())
 				{
 					//后续使用接口对接
