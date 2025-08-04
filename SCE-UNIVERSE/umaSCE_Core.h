@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "umaSCE_Main.h"
 #include "umaSCE_UI.h"
 #include "umaSCE_Page.h"

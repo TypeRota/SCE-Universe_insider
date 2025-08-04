@@ -1,4 +1,4 @@
-#include "umaSCE_Page.h"
+﻿#include "umaSCE_Page.h"
 
 short umaSCE_main::umaSCE_ui::umaSCE_page::umaSCE_Page::run()
 {
