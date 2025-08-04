@@ -1,21 +1,79 @@
 {
-  "configurations": [
-    {
-      "name": "linux-gcc-x64",
-      "includePath": [
-        "${workspaceFolder}/**"
-      ],
-      "defines": [
-        "_DEBUG",
-        "UNICODE",
-        "_UNICODE"
-      ],
-      "windowsSdkVersion": "10.0.19041.0",
-      "compilerPath": "/usr/bin/gcc",
-      "cStandard": "${default}",
-      "cppStandard": "${default}",
-      "intelliSenseMode": "linux-gcc-x64"
-    }
-  ],
-  "version": 4
+    "configurations": [
+        {
+            "name": "linux-gcc-x64",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/usr/include/**",
+                "/usr/include/gtk-3.0/**",
+                "/usr/include/glib-2.0/**",
+                "/usr/lib/x86_64-linux-gnu/glib-2.0/include/**",
+                "/usr/include/pango-1.0/**",
+                "/usr/include/harfbuzz/**",
+                "/usr/include/cairo/**",
+                "/usr/include/gdk-pixbuf-2.0/**",
+                "/usr/include/sysprof-6/**",
+                "/usr/include/atk-1.0/**",
+                "/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/include/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "windowsSdkVersion": "10.0.19041.0",
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "c23",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-gcc-x64",
+            "compilerArgs": [
+                "-L/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/lib",
+                "-lfmt",
+                "-I/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/include",
+                "-pthread",
+                "-lpangoft2-1.0",
+                "-lfontconfig",
+                "-lgmodule-2.0",
+                "-lfribidi",
+                "-lX11",
+                "-lXext",
+                "-lpcre2-8",
+                "-lffi",
+                "-lfreetype",
+                "-lpng16",
+                "-lXrender",
+                "-lpixman-1",
+                "-lexpat",
+                "-ljpeg",
+                "-lbz2",
+                "-lbrotlidec",
+                "-lbrotlicommon",
+                "-ltiff",
+                "-llzma",
+                "-lgtk-3",
+                "-lgdk-3",
+                "-lz",
+                "-lpangocairo-1.0",
+                "-lpango-1.0",
+                "-lharfbuzz",
+                "-latk-1.0",
+                "-lcairo-gobject",
+                "-lcairo",
+                "-lgdk_pixbuf-2.0",
+                "-lgio-2.0",
+                "-lgobject-2.0",
+                "-lglib-2.0",
+                "-I/usr/include/gtk-3.0",
+                "-I/usr/include/glib-2.0",
+                "-I/usr/lib/x86_64-linux-gnu/glib-2.0/include",
+                "-I/usr/include/pango-1.0",
+                "-I/usr/include/harfbuzz",
+                "-I/usr/include/cairo",
+                "-I/usr/include/gdk-pixbuf-2.0",
+                "-I/usr/include/sysprof-6",
+                "-I/usr/include/atk-1.0"
+            ]
+        }
+    ],
+    "version": 4
 }

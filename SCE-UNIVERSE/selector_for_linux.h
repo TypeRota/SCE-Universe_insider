@@ -1,10 +1,15 @@
+#pragma once
 #include <gtk/gtk.h>
 #include <iostream>
+#include <string>
+#include <glib.h> 
 
-int selector_linux(int argc, char *argv[]) {
-    gtk_init(&argc, &argv);
+std::wstring select_file_linux(const std::string& file_extension) {
+    if (!gtk_init_check(nullptr, nullptr)) {
+        std::cerr << "无法初始化GTK" << std::endl;
+        return L"";
+    }
     
-    // 创建文件选择对话框
     GtkWidget *dialog = gtk_file_chooser_dialog_new(
         "选择文件",
         nullptr,
@@ -14,25 +19,59 @@ int selector_linux(int argc, char *argv[]) {
         nullptr
     );
 
-    gint res = gtk_dialog_run(GTK_DIALOG(dialog));
-    std::string filename;
-
-    if (res == GTK_RESPONSE_ACCEPT) {
-        char *fname = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
-        filename = fname;
-        g_free(fname);
+    if (!file_extension.empty()) {
+        GtkFileFilter *filter = gtk_file_filter_new();
+        std::string filter_name;
+        
+        if (file_extension[0] == '.') {
+            filter_name = file_extension.substr(1) + " 文件";
+        } else {
+            filter_name = file_extension + " 文件";
+        }
+        
+        std::string pattern = "*" + file_extension;
+        
+        gtk_file_filter_set_name(filter, filter_name.c_str());
+        gtk_file_filter_add_pattern(filter, pattern.c_str());
+        gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dialog), filter);
     }
-
+    
+    GtkFileFilter *all_filter = gtk_file_filter_new();
+    gtk_file_filter_set_name(all_filter, "所有文件");
+    gtk_file_filter_add_pattern(all_filter, "*");
+    gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(dialog), all_filter);
+    
+    std::wstring result;
+    if (gtk_dialog_run(GTK_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT) {
+        char *filename = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
+        if (filename) {
+            glong items_written = 0;
+            glong items_read = 0;
+            GError *error = nullptr;
+            
+            gunichar2 *utf16 = g_utf8_to_utf16(
+                filename, 
+                -1, 
+                &items_read, 
+                &items_written, 
+                &error
+            );
+            
+            if (utf16) {
+                wchar_t *wstr = reinterpret_cast<wchar_t*>(utf16);
+                result = wstr;
+                g_free(utf16);
+            } else if (error) {
+                std::cerr << "编码转换错误: " << error->message << std::endl;
+                g_error_free(error);
+            }
+            g_free(filename);
+        }
+    }
+    
     gtk_widget_destroy(dialog);
     
-    // 处理事件队列
     while (gtk_events_pending()) gtk_main_iteration();
     
-    if (!filename.empty()) {
-        std::cout << "已选择文件: " << filename << std::endl;
-    } else {
-        std::cout << "未选择文件" << std::endl;
-    }
-    
-    return 0;
+    return result;
 }
