@@ -1,7 +1,7 @@
 #include <gtk/gtk.h>
 #include <iostream>
 
-int main(int argc, char *argv[]) {
+int selector_linux(int argc, char *argv[]) {
     gtk_init(&argc, &argv);
     
     // 创建文件选择对话框
