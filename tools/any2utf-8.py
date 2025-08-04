@@ -3,8 +3,10 @@ import codecs
 import chardet
 import argparse
 
-def convert_to_utf8(filepath):
-
+def convert_to_utf8_with_bom(filepath):
+    """
+    Converts a file to UTF-8 with a BOM.
+    """
     try:
         with open(filepath, 'rb') as f:
             raw_data = f.read()
@@ -12,19 +14,18 @@ def convert_to_utf8(filepath):
         result = chardet.detect(raw_data)
         encoding = result['encoding']
 
-        if encoding and encoding.lower() != 'utf-8':
-            print(f"正在转换文件: {filepath} 从 {encoding} 到 UTF-8")
+        if encoding:
+            print(f"正在转换文件: {filepath} 从 {encoding} 到带签名的UTF-8")
             try:
-                
+                # Decode the content using the detected encoding
                 decoded_content = raw_data.decode(encoding)
                 
-                with codecs.open(filepath, 'w', encoding='utf-8') as f:
+                # Write the content back to the file with UTF-8-BOM encoding
+                with codecs.open(filepath, 'w', encoding='utf-8-sig') as f:
                     f.write(decoded_content)
                 print(f"成功转换: {filepath}")
             except (UnicodeDecodeError, UnicodeEncodeError) as e:
                 print(f"转换文件 {filepath} 失败: {e}")
-        elif encoding and encoding.lower() == 'utf-8':
-            print(f"文件 {filepath} 已经是UTF-8编码，跳过。")
         else:
             print(f"无法检测文件 {filepath} 的编码，跳过。")
     except IOError as e:
@@ -33,7 +34,10 @@ def convert_to_utf8(filepath):
         print(f"处理文件 {filepath} 时发生未知错误: {e}")
 
 def main():
-    parser = argparse.ArgumentParser(description="将指定目录下所有.cpp和.h文件转换为UTF-8编码。")
+    """
+    Main function to parse arguments and walk the directory.
+    """
+    parser = argparse.ArgumentParser(description="将指定目录下所有.cpp和.h文件转换为带签名的UTF-8编码。")
     parser.add_argument("directory", help="要转换文件的目录路径。")
     args = parser.parse_args()
 
@@ -46,7 +50,7 @@ def main():
         for file in files:
             if file.endswith(('.cpp', '.h')):
                 filepath = os.path.join(root, file)
-                convert_to_utf8(filepath)
+                convert_to_utf8_with_bom(filepath)
     print("所有符合条件的文件转换完成。")
 
 if __name__ == "__main__":
