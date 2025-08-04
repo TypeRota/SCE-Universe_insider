@@ -151,6 +151,4 @@ namespace umaSCE_main::umaSCE_setting
 			}
 		}
 	};
-
-
 }

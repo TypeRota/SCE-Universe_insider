@@ -13,6 +13,11 @@ umaSet::umaSCE_SettingManager set1;
 
 int main()
 {
+  #ifdef _WIN32
+	//Windows控制台使用UTF-8编码
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+  #endif
 
 	//注册设置项
 	{

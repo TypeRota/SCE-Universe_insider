@@ -1,9 +1,7 @@
 #pragma once
 #include"umaSCE_Setting.h"
-#include<string>
+#include <string>
 #include <unicode/unistr.h>
-#include <unicode/ucsdet.h>
-#include <unicode/ustring.h>
 #include <unicode/ucnv.h>
 #include <stdexcept>
 extern umaSCE_main::umaSCE_Main uma1;
