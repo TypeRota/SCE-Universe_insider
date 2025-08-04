@@ -14,7 +14,7 @@
                 "/usr/include/gdk-pixbuf-2.0/**",
                 "/usr/include/sysprof-6/**",
                 "/usr/include/atk-1.0/**",
-                "/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/include/**"
+                "/home/xingguangcuican/SCE-Universe_insider_Linux/vcpkg/installed/x64-linux/include/**"
             ],
             "defines": [
                 "_DEBUG",
@@ -27,9 +27,9 @@
             "cppStandard": "c++20",
             "intelliSenseMode": "linux-gcc-x64",
             "compilerArgs": [
-                "-L/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/lib",
+                "-L/home/xingguangcuican/SCE-Universe_insider_Linux/vcpkg/installed/x64-linux/lib",
                 "-lfmt",
-                "-I/home/xingguangcuican/SCE-Universe_insider/vcpkg/installed/x64-linux/include",
+                "-I/home/xingguangcuican/SCE-Universe_insider_Linux/vcpkg/installed/x64-linux/include",
                 "-pthread",
                 "-lpangoft2-1.0",
                 "-lfontconfig",
