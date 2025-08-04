@@ -352,7 +352,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = select_file_linux(".UmaSCE_Card");
+				std::wstring filePath = select_file_linux(".UmaSCE_Data");
 				if (!filePath.empty()) 
 				{
 					//后续使用接口对接
@@ -439,7 +439,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = select_file_linux(".UmaSCE_Card");
+				std::wstring filePath = select_file_linux(".UmaSCE_Data");
 				if (!filePath.empty())
 				{
 					//后续使用接口对接
