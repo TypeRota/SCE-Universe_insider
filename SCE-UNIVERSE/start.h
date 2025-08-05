@@ -5,6 +5,7 @@
 extern umaSCE_main::umaSCE_Main uma1;
 extern std::vector<umaSCE_main::umaSCE_Main> compareUma;
 extern umaSCE_main::umaSCE_setting::umaSCE_SettingManager set1;
+extern umaSCE_main::umaSCE_tools::Resources::Resocers res;
 
 namespace umaSCE_main::umaSCE_ui::umaSCE_page
 {
@@ -355,6 +356,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 				std::wstring filePath = select_file_linux(".UmaSCE_Data");
 				if (!filePath.empty()) 
 				{
+					res.read(uma1,filePath);
 					//后续使用接口对接
 					return page::CALCULATE_MAIN;
 				}
@@ -673,6 +675,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			else if (input == "4")
 			{
 				//保存
+				res.write(uma1,uma1.pushName());
 				return page::CURRENT;
 			}
 			else if (input == "5")

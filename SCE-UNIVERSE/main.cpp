@@ -9,7 +9,7 @@ namespace umaSet = umaSCE_main::umaSCE_setting;
 umaSCE_main::umaSCE_Main uma1;
 std::vector<umaSCE_main::umaSCE_Main>compareUma{};
 umaSet::umaSCE_SettingManager set1;
-
+umaSCE_main::umaSCE_tools::Resources::Resocers res;
 
 int main()
 {

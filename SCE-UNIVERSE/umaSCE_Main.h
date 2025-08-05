@@ -5,6 +5,7 @@
 namespace umaSCE_main 
 {
 class umaSCE_Main
+
 {
 public:
 	//特殊属性
@@ -166,4 +167,5 @@ private:
 	Bonus _bonus;
 	Ept _ept;
 };
+
 }
