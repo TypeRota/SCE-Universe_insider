@@ -53,8 +53,8 @@ namespace umaColor = umaSCE_main::umaSCE_ui::color;
 namespace umaSCE_main::umaSCE_tools::Resources{
     class Resocers{
         public:
-        bool write(umaSCE_Main runtime){
-            filesystem::path filepath = selectFolder();
+        bool write(umaSCE_Main runtime , string filename){
+            string filepath = "/usr/share/sce/assets/data/"+filename+".UmaSCE_Data";
             uma_backcup umab;
             umab.name = runtime.pushName().c_str();
             // wstring temp = s2ws(runtime.pushName());
@@ -83,8 +83,7 @@ namespace umaSCE_main::umaSCE_tools::Resources{
             }
             return false;
         };
-        bool read(umaSCE_Main &runtime){
-            wstring filepath = selectFile();
+        bool read(umaSCE_Main &runtime , wstring filepath){
             // string filepath = "/usr/share/sce/assets/data/"+filename;
             std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
             std::string utf8_path = converter.to_bytes(filepath);
@@ -485,106 +484,6 @@ class model {
 //   };
 //};
 
-#ifdef _WIN32
-//调用WindowsAPI读取文件
-std::wstring selectFile() {
-    OPENFILENAME ofn;
-    // 使用 wchar_t 类型的缓冲区来存储宽字符路径
-    wchar_t szFile[MAX_PATH] = { 0 };
-
-    ZeroMemory(&ofn, sizeof(ofn));
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = NULL;
-    ofn.lpstrFile = szFile;
-    ofn.lpstrFile[0] = L'\0'; // 使用宽字符空终止符
-    ofn.nMaxFile = sizeof(szFile) / sizeof(wchar_t); // 缓冲区大小按宽字符数计算
-    // 使用 L 前缀将字符串字面量转换为宽字符
-    ofn.lpstrFilter = L"支援卡文件\0*.umaSCE_Data\0所有文件\0*.*\0";
-    ofn.nFilterIndex = 1;
-    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
-
-    if (GetOpenFileName(&ofn) == TRUE) {
-        return std::wstring(ofn.lpstrFile); // 返回 std::wstring
-    }
-    else {
-        return L"";
-    }
-}
-
-std::wstring selectFile(const std::wstring& defaultPath) {
-    OPENFILENAME ofn;
-    wchar_t szFile[MAX_PATH] = { 0 };
-
-    ZeroMemory(&ofn, sizeof(ofn));
-    ofn.lStructSize = sizeof(ofn);
-    ofn.hwndOwner = NULL;
-    ofn.lpstrFile = szFile;
-    ofn.lpstrFile[0] = L'\0';
-    ofn.nMaxFile = sizeof(szFile) / sizeof(wchar_t);
-    ofn.lpstrFilter = L"支援卡文件\0*.umaSCE_Data\0所有文件\0*.*\0";
-    ofn.nFilterIndex = 1;
-    ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST | OFN_NOCHANGEDIR;
-
-    if (!defaultPath.empty()) {
-        ofn.lpstrInitialDir = defaultPath.c_str();
-    }
-
-    if (GetOpenFileName(&ofn)) {
-        return std::wstring(ofn.lpstrFile);
-    }
-    else {
-        return L"";
-    }
-}
-
-std::wstring selectFolder()
-{
-    BROWSEINFO bi = { 0 };
-    bi.lpszTitle = L"请选择文件夹";
-    bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE;
-
-    LPITEMIDLIST pidl = SHBrowseForFolder(&bi);
-    if (pidl != nullptr)
-    {
-        wchar_t folderPath[MAX_PATH] = { 0 };
-        SHGetPathFromIDList(pidl, folderPath);
-
-        // 释放内存
-        CoTaskMemFree(pidl);
-
-        return std::wstring(folderPath);
-    }
-
-    return L"";
-}
-
-//获取文档文件夹地址
-std::wstring GetUserDocumentsFolder() {
-    PWSTR pszPath = nullptr;
-    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Documents, 0, NULL, &pszPath))) {
-        std::wstring docsPath(pszPath);
-        CoTaskMemFree(pszPath); // 释放内存
-        return docsPath;
-    }
-    return L""; // 失败时返回空字符串
-}
-
-//调用WindowsAPI控制窗口大小
-void setWindowSize(int height, int width)
-{
-    HWND hwnd = GetConsoleWindow();
-    //Sleep(10);
-    HWND owner = GetWindow(hwnd, GW_OWNER);
-    if (owner == NULL) {
-        // Windows 10
-        SetWindowPos(hwnd, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOMOVE);
-    }
-    else {
-        // Windows 11
-        SetWindowPos(owner, nullptr, 0, 0, width, height, SWP_NOZORDER | SWP_NOMOVE);
-    }
-}
-#endif
 
 bool openWebPage(const std::string& url) 
 {
