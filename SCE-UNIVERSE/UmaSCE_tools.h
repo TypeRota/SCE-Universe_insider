@@ -50,7 +50,112 @@ namespace umaColor = umaSCE_main::umaSCE_ui::color;
 // #define oresp o("../assets/res",ios_base::binary)
 
 //res-rw
-namespace umaSCE_main::umaSCE_tools::Resources{};
+namespace umaSCE_main::umaSCE_tools::Resources{
+    class Resocers{
+        public:
+        bool write(umaSCE_Main runtime){
+            filesystem::path filepath = selectFolder();
+            uma_backcup umab;
+            umab.name = runtime.pushName().c_str();
+            // wstring temp = s2ws(runtime.pushName());
+            umab.type = runtime.pushType();
+            umab.friendshipBonus = runtime.pushRate("friendshipBonus");
+            umab.moodEffect = runtime.pushRate("moodEffect");
+            umab.traningEffect = runtime.pushRate("traningEffect");
+            umab.initalFriendship = runtime.pushRate("initalFriendship");
+            umab.specialtyPriority = runtime.pushRate("specialtyPriority");
+            umab._friendshipBonus = runtime.pushUnique("friendshipBonus");
+            umab._moodEffect = runtime.pushUnique("moodEffect");
+            umab._traningEffect = runtime.pushUnique("traningEffect");
+            umab._initalFriendship = runtime.pushUnique("initalFriendship");
+            umab._specialtyPriority = runtime.pushUnique("specialtyPriority");
+            umab.speed = runtime.pushBonus("speed");
+            umab.stamina = runtime.pushBonus("stamina");
+            umab.power =runtime.pushBonus("power");
+            umab.guts =runtime.pushBonus("guts");
+            umab.wit=runtime.pushBonus("wit");
+            umab.sp = runtime.pushBonus("sp");
+            ofstream o(filepath,ios_base::out|ios_base::binary);
+            
+            o.write((char*)&umab,sizeof(umab));
+            if(o){
+                return true;
+            }
+            return false;
+        };
+        bool read(umaSCE_Main &runtime){
+            wstring filepath = selectFile();
+            // string filepath = "/usr/share/sce/assets/data/"+filename;
+            std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
+            std::string utf8_path = converter.to_bytes(filepath);
+            filesystem::path filepath_ = utf8_path;
+            ifstream i(filepath_,ios_base::in|ios_base::binary);
+            uma_backcup umab;
+            i.read((char*)&umab,sizeof(umab));
+            if(i){
+                runtime.getName(umab.name);
+                runtime.getType(umab.type);
+                runtime.getRate("friendshipBonus",umab.friendshipBonus);
+                runtime.getRate("moodEffect",umab.moodEffect);
+                runtime.getRate("traningEffect",umab.traningEffect);
+                runtime.getRate("initalFriendship",umab.initalFriendship);
+                runtime.getRate("specialtyPriority",umab.specialtyPriority);
+                runtime.getUnique("friendshipBonus",umab._friendshipBonus);
+                runtime.getUnique("moodEffect",umab._moodEffect);
+                runtime.getUnique("traningEffect",umab._traningEffect);
+                runtime.getUnique("initalFriendship",umab._initalFriendship);
+                runtime.getUnique("specialtyPriority",umab._specialtyPriority);
+                runtime.getBonus("speed",umab.speed);
+                runtime.getBonus("stamina",umab.stamina);
+                runtime.getBonus("power",umab.power);
+                runtime.getBonus("guts",umab.guts);
+                runtime.getBonus("wit",umab.wit);
+                runtime.getBonus("sp",umab.sp);
+                return true;
+            }
+            return false;
+        };
+        private:
+        std::wstring s2ws(const std::string& str) {
+            using convert_type = std::codecvt_utf8<wchar_t>;
+            std::wstring_convert<convert_type, wchar_t> converter;
+            return converter.from_bytes(str);
+        };
+        struct uma_backcup{
+            const char* name = "";
+            short type = 0;
+            //友情加成
+            unsigned short friendshipBonus = 0;
+            //干劲加成
+            unsigned short moodEffect = 0;
+            //训练加成
+            unsigned short traningEffect = 0;
+            //初期羁绊
+            unsigned short initalFriendship = 0;
+            //得意率
+            unsigned short specialtyPriority = 0;
+
+            //友情加成
+            unsigned short _friendshipBonus = 0;
+            //干劲加成
+            unsigned short _moodEffect = 0;
+            //训练加成
+            unsigned short _traningEffect = 0;
+            //初期羁绊
+            unsigned short _initalFriendship = 0;
+            //得意率
+            unsigned short _specialtyPriority = 0;
+
+            unsigned short speed = 0;
+			unsigned short stamina = 0;
+			unsigned short power = 0;
+			unsigned short guts = 0;
+			unsigned short wit = 0;
+			unsigned short sp = 0;
+
+        };
+    };
+};
 // model sideload
 namespace umaSCE_main::umaSCE_tools::model {
 template<typename... Args>
