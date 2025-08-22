@@ -5,6 +5,7 @@
 #include "umaSCE_Page.h"
 #include "UmaSCE_tools.h"
 #include"umaSCE_Setting.h"
+#include"umaSCE_EDU.h"
 
 //页面类实现
 #include "welcome.h"
