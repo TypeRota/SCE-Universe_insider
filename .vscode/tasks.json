@@ -1,21 +1,14 @@
 {
-    "version": "2.0.0",
     "tasks": [
-      {
-        "type": "shell",
-        "label": "build",
-        "command": "./build.bat",
-        //"args": [
-        //  "/EHsc",
-        //  "/Fe:",
-        //  "${workspaceFolder}/src/${input:executableName}.exe",
-        //  "${workspaceFolder}/src/main.cpp"
-        //],
-        "group": {
-          "kind": "build",
-          "isDefault": true
-        },
-        "problemMatcher": ["$msCompile"]
-      }
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
     ]
-  }
+}

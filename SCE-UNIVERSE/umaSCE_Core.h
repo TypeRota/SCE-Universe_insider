@@ -1,4 +1,5 @@
 ﻿#pragma once
+#define _SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING
 #include "umaSCE_Main.h"
 #include "umaSCE_UI.h"
 #include "umaSCE_Page.h"
