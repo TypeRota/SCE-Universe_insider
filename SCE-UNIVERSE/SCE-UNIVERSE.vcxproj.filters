@@ -39,6 +39,9 @@
     <ClCompile Include="umaSCE_EDU.cpp">
       <Filter>源文件\umaCore</Filter>
     </ClCompile>
+    <ClCompile Include="umaSCE_CES.cpp">
+      <Filter>源文件\umaCore</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="welcome.h">
@@ -75,6 +78,9 @@
       <Filter>头文件\umaCore</Filter>
     </ClInclude>
     <ClInclude Include="umaSCE_EDU.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_CES.h">
       <Filter>头文件\umaCore</Filter>
     </ClInclude>
   </ItemGroup>
