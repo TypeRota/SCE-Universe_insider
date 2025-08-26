@@ -142,6 +142,9 @@ namespace umaSCE_main
 		float pushEpt(const std::string& attr) const noexcept;
 		int pushIntEpt(const std::string& attr) const noexcept;
 
+		void pushId(unsigned short& id) const noexcept { id = this->id; };
+		unsigned short pushId() const noexcept { return this->id; };
+
 		//获取单个属性
 
 		void getName(const std::string& name) noexcept 
@@ -152,8 +155,10 @@ namespace umaSCE_main
 		void getRate(const std::string& attr, const short& value);
 		void getUnique(const std::string& attr, const short& value);
 		void getBonus(const std::string& attr, const short& value);
+		void getId(unsigned short id) noexcept { this->id = id; };
 
 	protected:
+		unsigned short id = -1;
 		Basic _basic;
 		Rate _rate;
 		Unique _unique;

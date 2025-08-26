@@ -670,3 +670,173 @@ namespace umaSCE_main::umaSCE_tools::Resources {
         };
     };
 };
+
+//setings-rw
+namespace umaSCE_main::umaSCE_tools::Settings{
+    class Settings {
+    public:
+        std::vector<std::string> keys;
+        Settings() { keys = {}; }
+        Settings(const std::vector<std::string>& keys_) : keys(keys_) {}
+        bool write(const umaSCE_setting::umaSCE_SettingManager& manager) {
+            json j;
+            for (const auto& key : keys) {
+                json item;
+                item["key"] = key;
+                try {
+                    bool v = manager.getSetting<bool>(key);
+                    item["type"] = "bool";
+                    item["value"] = v;
+                    j["settings"].push_back(item);
+                    continue;
+                } catch (...) {}
+                try {
+                    unsigned short v = manager.getSetting<unsigned short>(key);
+                    item["type"] = "ushort";
+                    item["value"] = v;
+                    j["settings"].push_back(item);
+                    continue;
+                } catch (...) {}
+                try {
+                    std::wstring v = manager.getSetting<std::wstring>(key);
+                    item["type"] = "wstring";
+                    std::string s(v.begin(), v.end());
+                    item["value"] = s;
+                    j["settings"].push_back(item);
+                    continue;
+                } catch (...) {}
+                try {
+                    std::string v = manager.getSetting<std::string>(key);
+                    item["type"] = "string";
+                    item["value"] = v;
+                    j["settings"].push_back(item);
+                    continue;
+                } catch (...) {}
+                item["type"] = "unknown";
+                item["value"] = "";
+                j["settings"].push_back(item);
+            }
+            std::wstring tpath = manager.getSetting<std::wstring>("settingDataSavePath");
+            filesystem::path path;
+            if(tpath.empty()){
+                tpath = selectFolder();
+                path = tpath+L"\\Setting.umaSCE_Conf";
+            } else {
+                path = tpath+L"\\Setting.umaSCE_Conf";
+            }
+            std::ofstream o(path);
+            if (!o) return false;
+            if (!j.contains("settings") || j["settings"].empty()) {
+                return false;
+            }
+            o << j.dump(4);
+            return true;
+        }
+        bool read(umaSCE_setting::umaSCE_SettingManager& manager) {
+            std::wstring tpath = manager.getSetting<std::wstring>("settingDataSavePath");
+            filesystem::path path;
+            if(tpath.empty()){
+                path = selectFile();
+            } else {
+                path = tpath+L"\\Setting.umaSCE_Conf";
+            }
+            std::ifstream i(path);
+            if (!i) return false;
+            json j;
+            i >> j;
+            if (!j.is_object() || !j.contains("settings") || j["settings"].is_null()) return false;
+            for (const auto& item : j["settings"]) {
+                std::string key = item["key"];
+                std::string type = item["type"];
+                if (type == "bool") {
+                    manager.setSetting<bool>(key, item["value"].get<bool>());
+                } else if (type == "ushort") {
+                    manager.setSetting<unsigned short>(key, item["value"].get<unsigned short>());
+                } else if (type == "wstring") {
+                    std::string s = item["value"].get<std::string>();
+                    std::wstring ws(s.begin(), s.end());
+                    manager.setSetting<std::wstring>(key, ws);
+                } else if (type == "string") {
+                    manager.setSetting<std::string>(key, item["value"].get<std::string>());
+                }
+            }
+            return true;
+        }
+    };
+};
+
+//get-internet-card
+namespace umaSCE_main::umaSCE_tools::Network {
+    class Network {
+    public:
+        std::vector<umaSCE_Main> getInternetCardInfo() {
+            std::vector<umaSCE_Main> cards;
+            try{
+                curlpp::Cleanup cleanup;
+                curlpp::Easy request;
+                request.setOpt(new curlpp::options::Url("https://sceapi-b3edg3d7gugkhgcj.eastasia-01.azurewebsites.net/api/umasce"));
+                std::ostringstream response;
+                request.setOpt(new curlpp::options::WriteStream(&response));
+                request.perform();
+                string jsonresponse = response.str();
+                if (jsonresponse.empty()){
+                    //错误捕捉
+                };
+                json j = json::parse(jsonresponse);
+                if(j.is_array()){
+                    unsigned short id = 0;
+                    for (const auto& jdata : j){
+                        if(jdata.is_object()){
+                            umaSCE_Main card;
+                            card.getId(id++);
+                            card.getName(jdata.value("CardName","GETNAMEERROR"));
+                            card.getType(jdata.value("type",-1));
+
+                            card.getRate("friendshipBonus",jdata.value("fs",-1));
+                            card.getRate("moodEffect",jdata.value("es",-1));
+                            card.getRate("traningEffect",jdata.value("tr",-1));
+                            card.getRate("initalFriendship",jdata.value("trap",-1));
+                            card.getRate("specialtyPriority",jdata.value("gat",-1));
+
+                            card.getUnique("friendshipBonus",jdata.value("efs",-1));
+                            card.getUnique("moodEffect",jdata.value("ees",-1));
+                            card.getUnique("traningEffect",jdata.value("etr",-1));
+                            card.getUnique("initalFriendship",jdata.value("etrap",-1));
+                            card.getUnique("specialtyPriority",jdata.value("egat",-1));
+
+                            card.getBonus("speed",jdata.value("spd",-1)+jdata.value("espd",0));
+                            card.getBonus("stamina",jdata.value("sta",-1)+jdata.value("esta",0));
+                            card.getBonus("power",jdata.value("pow",-1)+jdata.value("epow",0));
+                            card.getBonus("guts",jdata.value("will",-1)+jdata.value("ewill",0));
+                            card.getBonus("wit",jdata.value("wit",-1)+jdata.value("ewit",0));
+                            card.getBonus("sp",jdata.value("sp",-1)+jdata.value("esp",0));
+
+                            cards.push_back(card);
+                        }
+                    }
+                };
+                //return j;
+            } catch (const std::exception& e) {
+                std::cerr << "Error: " << e.what() << std::endl;
+                //错误捕捉
+            }
+            std::cout << "--- All Card Data (ID and Name) ---" << std::endl;
+            for (const auto& card : cards) {
+                std::cout << "ID: " << card.pushId() << ", Name: " << card.pushName() << std::endl;
+            }
+            return cards;
+        }
+    };
+};
+
+//net使用方法
+// umaSCE_main::umaSCE_tools::Network::Network net;
+// uma1.destory();
+// std::vector<umaSCE_Main> cards_ = net.getInternetCardInfo();
+// int targetId = 1; //目标id
+// if (targetId >= 0 && targetId < cards_.size()) {
+//     const auto& targetCard = cards_[targetId];
+//     uma1 = targetCard;
+// } else {
+//     //错误捕捉
+// }

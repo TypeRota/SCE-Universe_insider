@@ -142,7 +142,6 @@
     <ClInclude Include="umaSCE_CES.h" />
     <ClInclude Include="umaSCE_Core.h" />
     <ClInclude Include="umaSCE_EDU.h" />
-    <ClInclude Include="umaSCE_Error.h" />
     <ClInclude Include="umaSCE_Main.h" />
     <ClInclude Include="umaSCE_Page.h" />
     <ClInclude Include="umaSCE_Setting.h" />
