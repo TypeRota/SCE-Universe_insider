@@ -68,9 +68,6 @@
     <ClInclude Include="umaSCE_UI.h">
       <Filter>头文件\umaCore</Filter>
     </ClInclude>
-    <ClInclude Include="umaSCE_Core.h">
-      <Filter>头文件\umaCore</Filter>
-    </ClInclude>
     <ClInclude Include="UmaSCE_tools.h">
       <Filter>头文件\umaCore</Filter>
     </ClInclude>
@@ -82,6 +79,12 @@
     </ClInclude>
     <ClInclude Include="umaSCE_CES.h">
       <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Error.h">
+      <Filter>头文件\umaCore</Filter>
+    </ClInclude>
+    <ClInclude Include="umaSCE_Core.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
