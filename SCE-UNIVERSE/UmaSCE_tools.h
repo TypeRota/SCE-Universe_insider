@@ -34,6 +34,9 @@
 #ifdef _WIN32
 #include <direct.h>
 #endif
+#include <cURLpp.hpp>
+#include <Easy.hpp>
+#include <cURLpp/Options.hpp>
 using namespace std;
 using json = nlohmann::json;    
 //UmaSCE_Main runtime;
