@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include"umaSCE_Page.h"
 
@@ -22,6 +22,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 				{"修复 5.0B1的已知问题",color::GRAY}
 				});
 			_ui.insertHint("更多更新请查看更新日志...", color::GREEN);
+
+			_ui.insertNewLine();
 			_ui.insertHint("UNIVERSE-1.0B1", color::GRAY);
 
 			_ui.insertNewLine();

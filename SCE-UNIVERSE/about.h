@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "umaSCE_Page.h"
 
@@ -20,6 +20,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertOption("源代码", 5);
 			_ui.insertOption("依赖项", 6);
 			_ui.insertOption("联系我们", 7);
+
+			_ui.insertNewLine();
 			_ui.insertOption("返回", 0);
 
 			_ui.insertNewLine();
@@ -65,7 +67,29 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			}
 		}
 	};
+	class changelog :public umaSCE_Page
+	{
+	protected:
+		void buildPage() override
+		{
+			_ui.insertTitle("(关于) 更新日志");
+			_ui.insertList({
+				{"重置 用户界面",color::DEFAULT},
+				{"优化 用户交互",color::DEFAULT},
+				{"优化 目录结构",color::DEFAULT},
+				{"增加 V5算法",color::DEFAULT},
+				{"增加 CES算法",color::DEFAULT},
+				{"增加 支援卡对比",color::DEFAULT}
+				});
 
+			_ui.insertNewLine();
+			_ui.insertInput(true);
+		}
+		short handlePageInput(const string& input) override
+		{
+			return page::ABOUT;
+		}
+	};
 	class description : public umaSCE_Page
 	{
 	protected:
@@ -76,7 +100,7 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertNewLine();
 			_ui.insertText("核心功能:", color::GREEN);
 			_ui.insertText("多模型量化评估:", color::YELLOW);
-			_ui.insertText("本软件内嵌了v1至v4等多种独立的评估算法，这些模型分别计算支援卡的各项关键性能指标。评估指标包括但不限于：基础训练倍率、综合训练倍率、真实得意训练率、失效率等。这些模型的存在允许从不同的侧重点对支援卡进行综合评价。");
+			_ui.insertText("本软件内嵌了多种独立的评估算法，这些模型分别计算支援卡的各项关键性能指标。评估指标包括但不限于：基础训练倍率、综合训练倍率、真实得意训练率、失效率等。这些模型的存在允许从不同的侧重点对支援卡进行综合评价。");
 			_ui.insertText("交互式界面与可读性优化:", color::YELLOW);
 			_ui.insertText("尽管采用命令行接口，但本工具通过 fmt 库实现了彩色文本输出和结构化排版。这种设计旨在提高信息的层次感和用户的可读性，降低使用门槛。");
 
@@ -259,7 +283,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertTitle("(关于) 依赖项");
 			_ui.insertList({
 				{"fmt",color::DEFAULT},
-				{"icu",color::DEFAULT}
+				{"icu",color::DEFAULT},
+				{"indicators",color::DEFAULT}
 				});
 
 			_ui.insertNewLine();

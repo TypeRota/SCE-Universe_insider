@@ -1,7 +1,8 @@
-#pragma once
+﻿#pragma once
 #include <vector>
 #include "umaSCE_Core.h"
-#include "selector_for_linux.h"
+#include "selector_for_linux.h"#include <climits>
+
 extern umaSCE_main::umaSCE_Main uma1;
 extern std::vector<umaSCE_main::umaSCE_Main> compareUma;
 extern umaSCE_main::umaSCE_setting::umaSCE_SettingManager set1;
@@ -9,6 +10,11 @@ extern umaSCE_main::umaSCE_tools::Resources::Resocers res;
 
 namespace umaSCE_main::umaSCE_ui::umaSCE_page
 {
+	umaSCE_edu::umaSCE_EDU::EPT v5ex;
+	umaSCE_edu::umaSCE_EDU::EPT v5highest;
+	umaSCE_edu::umaSCE_EDU::EPT v5lowest;
+	int v5recMain = 0, v5recFold = 0, v5recSP = 0;
+
 	class start : public umaSCE_Page
 	{
 	protected:
@@ -59,27 +65,6 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 	{
 	private:
 		bool isUnique = false;
-		std::string displayEditInfo(std::string editContent,short olaValue)
-		{
-			_ui.display("您正在修改: " + editContent, true);
-			_ui.display("当前值: " + std::to_string(olaValue), true);
-			_ui.display("# ", false, color::YELLOW);
-			return _ui.getUserInput();
-		}
-		std::string displayEditInfo(std::string editContent, std::string olaValue)
-		{
-			_ui.display("您正在修改: " + editContent, true);
-			_ui.display("当前值: " + olaValue, true);
-			_ui.display("# ", false, color::YELLOW);
-			return _ui.getUserInput();
-		}
-		short toNum(std::string olaValue)
-		{
-			short num;
-			std::istringstream iss(olaValue);
-			if (!(iss >> num)) num = 0;
-			return num;
-		}
 	protected:
 		void buildPage() override
 		{
@@ -187,6 +172,16 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertOption("修改支援卡名称",1);
 			_ui.insertOption("清空预设", 2);
 			_ui.insertOption("开始评估", 3,color::GREEN);
+
+			if (set1.getSetting<bool>("isCalcV5"))
+			{
+				_ui.insertNewLine();
+				_ui.insertOptionWithoutNewLine("循环次数: { ", 4, color::GRAY);
+				_ui.insertSpan(std::to_string(set1.getSetting<int>("defaultLoopV5")), color::GRAY);
+				_ui.insertText(" }", color::GRAY);
+			}
+
+			_ui.insertNewLine();
 			_ui.insertOption("返回", 0);
 
 			_ui.insertNewLine();
@@ -325,7 +320,20 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			else if (input == "3")
 			{
 				uma1.evalV1();
-				return page::CALCULATE_MAIN;
+				if (!set1.getSetting<bool>("isCalcV5") || set1.getSetting<bool>("isV5rectify"))
+				{
+					return page::CALCULATE_MAIN;
+				}
+				if (set1.getSetting<bool>("isCalcV5") && !set1.getSetting<bool>("isV5rectify"))
+				{
+					return page::V5RECTIFY;
+				}
+				return page::ERR;
+			}
+			else if (input == "4")
+			{
+				set1.setSetting<int>("defaultLoopV5", toInt(displayEditInfo("循环次数", set1.getSetting<int>("defaultLoopV5"))));
+				return page::CURRENT;
 			}
 			else if (input == "0")
 			{
@@ -353,12 +361,12 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = select_file_linux(".UmaSCE_Data");
-				if (!filePath.empty()) 
+				umaSCE_main::umaSCE_tools::Resources::Resocers res;
+				bool filechoose = res.read(uma1);
+				if (filechoose) 
 				{
-					res.read(uma1,filePath);
-					//后续使用接口对接
-					return page::CALCULATE_MAIN;
+					res.read(uma1);
+					return page::EVALUATE;
 				}
 				else
 				{
@@ -441,8 +449,10 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 		{
 			if (input == "1")
 			{
-				std::wstring filePath = select_file_linux(".UmaSCE_Data");
-				if (!filePath.empty())
+				// umaSCE_main::umaSCE_tools::Resources::Resocers res;
+				// bool filechoose = res.read(uma1);
+				bool filechoose = false;
+				if (filechoose) 
 				{
 					//后续使用接口对接
 					return page::CURRENT;
@@ -478,6 +488,170 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			{
 				return page::CURRENT; // 保持在当前页面
 			}
+		}
+	};
+
+	//v5校正界面
+	class v5rectify :public umaSCE_Page
+	{
+	private:
+		int rectifyNum = 100000;
+	protected:
+		void buildPage() override
+		{
+			_ui.insertTitle("(V5) 校正");
+			set1.getSetting<bool>("isV5rectify") ?
+				_ui.insertHint("当前状态: { 已校正 }", color::GREEN) : _ui.insertHint("当前状态: { 未校正 }", color::RED);
+			
+			_ui.insertNewLine();
+			_ui.insertOption("速度", 100);
+			_ui.insertText("{ " + std::to_string(set1.getSetting<vector<int>>("v5DefaultSpeed")[0]) + "(主) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultSpeed")[1]) + "(副) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultSpeed")[2]) + "(SP) }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("耐力", 101);
+			_ui.insertText("{ " + std::to_string(set1.getSetting<vector<int>>("v5DefaultStamina")[0]) + "(主) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultStamina")[1]) + "(副) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultStamina")[2]) + "(SP) }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("力量", 102);
+			_ui.insertText("{ " + std::to_string(set1.getSetting<vector<int>>("v5DefaultPower")[0]) + "(主) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultPower")[1]) + "(副) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultPower")[2]) + "(SP) }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("根性", 103);
+			_ui.insertText("{ " + std::to_string(set1.getSetting<vector<int>>("v5DefaultGuts")[0]) + "(主) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultGuts")[1]) + "(副) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultGuts")[2]) + "(SP) }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("智力", 104);
+			_ui.insertText("{ " + std::to_string(set1.getSetting<vector<int>>("v5DefaultWit")[0]) + "(主) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultWit")[1]) + "(副) " +
+				std::to_string(set1.getSetting<vector<int>>("v5DefaultWit")[2]) + "(SP) }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("校正全部", 1);
+			_ui.insertOptionWithoutNewLine("校正次数 : { ", 2);
+			_ui.insertText(std::to_string(rectifyNum) + " }");
+
+			_ui.insertNewLine();
+			_ui.insertOption("返回", 0);
+
+			_ui.insertInput();
+
+		}
+		short handlePageInput(const string& input) override
+		{
+			umaSCE_Main uma0;
+			uma0.getAttributes(
+				{ "",0 },
+				{ 0,0,0,0,0 },
+				{ 0,0,0,0,0 },
+				{ 0,0,0,0,0,0 }
+			);
+			if (input == "100")
+			{
+				uma0.getType(0);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
+			}
+			else if (input == "101")
+			{
+				uma0.getType(1);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
+			}
+			else if (input == "102")
+			{
+				uma0.getType(2);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultPower", { ept.v5main,ept.v5fold,ept.v5sp });
+			}
+			else if (input == "103")
+			{
+				uma0.getType(3);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultGuts", { ept.v5main,ept.v5fold,ept.v5sp });
+			}
+			else if (input == "104")
+			{
+				uma0.getType(4);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultWit", { ept.v5main,ept.v5fold,ept.v5sp });
+			}
+			else if (input == "1")
+			{
+				uma0.getType(0);
+				umaSCE_edu::umaSCE_EDU edu;
+				edu.run(uma0, rectifyNum);
+				auto ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
+				set1.setSetting<bool>("isV5Speedrectify",true);
+
+				uma0.getType(1);
+				edu.run(uma0, rectifyNum);
+				ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
+				set1.setSetting<bool>("isV5Staminarectify", true);
+
+				uma0.getType(2);
+				edu.run(uma0, rectifyNum);
+				ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultPower", { ept.v5main,ept.v5fold,ept.v5sp });
+				set1.setSetting<bool>("isV5Powerrectify", true);
+
+				uma0.getType(3);
+				edu.run(uma0, rectifyNum);
+				ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultGuts", { ept.v5main,ept.v5fold,ept.v5sp });
+				set1.setSetting<bool>("isV5Gutsrectify", true);
+
+				uma0.getType(4);
+				edu.run(uma0, rectifyNum);
+				ept = edu.pushExEpt();
+				set1.setSetting<std::vector<int>>("v5DefaultWit", { ept.v5main,ept.v5fold,ept.v5sp });
+				set1.setSetting<bool>("isV5Witrectify", true);
+			}
+			else if (input == "2")
+			{
+				rectifyNum = toInt(displayEditInfo("校正次数", rectifyNum));
+			}
+			else if (input == "0")
+			{
+				return page::CALCULATE;
+			}
+
+			if (set1.getSetting<bool>("isV5Speedrectify"))
+			{
+				if (set1.getSetting<bool>("isV5Staminarectify"))
+				{
+					if (set1.getSetting<bool>("isV5Powerrectify"))
+					{
+						if (set1.getSetting<bool>("isV5Gutsrectify"))
+						{
+							if (set1.getSetting<bool>("isV5Witrectify"))
+							{
+								set1.setSetting<bool>("isV5rectify", true);
+							}
+						}
+					}
+				}
+			}
+			return page::CURRENT;
 		}
 	};
 
@@ -520,7 +694,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 					return;
 				}
 				_ui.insertHint("计算成功！");
-			}if (set1.getSetting<bool>("isCalcV4"))
+			}
+			if (set1.getSetting<bool>("isCalcV4"))
 			{
 				_ui.insertHint("正在计算V4评分...", color::GRAY);
 				if (!uma1.evalV4())
@@ -530,17 +705,66 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 					return;
 				}
 				_ui.insertHint("计算成功！");
+			}
 
+			_ui.insertNewLine();
+			_ui.insertInput(true);
+		}
+		short handlePageInput(const std::string& input) override
+		{
+			if (!isPass)
+			{
+				return page::CALCULATE_V5;
+			}
+			else
+			{
+				return page::RESULT;
+			}
+		}
+	};
+	class calculate_v5 :public umaSCE_Page
+	{
+	private:
+		bool isPass = false;
+	protected:
+		void buildPage() override
+		{
+			if (set1.getSetting<bool>("isCalcV5"))
+			{
+				_ui.display("评估中...",true,color::YELLOW);
+				_ui.display("------------", true, color::DEFAULT);
+				_ui.display("+ 正在计算V5... +", true, color::GRAY);
+				umaSCE_edu::umaSCE_EDU edu;
+				if (!edu.run(uma1, set1.getSetting<int>("defaultLoopV5")))
+				{
+					_ui.insertHint("计算失败，这是什么鬼错误。", color::RED);
+					_ui.insertInput(true);
+					return;
+				}
+				v5ex = edu.pushExEpt();
+				v5highest = edu.pushHighestEpt();
+				v5lowest = edu.pushLowestEpt();
+				
+				_ui.insertNewLine();
+				_ui.insertHint("V5计算成功！");
 			}
 			isPass = true;
 
 			_ui.insertNewLine();
 			_ui.insertHint("计算完成！");
 
+			if (set1.getSetting<bool>("isAutoSaveCardData"))
+			{
+				//保存文件
+				res.write(uma1,set1.getSetting<std::wstring>("cardDataSavePath"));
+				_ui.insertNewLine();
+				_ui.insertHint("支援卡保存成功！");
+			}
+
 			_ui.insertNewLine();
 			_ui.insertInput(true);
 		}
-		short handlePageInput(const std::string& input) override
+		short handlePageInput(const string& input) override
 		{
 			if (!isPass)
 			{
@@ -643,13 +867,55 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 				_ui.insertSpan("V4SP评分: ");
 				_ui.insertText(std::to_string(uma1.pushIntEpt("v4sp")), color::PINK);
 			}
-			
+			if (set1.getSetting<bool>("isCalcV5"))
+			{
+				switch (uma1.pushType())
+				{
+				case 0:
+					v5recMain = set1.getSetting<std::vector<int>>("v5DefaultSpeed")[0];
+					v5recFold = set1.getSetting<std::vector<int>>("v5DefaultSpeed")[1];
+					v5recSP = set1.getSetting<std::vector<int>>("v5DefaultSpeed")[2];
+					break;
+				case 1:
+					v5recMain = set1.getSetting<std::vector<int>>("v5DefaultStamina")[0];
+					v5recFold = set1.getSetting<std::vector<int>>("v5DefaultStamina")[1];
+					v5recSP = set1.getSetting<std::vector<int>>("v5DefaultStamina")[2];
+					break;
+				case 2:
+					v5recMain = set1.getSetting<std::vector<int>>("v5DefaultPower")[0];
+					v5recFold = set1.getSetting<std::vector<int>>("v5DefaultPower")[1];
+					v5recSP = set1.getSetting<std::vector<int>>("v5DefaultPower")[2];
+					break;
+				case 3:
+					v5recMain = set1.getSetting<std::vector<int>>("v5DefaultGuts")[0];
+					v5recFold = set1.getSetting<std::vector<int>>("v5DefaultGuts")[1];
+					v5recSP = set1.getSetting<std::vector<int>>("v5DefaultGuts")[2];
+					break;
+				case 4:
+					v5recMain = set1.getSetting<std::vector<int>>("v5DefaultWit")[0];
+					v5recFold = set1.getSetting<std::vector<int>>("v5DefaultWit")[1];
+					v5recSP = set1.getSetting<std::vector<int>>("v5DefaultWit")[2];
+					break;
+				default:
+					break;
+				}
+				_ui.insertNewLine();
+				_ui.insertText("V5期望评分: { " + std::to_string(v5ex.v5main - v5recMain) + "(主) " + std::to_string(v5ex.v5fold - v5recFold) + "(副) " + std::to_string(v5ex.v5sp - v5recSP) + "(SP) }");
+				_ui.insertText("V5最高评分: { " + std::to_string(v5highest.v5main - v5recMain) + "(主) " + std::to_string(v5highest.v5fold - v5recFold) + "(副) " + std::to_string(v5highest.v5sp - v5recSP) + "(SP) }");
+				_ui.insertText("V5最低评分: { " + std::to_string(v5lowest.v5main - v5recMain) + "(主) " + std::to_string(v5lowest.v5fold - v5recFold) + "(副) " + std::to_string(v5lowest.v5sp - v5recSP) + "(SP) }");
+			}
+
 			_ui.insertNewLine();
 			_ui.insertOption("修改支援卡名称", 1);
 			_ui.insertOption("修改属性", 2);
 			_ui.insertOption("重新评估", 3);
 			_ui.insertOption("保存预设", 4);
 			_ui.insertOption("转到支援卡对比", 5);
+
+			_ui.insertNewLine();
+			_ui.insertOption("回到开始界面", 6);
+
+			_ui.insertNewLine();
 			_ui.insertOption("退出程序", 0);
 
 			_ui.insertNewLine();
@@ -675,13 +941,18 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			else if (input == "4")
 			{
 				//保存
-				res.write(uma1,uma1.pushName());
+				umaSCE_main::umaSCE_tools::Resources::Resocers res;
+				res.write(uma1);
 				return page::CURRENT;
 			}
 			else if (input == "5")
 			{
 				compareUma.push_back(uma1);
 				return page::COMPARE;
+			}
+			else if (input == "6")
+			{
+				return page::START;
 			}
 			else if (input == "0")
 			{
@@ -693,4 +964,4 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			}
 		}
 	};
-}
+} 

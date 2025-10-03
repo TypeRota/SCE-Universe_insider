@@ -1,8 +1,9 @@
-#pragma once
+﻿#pragma once
 #include"umaSCE_Setting.h"
 #include <string>
 #include <unicode/unistr.h>
 #include <unicode/ucnv.h>
+#include<climits>
 #include <stdexcept>
 extern umaSCE_main::umaSCE_Main uma1;
 extern umaSCE_main::umaSCE_setting::umaSCE_SettingManager set1;
@@ -21,6 +22,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertOption("系统", 4);
 			_ui.insertOption("预览", 5);
 			_ui.insertOption("开发者", 6);
+
+			_ui.insertNewLine();
 			_ui.insertOption("返回", 0);
 
 			_ui.insertNewLine();
@@ -65,28 +68,6 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 
 	class display : public umaSCE_Page
 	{
-	private:
-		std::string displayEditInfo(std::string editContent, short oldValue)
-		{
-			_ui.display("您正在修改: " + editContent, true);
-			_ui.display("当前值: " + std::to_string(oldValue), true);
-			_ui.display("# ", false, color::YELLOW);
-			return _ui.getUserInput();
-		}
-		std::string displayEditInfo(std::string editContent, std::string oldValue)
-		{
-			_ui.display("您正在修改: " + editContent, true);
-			_ui.display("当前值: " + oldValue , true);
-			_ui.display("# ", false, color::YELLOW);
-			return _ui.getUserInput();
-		}
-		unsigned short toNum(std::string olaValue)
-		{
-			unsigned short num;
-			std::istringstream iss(olaValue);
-			if (!(iss >> num)) num = 0;
-			return num;
-		}
 	protected:
 		void buildPage() override
 		{
@@ -167,7 +148,6 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			}
 			else if (input == "6")
 			{
-				std::cout << 1;
 				set1.setSetting<std::string>("homeTitle", displayEditInfo("主界面标题", set1.getSetting<std::string>("homeTitle")));
 			}
 			else if (input == "0")
@@ -218,6 +198,25 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 				_ui.insertText("关 }");
 			}
 			_ui.insertNewLine();
+			_ui.insertOptionWithoutNewLine("计算模拟育成评分 { ", 4);
+			if (set1.getSetting<bool>("isCalcV5"))
+			{
+				_ui.insertText("开 }");
+				_ui.insertHint("开启后会计算V5评分", color::GRAY);
+				if (set1.getSetting<bool>("isCalcV5"))
+				{
+					_ui.insertOption("默认循环次数: { " + std::to_string(set1.getSetting<int>("defaultLoopV5")) + " }", 5);
+					_ui.insertHint("最大循环次数: " + std::to_string(INT_MAX), color::GRAY);
+					set1.getSetting<bool>("isV5rectify") ?
+						_ui.insertOption("校正 : { 已校正 }", 6) : _ui.insertOption("校正 : { 未校正 }", 6);
+				}
+			}
+			else
+			{
+				_ui.insertText("关 }");
+			}
+
+			_ui.insertNewLine();
 			_ui.insertOption("返回", 0);
 
 			_ui.insertNewLine();
@@ -240,6 +239,26 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 				set1.toggleSetting("isCalcV4");
 				return page::CURRENT;
 			}
+			else if (input == "4")
+			{
+				set1.toggleSetting("isCalcV5");
+				return page::CURRENT;
+			}
+			else if (input == "5")
+			{
+				if (set1.getSetting<bool>("isCalcV5"))
+				{
+					set1.setSetting<int>("defaultLoopV5", toInt(displayEditInfo("默认循环次数", set1.getSetting<int>("defaultLoopV5"))));
+				}
+				return page::CURRENT;
+			}
+			else if (input == "6")
+			{
+				if (set1.getSetting<bool>("isCalcV5"))
+				{
+					return page::V5RECTIFY;
+				}
+			}
 			else if (input == "0")
 			{
 				return page::SETTING;
@@ -253,7 +272,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 	class file : public umaSCE_Page
 	{
 	private:
-		std::string ws2s(const std::wstring& wstr) {
+		std::string ws2s(const std::wstring& wstr) 
+		{
 			UErrorCode status = U_ZERO_ERROR;
 			// 获取默认的转换器
 			UConverter* conv = ucnv_open(NULL, &status);
@@ -299,14 +319,14 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertHint("影响自动保存时的路径", color::GRAY);
 			_ui.insertText("{ " + ws2s(set1.getSetting<wstring>("cardDataSavePath")) + " }");
 
-			_ui.insertNewLine();
-			_ui.insertOption("支援卡默认打开路径", 3);
-			_ui.insertHint("影响打开支援卡时的路径", color::GRAY);
-			_ui.insertText("{ " + ws2s(set1.getSetting<wstring>("cardDataOpenPath")) + " }");
+			//_ui.insertNewLine();
+			//_ui.insertOption("支援卡默认打开路径", 3);
+			//_ui.insertHint("影响打开支援卡时的路径", color::GRAY);
+			//_ui.insertText("{ " + ws2s(set1.getSetting<wstring>("cardDataOpenPath")) + " }");
 
 			_ui.insertNewLine();
-			_ui.insertOption("设置文件导出路径", 4);
-			_ui.insertHint("影响导出设置文件时的路径", color::GRAY);
+			_ui.insertOption("配置文件导出路径", 3);
+			_ui.insertHint("影响导出配置文件时的路径", color::GRAY);
 			_ui.insertText("{ " + ws2s(set1.getSetting<wstring>("settingDataSavePath")) + " }");
 
 			_ui.insertNewLine();
@@ -323,19 +343,114 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			}
 			else if (input == "2")
 			{
-
+				set1.setSetting<std::wstring>("cardDataSavePath",selectFolder());
 			}
+			//else if (input == "3")
+			//{
+			//	set1.setSetting<std::wstring>("cardDataOpenPath", selectFolder());
+			//}
 			else if (input == "3")
 			{
-
-			}
-			else if (input == "4")
-			{
-
+				set1.setSetting<std::wstring>("settingDataSavePath", selectFolder());
 			}
 			else if (input == "0")
 			{
 				return page::SETTING;
+			}
+			return page::CURRENT;
+		}
+	};
+	class system : public umaSCE_Page
+	{
+	protected:
+		void buildPage() override
+		{
+			_ui.insertTitle("(设置) 系统");
+			_ui.insertHint("暂无设置", color::GRAY);
+
+			_ui.insertNewLine();
+			_ui.insertOption("返回", 0);
+
+			_ui.insertNewLine();
+			_ui.insertInput();
+		}
+		short handlePageInput(const string& input) override
+		{
+			if (input == "0")
+			{
+				return page::SETTING;
+			}
+			return page::CURRENT;
+		}
+	};
+	class preview : public umaSCE_Page
+	{
+	protected:
+		void buildPage() override
+		{
+			_ui.insertTitle("(设置) 预览");
+			_ui.insertOptionWithoutNewLine("Declincrease评估 { ", 10);
+			if (set1.getSetting<bool>("isCalcDI"))
+			{
+				_ui.insertText("开 }");
+			}
+			else
+			{
+				_ui.insertText("关 }");
+			}
+
+			_ui.insertNewLine();
+			_ui.insertOptionWithoutNewLine("模拟评分(V5) { ", 11);
+			if (set1.getSetting<bool>("isCalcV5"))
+			{
+				_ui.insertText("开 }");
+			}
+			else
+			{
+				_ui.insertText("关 }");
+			}
+
+			_ui.insertNewLine();
+			_ui.insertOption("返回", 0);
+			
+			_ui.insertNewLine();
+			_ui.insertInput();
+		}
+		short handlePageInput(const string& input) override
+		{
+			if (input == "0")
+			{
+				return page::SETTING;
+			}
+			else if (input == "10")
+			{
+				set1.toggleSetting("isCalcDI");
+			}
+			else if (input == "11")
+			{
+				set1.toggleSetting("isCalcV5");
+			}
+			return page::CURRENT;
+		}
+	};
+	class develop : public umaSCE_Page
+	{
+	protected:
+		void buildPage() override
+		{
+			_ui.insertTitle("(设置) 开发者");
+			_ui.insertOptionWithoutNewLine("WebUI端口 { ",1);
+			_ui.insertSpan(std::to_string(set1.getSetting<unsigned short>("port")));
+			_ui.insertText(" }");
+
+			_ui.insertNewLine();
+			_ui.insertInput();
+		}
+		short handlePageInput(const string& input) override
+		{
+			if (input == "1")
+			{
+				set1.setSetting<unsigned short>("port", toNum(displayEditInfo("WebUI端口", std::to_string(set1.getSetting<unsigned short>("port")))));
 			}
 			return page::CURRENT;
 		}

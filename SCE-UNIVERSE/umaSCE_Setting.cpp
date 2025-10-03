@@ -1,4 +1,4 @@
-#include "umaSCE_Setting.h"
+﻿#include "umaSCE_Setting.h"
 
 // void umaSCE_main::umaSCE_setting::umaSCE_Setting::pushSettingBool(const std::string& settingOption, bool& carrier)
 // {

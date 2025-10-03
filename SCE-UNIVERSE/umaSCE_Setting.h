@@ -1,7 +1,8 @@
-#pragma once
+﻿#pragma once
 #include<string>
 #include<any>
 #include <memory>
+#include<vector>
 #include <map>
 #include <stdexcept>
 namespace umaSCE_main::umaSCE_setting
@@ -109,6 +110,27 @@ namespace umaSCE_main::umaSCE_setting
 			}
 		}
 	};
+	class umaSCE_SettingInt : public umaSCE_SettingItem
+	{
+	private:
+		std::string key;
+		int value;
+	public:
+		explicit umaSCE_SettingInt(const std::string& k, int v) :key(k), value(v) {};
+		const std::string& getKey() const override { return key; };
+		std::any getValue() const override { return value; };
+		void setValue(const std::any& v) override
+		{
+			try
+			{
+				value = std::any_cast<int>((v));
+			}
+			catch (const std::bad_any_cast& e)
+			{
+				return;
+			}
+		}
+	};
 	class umaSCE_SettingWstring : public umaSCE_SettingItem
 	{
 	private:
@@ -149,6 +171,70 @@ namespace umaSCE_main::umaSCE_setting
 			{
 				return;
 			}
+		}
+	};
+	class umaSCE_SettingVectorInt : public umaSCE_SettingItem
+	{
+	private:
+		std::string key;
+		std::vector<int> value;
+	public:
+		explicit umaSCE_SettingVectorInt(const std::string& k, std::vector<int> v) :key(k), value(v) {};
+		const std::string& getKey() const override { return key; };
+		std::any getValue() const override { return value; };
+		void setValue(const std::any& v) override
+		{
+			try
+			{
+				value = std::any_cast<std::vector<int>>((v));
+			}
+			catch (const std::bad_any_cast& e)
+			{
+				return;
+			}
+		}
+	};
+
+
+	class umaSCE_SettingBuilder
+	{
+	private:
+		umaSCE_SettingManager set;
+	public:
+		umaSCE_SettingBuilder& addBool(const std::string& key, bool defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingBool>(key, defaultValue));
+			return *this;
+		}
+		umaSCE_SettingBuilder& addUnshort(const std::string& key, unsigned short defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingUnshort>(key, defaultValue));
+			return *this;
+		}
+		umaSCE_SettingBuilder& addInt(const std::string& key, int defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingInt>(key, defaultValue));
+			return *this;
+		}
+		umaSCE_SettingBuilder& addWstring(const std::string& key, std::wstring defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingWstring>(key, defaultValue));
+			return *this;
+		}
+		umaSCE_SettingBuilder& addString(const std::string& key, std::string defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingString>(key, defaultValue));
+			return *this;
+		}
+		umaSCE_SettingBuilder& addVectorInt(const std::string& key, std::vector<int> defaultValue)
+		{
+			set.addSetting(std::make_unique<umaSCE_SettingVectorInt>(key, defaultValue));
+			return *this;
+		}
+
+		void build(umaSCE_SettingManager& target)
+		{
+			target = std::move(set);
 		}
 	};
 }

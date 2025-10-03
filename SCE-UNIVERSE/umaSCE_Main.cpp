@@ -1,4 +1,5 @@
-#include "umaSCE_Main.h"
+﻿#include "umaSCE_Main.h"
+#include"umaSCE_EDU.h"
 #include <iostream>
 using namespace umaSCE_main;
 
@@ -371,21 +372,20 @@ void umaSCE_main::umaSCE_Main::pushEpt(const std::string& attr, int& carrier) co
 {
 	 if (attr == "v3")
 	{
-		carrier = static_cast<float>(_ept.v3);
+		carrier = (_ept.v3);
 	}
 	else if (attr == "v4main")
 	{
-		carrier = static_cast<float>(_ept.v4main);
+		carrier = (_ept.v4main);
 	}
 	else if (attr == "v4fold")
 	{
-		carrier = static_cast<float>(_ept.v4fold);
+		carrier = (_ept.v4fold);
 	}
 	else if (attr == "v4sp")
 	{
-		carrier = static_cast<float>(_ept.v4sp);
+		carrier = (_ept.v4sp);
 	}
-
 }
 
 float umaSCE_main::umaSCE_Main::pushEpt(const std::string& attr) const noexcept

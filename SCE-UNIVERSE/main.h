@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "umaSCE_Page.h"
 
@@ -15,6 +15,8 @@ namespace umaSCE_main::umaSCE_ui::umaSCE_page
 			_ui.insertOption("开始", 1);
 			_ui.insertOption("设置", 2);
 			_ui.insertOption("关于", 3);
+
+			_ui.insertNewLine();
 			_ui.insertOption("退出", 0);
 
 			_ui.insertNewLine();
