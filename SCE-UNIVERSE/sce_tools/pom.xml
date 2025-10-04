@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cn.oraclestar.tools.sce</groupId>
+    <artifactId>sce_tools</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <!-- (可选) 增加一个属性来统一管理项目编码 -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- =============================================================== -->
+    <!--  ↓↓↓ 你需要添加的就是下面这个 <dependencies> 代码块 ↓↓↓  -->
+    <!-- =============================================================== -->
+    <dependencies>
+        <!-- org.json 库的依赖 -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20240303</version> <!-- 这是目前较新的稳定版本 -->
+        </dependency>
+
+        <!-- (可选) 如果你未来需要写单元测试，可以添加 JUnit 5 依赖 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope> <!-- scope>test</scope> 表示这个依赖只在测试时需要 -->
+        </dependency>
+    </dependencies>
+    <!-- =============================================================== -->
+    <!--  ↑↑↑ 添加结束 ↑↑↑                                           -->
+    <!-- =============================================================== -->
+
+</project>
