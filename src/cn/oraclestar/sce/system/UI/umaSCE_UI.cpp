@@ -1,0 +1,268 @@
+﻿#include <iostream>
+#include<fmt/core.h>
+#include "umaSCE_UI.h"
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::post(const std::string& textContent, const fmt::v11::rgb& color)
+{
+	fmt::print(fmt::fg(color), "{}", textContent);
+}
+
+bool umaSCE_main::umaSCE_ui::umaSCE_UI::build()
+{
+	if(!isBuild)
+	{
+		auto it = article.begin();
+		if (buildLine != 0)
+		{
+			buildLine++;
+		}
+		std::advance(it, buildLine);
+		//规则：
+		//1.在标题后插入与标题同等长度的--，作为标题的分割线
+		//2.列表由a开始，逐级递增
+		//3.1 错误提示(color::RED)： ×textContent×
+		//3.2 警告提示(color::YELLOW)： !textContent!
+		//3.3 消息提示(color::GREEN)： -textContent-
+		//3.4 其他提示(其余颜色)： +textContent+
+		for(; it != article.end(); ++it)
+		{
+			try 
+			{
+				switch (it->type)
+				{
+				case type::TITLE:
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
+					it = article.insert(std::next(it), { type::TEXT, std::string((std::prev(it)->textContent.size())*1, '-') });
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
+					buildLine += 3; //标题占三行
+					break;
+				case type::LIST:
+					it->textContent = std::string(1, listPrefix++) + ". " + it->textContent;
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
+					buildLine += 2; //列表占两行
+					break;
+				case type::HINT:
+					switch (it->color.r)
+					{
+					case 255:
+						it->textContent = "× " + it->textContent + " ×"; //错误提示
+						it = article.insert(std::next(it), { type::NEWLINE, "" });
+						break;
+					case 250:
+						it->textContent = "! " + it->textContent + " !"; //警告提示
+						it = article.insert(std::next(it), { type::NEWLINE, "" });
+						break;
+					case 83:
+						it->textContent = "- " + it->textContent + " -"; //消息提示
+						it = article.insert(std::next(it), { type::NEWLINE, "" });
+						break;
+					default:
+						it->textContent = "+ " + it->textContent + " +"; //其他提示
+						it = article.insert(std::next(it), { type::NEWLINE, "" });
+						break;
+					}
+					buildLine += 2; //提示占两行
+					break;
+				case type::TEXT:
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
+					buildLine += 2; //文本占两行
+					break;
+				case type::OPTION:
+					it = article.insert(std::next(it), { type::NEWLINE, "" });
+					buildLine += 2; //选项占两行
+					break;
+				case type::INPUT:
+					buildLine++; //输入框占一行
+					break;
+				case type::SPAN:
+					buildLine++; //Span占一行
+					break;
+				case type::NEWLINE:
+					buildLine++; //换行占一行
+					break;
+				case type::OPTION_WITHOUT_NEWLINE:
+					buildLine++; //换行占一行
+					break;
+				default:
+					it = article.erase(it); //删除未知类型的元素
+					break;
+				}
+			}
+			catch (const char& err)
+			{
+				throw("umaSCE_main::umaSCE_ui::build ：未知错误");
+			}
+		}
+	}
+	isBuild = true;
+	return true;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertTitle(const std::string& textContent, fmt::rgb color)
+{
+	article.push_back({type::TITLE,textContent,color});
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertText(const std::string& textContent, fmt::rgb color)
+{
+	article.push_back({ type::TEXT, textContent, color });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertSpan(const std::string& textContent, fmt::rgb color)
+{
+	article.push_back({ type::SPAN, textContent, color });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertHint(const std::string& textContent, fmt::rgb color)
+{
+	article.push_back({ type::HINT, textContent, color });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertInput(const bool& isPause,fmt::rgb color)
+{
+	if (!isPause)
+	{
+		article.push_back({ type::INPUT,"# ",color });
+	}
+	else 
+	{
+		article.push_back({ type::INPUT,"按下回车继续...",color });
+	}
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertNewLine()
+{
+	article.push_back({ type::NEWLINE, "" });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertOption(const std::string& textContent, const short& index, fmt::rgb color)
+{
+	std::string fullOption = "[" + std::to_string(index) + "] " + textContent;
+	article.push_back({ type::OPTION, fullOption, color });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::insertOptionWithoutNewLine(const std::string& textContent, const short& index, fmt::rgb color)
+{
+	std::string fullOption = "[" + std::to_string(index) + "] " + textContent;
+	article.push_back({ type::OPTION_WITHOUT_NEWLINE, fullOption, color });
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::display(const std::string& textContent, bool isNewLine, fmt::rgb color)
+{
+	fmt::print(fmt::fg(color), "{}", textContent);
+	if (isNewLine)
+	{
+		std::cout << std::endl;
+	}
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::erase(unsigned int& line)
+{
+	if (line >= article.size())
+	{
+		throw("umaSCE_main::umaSCE_ui::erase ：行号超出范围");
+	}
+	auto it = article.begin();
+	std::advance(it, line);
+	article.erase(it);
+	if (listPrefix > 'a')
+	{
+		listPrefix--;
+	}
+	else
+	{
+		listPrefix = 'a';
+	}
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::erase(unsigned int& startLine, unsigned int& endLine)
+{
+	if (startLine >= article.size() || endLine >= article.size() || startLine > endLine)
+	{
+		throw("umaSCE_main::umaSCE_ui::erase ：行号超出范围或起始行大于结束行");
+	}
+	auto startIt = article.begin();
+	auto endIt = article.begin();
+	std::advance(startIt, startLine);
+	std::advance(endIt, endLine + 1); // endIt is exclusive
+	article.erase(startIt, endIt);
+	if (listPrefix > 'a')
+	{
+		listPrefix -= (endLine - startLine + 1);
+	}
+	else
+	{
+		listPrefix = 'a';
+	}
+	if (isBuild)isBuild = false;
+}
+
+void umaSCE_main::umaSCE_ui::umaSCE_UI::resetList() noexcept
+{
+	listPrefix = 'a';
+	if (isBuild)isBuild = false;
+}
+
+std::string umaSCE_main::umaSCE_ui::umaSCE_UI::getUserInput()
+{
+	std::string input;
+	std::getline(std::cin, input);
+	return input;
+}
+
+bool umaSCE_main::umaSCE_ui::umaSCE_UI::run()
+{
+	if (isBuild)
+	{
+		return true;
+	}
+	if (!build())
+	{
+		throw("umaSCE_main::umaSCE_ui::run ：构建失败");
+	}
+	for (const auto& it : article)
+	{
+		switch (it.type)
+		{
+		case type::TITLE:
+			post(it.textContent,it.color);
+			break;
+		case type::TEXT:
+			post(it.textContent, it.color);
+			break;
+		case type::HINT:
+			post(it.textContent, it.color);
+			break;
+		case type::LIST:
+			post(it.textContent, it.color);
+			break;
+		case type::OPTION:
+			post(it.textContent, it.color);
+			break;
+		case type::NEWLINE:
+			std::cout << std::endl;
+			break;
+		case type::INPUT:
+			post(it.textContent, it.color);
+			break;
+		case type::SPAN:
+			post(it.textContent, it.color);
+			break;
+		case type::OPTION_WITHOUT_NEWLINE:
+			post(it.textContent, it.color);
+			break;
+		default:
+			throw("umaSCE_main::umaSCE_ui::run ：不存在的类型");
+		}
+	}
+	return true;
+}

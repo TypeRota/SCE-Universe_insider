@@ -1,7 +1,0 @@
-﻿#include "umaSCE_CES.h"
-
-double umaSCE_main::umaSCE_ces::umaSCE_CES::evalCES(double a, double rho)
-{
-    utility = (calculateCES(uma.pushEpt("allFriendshipRate"), uma.pushEpt("allNonSpecialtyRate"), a, rho));
-    return utility;
-}
