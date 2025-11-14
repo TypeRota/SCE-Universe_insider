@@ -70,8 +70,8 @@ abstract public class ui_header {
         buildLine = 0;
     };
     
-    abstract public void erase(int line);
-    abstract public void erase(int startLine, int endLine);
+    abstract public void erase(int line) throws Exception;
+    abstract public void erase(int startLine, int endLine) throws Exception;
     abstract public void resetList();
     public static void cls(){
         try{
@@ -86,6 +86,6 @@ abstract public class ui_header {
         };
     };
     abstract public String getUserInput();
-    abstract public boolean run();
+    abstract public boolean run() throws Exception;
 }
 
