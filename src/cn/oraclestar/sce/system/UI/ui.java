@@ -7,7 +7,11 @@ import java.util.Scanner;
 // import cn.oraclestar.sce.system.UI.fmt.rgb;
 import cn.oraclestar.sce.system.UI.fmt.*;
 
-public class ui extends ui_header {
+public class UI extends ui_header {
+    public UI(){
+        super();
+    }
+
     protected void post(String textContent,rgb color)
     {
         fmt.print(fmt.fg(color), "{}", textContent);

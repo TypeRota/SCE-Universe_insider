@@ -1,9 +1,15 @@
 package cn.oraclestar.sce.App;
 
-import cn.oraclestar.sce.system.UI.type;
-
 public class App {
     public static void main(String[] args) throws Exception {
-        // System.out.println(type.a);
+        // // fmt.print(fmt.fg(Color.BLUE),"{}","你好");
+        // File a = null;
+        // a =gui.selector();
+        // FileReader b = new FileReader(a);
+        // int c;
+        // while((c = b.read()) != -1){
+        //     System.out.print((char)c);
+        // }
+
     }
 }
