@@ -1,5 +1,7 @@
 package cn.oraclestar.sce.system.pages;
 
+import java.util.Scanner;
+
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.UI.UI;
 
@@ -26,6 +28,21 @@ abstract public class pageheader {
         _ui.display("当前值: " + oldValue, true);
         _ui.display("# ", false, Color.YELLOW);
         return _ui.getUserInput();
+    }
+    protected int toInt(String olaValue){
+        Scanner scanner = new Scanner(olaValue);
+        if(scanner.hasNextInt()){
+            return scanner.nextInt();
+        }
+        return 0;
+    }
+    @Deprecated
+    protected short toNum(String olaValue){
+        Scanner scanner = new Scanner(olaValue);
+        if(scanner.hasNextInt()){
+            return (short)scanner.nextInt();
+        }
+        return 0;
     }
     
 }
