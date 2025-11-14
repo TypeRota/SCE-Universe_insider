@@ -1,6 +1,18 @@
 package cn.oraclestar.sce.system.UI;
 
+import cn.oraclestar.sce.system.UI.fmt.rgb;
+
 public class Tiles {
+    public Tiles(short type,String text,rgb colorRgb){
+        this.type =type;
+        this.textContent = text;
+        this.color =colorRgb;
+    }
+    @Deprecated
+    public Tiles(short type,String text){
+        this.type =type;
+        this.textContent = text;
+    }
     /*
     * 0-文本
     * 1-提示

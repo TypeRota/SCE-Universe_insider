@@ -1,5 +1,7 @@
 package cn.oraclestar.sce.system.UI;
 
+import cn.oraclestar.sce.system.UI.fmt.rgb;
+
 public class Color {
     public static rgb DEFAULT = new rgb(253, 254, 255);
 	public static rgb RED = new rgb(255, 107, 107);
