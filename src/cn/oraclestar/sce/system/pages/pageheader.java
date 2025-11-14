@@ -5,7 +5,7 @@ import java.util.Scanner;
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.UI.UI;
 
-abstract public class pageheader {
+abstract public class pageheader implements AutoCloseable {
     protected static UI _ui = new UI();
     // @Deprecated
     // abstract void buildPage();
@@ -32,6 +32,7 @@ abstract public class pageheader {
     protected int toInt(String olaValue){
         Scanner scanner = new Scanner(olaValue);
         if(scanner.hasNextInt()){
+            // scanner.close();
             return scanner.nextInt();
         }
         return 0;
@@ -45,4 +46,9 @@ abstract public class pageheader {
         return 0;
     }
     
+    // abstract public ~umaSCE_Page
+    @Override
+    public void close(){};
+
+    abstract public short run() throws Exception;
 }

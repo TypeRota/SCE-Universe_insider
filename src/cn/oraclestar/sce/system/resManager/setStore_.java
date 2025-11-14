@@ -1,4 +1,4 @@
-package cn.oraclestar.sce.system;
+package cn.oraclestar.sce.system.resManager;
 
 import java.util.HashMap;
 import java.util.Map;
