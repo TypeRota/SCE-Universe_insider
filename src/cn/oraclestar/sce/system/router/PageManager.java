@@ -16,6 +16,6 @@ abstract public class PageManager extends pageheader {
     abstract public void start() throws Exception;
 
     //Overrive
-    public void buildPage(){};
-    public short handlePageInput(String input){return 0;};
+    protected void buildPage() throws Exception{};
+    protected short handlePageInput(String input){return 0;};
 }

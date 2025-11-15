@@ -319,7 +319,6 @@ public class core extends ui_header {
                     break;
                 case type.INPUT:
                     post(it.textContent, it.color);
-                    System.out.println();
                     break;
                 case type.SPAN:
                     post(it.textContent, it.color);

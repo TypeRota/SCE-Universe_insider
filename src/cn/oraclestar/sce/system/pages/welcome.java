@@ -7,7 +7,7 @@ import cn.oraclestar.sce.system.router.pages;
 
 public class welcome extends core {
     @Override
-    public void buildPage(){
+    protected void buildPage(){
         _ui.insertText("欢迎来到SCE-UNIVERSE！");
         _ui.insertHint("这是一个基于SCE-TRACK V5.0B1版本制成的下一代SCE控制台应用", Color.GRAY);
 		_ui.insertNewLine();
@@ -29,7 +29,7 @@ public class welcome extends core {
 		_ui.insertInput(true);
     };
     @Override
-    public short handlePageInput(String input){
+    protected short handlePageInput(String input){
         return pages.MAIN;
     }
 }

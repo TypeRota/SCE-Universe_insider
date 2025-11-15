@@ -11,7 +11,11 @@ public class core extends PageManager {
             buildPage();
             _ui.run();
             String input = _ui.getUserInput();
+            //TODO return has some bugs
             nextPage = handlePageInput(input);
+
+            System.out.printf(String.valueOf( nextPage));
+            System.exit(0);
         }
         return nextPage;
     }
