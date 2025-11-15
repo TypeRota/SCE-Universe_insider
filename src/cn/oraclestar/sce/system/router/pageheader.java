@@ -1,12 +1,12 @@
-package cn.oraclestar.sce.system.pages;
+package cn.oraclestar.sce.system.router;
 
 import java.util.Scanner;
 
 import cn.oraclestar.sce.system.UI.Color;
-import cn.oraclestar.sce.system.UI.UI;
+import cn.oraclestar.sce.system.UI.core;
 
 abstract public class pageheader implements AutoCloseable {
-    protected static UI _ui = new UI();
+    protected static core _ui = new core();
     // @Deprecated
     // abstract void buildPage();
     protected String displayEditInfo(String editContent, short oldValue){

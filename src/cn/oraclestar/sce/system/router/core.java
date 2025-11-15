@@ -1,8 +1,8 @@
-package cn.oraclestar.sce.system.pages;
+package cn.oraclestar.sce.system.router;
 
 import java.util.Map;
 
-public class page extends PageManager {
+public class core extends PageManager {
     public short run() throws Exception{
         short nextPage = pages.CURRENT;
         while (nextPage == pages.CURRENT){

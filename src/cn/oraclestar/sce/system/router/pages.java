@@ -1,4 +1,4 @@
-package cn.oraclestar.sce.system.pages;
+package cn.oraclestar.sce.system.router;
 
 public class pages {
     // 退出应用

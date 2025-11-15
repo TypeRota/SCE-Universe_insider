@@ -7,18 +7,20 @@ import java.util.Scanner;
 // import cn.oraclestar.sce.system.UI.fmt.rgb;
 import cn.oraclestar.sce.system.UI.fmt.*;
 
-public class UI extends ui_header {
-    public UI(){
+public class core extends ui_header {
+    public core(){
         super();
     }
 
     protected void post(String textContent,rgb color)
     {
+        // print without newline; run() will handle newlines and NEWLINE tiles
         fmt.print(fmt.fg(color), "{}", textContent);
     };
     
     public boolean build(){
         int index =0;
+        ensureArticle();
         if(!isBuild){
             ListIterator<Tiles> it = article.listIterator();
             if(buildLine !=0){
@@ -117,42 +119,51 @@ public class UI extends ui_header {
     }
     
     public void insertTitle(String textContent,rgb color){
+        ensureArticle();
         article.add(new Tiles(type.TITLE,textContent,color));
         if(isBuild)isBuild = false;
     }
     public void insertTitle(String textContent){
+        ensureArticle();
         article.add(new Tiles(type.TITLE,textContent,Color.YELLOW));
         if(isBuild)isBuild = false;
     }
     
     public void insertText(String textContent,rgb color){
+        ensureArticle();
         article.add(new Tiles(type.TEXT,textContent,color));
         if(isBuild)isBuild = false;
     }
     public void insertText(String textContent){
+        ensureArticle();
         article.add(new Tiles(type.TEXT,textContent,Color.DEFAULT));
         if(isBuild)isBuild = false;
     }
     
     public void insertSpan(String textContent,rgb color){
+        ensureArticle();
         article.add(new Tiles(type.SPAN,textContent,color));
         if(isBuild)isBuild=false;
     }
     public void insertSpan(String textContent){
+        ensureArticle();
         article.add(new Tiles(type.SPAN,textContent,Color.DEFAULT));
         if(isBuild)isBuild=false;
     }
     
     public void insertHint(String textContent,rgb color){
+        ensureArticle();
         article.add(new Tiles(type.HINT,textContent,color));
         if(isBuild)isBuild=false;
     }
     public void insertHint(String textContent){
+        ensureArticle();
         article.add(new Tiles(type.HINT,textContent,Color.GREEN));
         if(isBuild)isBuild=false;
     }
     
     public void insertInput(boolean isPause,rgb color){
+        ensureArticle();
         if(!isPause){
             article.add(new Tiles(type.INPUT,"# ",color));
         }
@@ -162,6 +173,7 @@ public class UI extends ui_header {
         if (isBuild)isBuild=false;
     }
     public void insertInput(boolean isPause){
+        ensureArticle();
         if(!isPause){
             article.add(new Tiles(type.INPUT,"# ",Color.YELLOW));
         }
@@ -171,21 +183,25 @@ public class UI extends ui_header {
         if (isBuild)isBuild=false;
     }
     public void insertInput(){
+        ensureArticle();
         article.add(new Tiles(type.INPUT,"# ",Color.YELLOW));
         if (isBuild)isBuild=false;
     }
     
     public void insertNewLine(){
+        ensureArticle();
         article.add(new Tiles(type.NEWLINE,""));
         if(isBuild)isBuild=false;
     };
     
     public void insertOption(String textContent,short index,rgb color){
+        ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION,fullOption,color));
         if(isBuild)isBuild= false;
     }
     public void insertOption(String textContent,short index){
+        ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION,fullOption,Color.DEFAULT));
         if(isBuild)isBuild= false;
@@ -193,11 +209,13 @@ public class UI extends ui_header {
     
     //color::DEFAULT
     public void insertOptionWithoutNewLine(String textContent, short index, rgb color){
+        ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION_WITHOUT_NEWLINE,fullOption,color));
         if(isBuild)isBuild= false;
     }
     public void insertOptionWithoutNewLine(String textContent, short index){
+        ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION_WITHOUT_NEWLINE,fullOption,Color.DEFAULT));
         if(isBuild)isBuild= false;
@@ -208,13 +226,13 @@ public class UI extends ui_header {
     public void display(String textContent,boolean isNewLine,rgb color){
         fmt.print(fmt.fg(color),"{}",textContent);
         if(isNewLine){
-            System.out.println("\n");
+            System.out.println();
         }
     }
     public void display(String textContent, boolean isNewLine){
         fmt.print(fmt.fg(Color.DEFAULT),"{}",textContent);
         if(isNewLine){
-            System.out.println("\n");
+            System.out.println();
         }
     }
     public void display(String textContent){
@@ -222,6 +240,7 @@ public class UI extends ui_header {
     }
     
     public void erase(int line) throws Exception{
+        ensureArticle();
         if(line>=article.size()){
             throw(new Exception("Ui.erase ：行号超出范围"));
         }
@@ -234,6 +253,7 @@ public class UI extends ui_header {
         if(isBuild)isBuild =false;
     }
     public void erase(int startLine, int endLine) throws Exception{
+        ensureArticle();
         if (startLine >= article.size() || endLine >= article.size() || startLine > endLine)
         {
             throw(new Exception("ui.erase ：行号超出范围或起始行大于结束行"));
@@ -241,7 +261,7 @@ public class UI extends ui_header {
         article.subList(startLine,endLine).clear();
         if(listPrefix > 'a'){
             listPrefix -= (endLine - startLine +1);
-        } else 
+        } else
         {
             listPrefix = 'a';
         }
@@ -265,6 +285,7 @@ public class UI extends ui_header {
     
     public boolean run() throws Exception
     {
+        ensureArticle();
         if (isBuild)
         {
             return true;
@@ -294,10 +315,11 @@ public class UI extends ui_header {
                     post(it.textContent, it.color);
                     break;
                 case type.NEWLINE:
-                    System.out.println("\n");
+                    System.out.println();
                     break;
                 case type.INPUT:
                     post(it.textContent, it.color);
+                    System.out.println();
                     break;
                 case type.SPAN:
                     post(it.textContent, it.color);

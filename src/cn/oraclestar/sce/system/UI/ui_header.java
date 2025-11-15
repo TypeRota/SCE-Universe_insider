@@ -13,7 +13,13 @@ abstract public class ui_header {
     abstract protected void post(String textContent, rgb color);
     abstract protected boolean build();
     
-    public static listitem listItem = new listitem();
+    protected static void ensureArticle(){
+        if (article == null){
+            article = new java.util.ArrayList<>();
+        }
+    }
+    
+    public static listitem listItem = new listitem("",Color.DEFAULT);
     //color::YELLOW
     abstract public void insertTitle(String textContent, rgb color);
     abstract public void insertTitle(String textContent);
@@ -47,6 +53,7 @@ abstract public class ui_header {
     abstract public void insertOptionWithoutNewLine(String textContent, short index);
     
     public static void insertList(listitem...listitems){
+        ensureArticle();
         for (listitem item : listitems){
             Tiles temp = new Tiles((short)0,"");
             temp.type = type.LIST;
@@ -64,6 +71,7 @@ abstract public class ui_header {
     
     public static void reset()
     {
+        ensureArticle();
         article.clear();
         isBuild = false;
         listPrefix = 'a';

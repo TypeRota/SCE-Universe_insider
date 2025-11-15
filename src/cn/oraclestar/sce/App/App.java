@@ -2,13 +2,11 @@ package cn.oraclestar.sce.App;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        // fmt.print(fmt.fg(Color.BLUE),"{}","你好");
-        // File a = null;
-        // a =gui.selector();
-        // FileReader b = new FileReader(a);
-        // int c;
-        // while((c = b.read()) != -1){
-        //     System.out.print((char)c);
-        // }
+        cn.oraclestar.sce.system.tools.gui a = new cn.oraclestar.sce.system.tools.gui();
+        java.io.File b  = a.selector();
+        cn.oraclestar.sce.system.router.core router = new cn.oraclestar.sce.system.router.core();
+        router.addPage(cn.oraclestar.sce.system.router.pages.WELCOME,new cn.oraclestar.sce.system.pages.welcome());
+        router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
+        router.start();
     }
 }

@@ -1,4 +1,4 @@
-package cn.oraclestar.sce.system.pages;
+package cn.oraclestar.sce.system.router;
 
 import java.util.HashMap;
 import java.util.Map;

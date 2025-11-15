@@ -3,8 +3,10 @@ package cn.oraclestar.sce.system.UI.fmt;
 public class fmt {
     @Deprecated
     public static void print(String Controllor,String format,String text){
-        System.out.println(Controllor + text);
-        System.out.println("\033[0m");
+        // use print (no automatic newline) to avoid duplicate blank lines;
+        // caller (post/display) decides when to print newline.
+        System.out.print(Controllor + text);
+        System.out.print("\033[0m");
     };
 
     @Deprecated

@@ -24,8 +24,8 @@ public class Tiles {
     * 7-Span
     * 8-无换行选项
     */
-    public static short type = 0;
-    public static String textContent = "";
+    public short type = 0;
+    public String textContent = "";
     /*
     * 0-无颜色
     * 1-红色
@@ -36,5 +36,5 @@ public class Tiles {
     * 6-青色
     * 7-灰色
     */
-    public static rgb color = Color.DEFAULT;
+    public rgb color = Color.DEFAULT;
 }
