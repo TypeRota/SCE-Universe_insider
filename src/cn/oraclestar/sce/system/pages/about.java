@@ -25,35 +25,35 @@ public class about extends cn.oraclestar.sce.system.router.core {
     @Override
     protected short handlePageInput(String input)
     {
-        if (input == "1")
+        if (input.equals("1"))
         {
             return cn.oraclestar.sce.system.router.pages.DESCRIPTION;
         }
-        else if (input == "2")
+        else if (input.equals("2"))
         {
             return cn.oraclestar.sce.system.router.pages.CHANGELOG;
         }
-        else if (input == "3")
+        else if (input.equals("3"))
         {
             return cn.oraclestar.sce.system.router.pages.LICENSE;
         }
-        else if (input == "4")
+        else if (input.equals("4"))
         {
             return cn.oraclestar.sce.system.router.pages.CONTRIBUTION;
         }
-        else if (input == "5")
+        else if (input.equals("5"))
         {
             return cn.oraclestar.sce.system.router.pages.SOURCE;
         }
-        else if (input == "6")
+        else if (input.equals("6"))
         {
             return cn.oraclestar.sce.system.router.pages.DEPENDENCY;
         }
-        else if (input == "7")
+        else if (input.equals("7"))
         {
             return cn.oraclestar.sce.system.router.pages.CONTACT;
         }
-        else if (input == "0")
+        else if (input.equals("0"))
         {
             return cn.oraclestar.sce.system.router.pages.MAIN;
         }

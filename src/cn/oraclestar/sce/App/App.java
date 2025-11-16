@@ -9,7 +9,8 @@ public class App {
         router.addPage(cn.oraclestar.sce.system.router.pages.WELCOME,new cn.oraclestar.sce.system.pages.welcome());
         router.addPage(cn.oraclestar.sce.system.router.pages.ABOUT,new cn.oraclestar.sce.system.pages.about());
         router.addPage(cn.oraclestar.sce.system.router.pages.MAIN,new cn.oraclestar.sce.system.pages.main());
-        router.setInitialPage(cn.oraclestar.sce.system.router.pages.MAIN);
+        router.addPage(cn.oraclestar.sce.system.router.pages.CHANGELOG,new cn.oraclestar.sce.system.pages.changelog());
+        router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
         router.start();
     }
 }

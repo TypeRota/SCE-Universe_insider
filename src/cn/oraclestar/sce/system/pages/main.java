@@ -1,9 +1,9 @@
 package cn.oraclestar.sce.system.pages;
-
+ 
 public class main extends cn.oraclestar.sce.system.router.core {
     @Override
     protected void buildPage() throws Exception{
-        _ui.insertTitle(cn.oraclestar.sce.system.resManager.core.getStringSet("homeTitle"));
+        _ui.insertTitle(cn.oraclestar.sce.system.resManager.core.getVaule("homeTitle"));
         _ui.insertOption("开始", (short)1);
         _ui.insertOption("设置", (short)2);
         _ui.insertOption("关于", (short)3);
@@ -17,19 +17,23 @@ public class main extends cn.oraclestar.sce.system.router.core {
     @Override
     protected short handlePageInput(String input)
     {
-        if (input == "1")
+        if (input == null) {
+            return cn.oraclestar.sce.system.router.pages.CURRENT;
+        }
+        input = input.trim();
+        if (input.equals("1"))
         {
             return cn.oraclestar.sce.system.router.pages.START;
         }
-        else if (input == "2")
+        else if (input.equals("2"))
         {
             return cn.oraclestar.sce.system.router.pages.SETTING;
         }
-        else if (input == "3")
+        else if (input.equals("3"))
         {
             return cn.oraclestar.sce.system.router.pages.ABOUT;
         }
-        else if (input == "0")
+        else if (input.equals("0"))
         {
             return cn.oraclestar.sce.system.router.pages.EXIT;
         }
