@@ -1,13 +1,10 @@
 package cn.oraclestar.sce.system.resManager;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class core extends setManager {
     //init
     volatile static core rescore = null;
 
-    public static cn.oraclestar.sce.system.resManager.core getCore(){
+    public static cn.oraclestar.sce.system.resManager.core getCore() throws Exception{
         if(rescore != null){
             return rescore;
         }
@@ -19,10 +16,7 @@ public class core extends setManager {
         return rescore;
     }
 
-    public core(){
+    private core() throws Exception{
         super();
-        Map<String,String> temp_StringMap = new HashMap<>();
-        temp_StringMap.put("homeTitle","SCE-UNIVERSE");
-        cn.oraclestar.sce.system.resManager.setManager.inputSet(cn.oraclestar.sce.system.resManager.type.string,temp_StringMap);
     }    
 }
