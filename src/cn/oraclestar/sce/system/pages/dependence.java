@@ -1,0 +1,28 @@
+package cn.oraclestar.sce.system.pages;
+
+import cn.oraclestar.sce.system.UI.listitem;
+import cn.oraclestar.sce.system.router.pages;
+
+public class dependence extends cn.oraclestar.sce.system.router.core {
+    @Override
+    protected void buildPage()
+		{
+			_ui.insertTitle("(关于) 依赖项");
+			_ui.insertList((new listitem("JVM(doge)",cn.oraclestar.sce.system.UI.Color.DEFAULT)),(new listitem("javax",cn.oraclestar.sce.system.UI.Color.DEFAULT)));
+
+			_ui.insertNewLine();
+			_ui.insertOption("返回", (short)0);
+			
+			_ui.insertNewLine();
+			_ui.insertInput();
+		}
+    @Override
+	protected short handlePageInput(String input)
+		{
+			if (input.equals("0"))
+			{
+				return pages.ABOUT;
+			}
+			return pages.CURRENT;
+		}
+}
