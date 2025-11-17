@@ -51,7 +51,13 @@ public class file extends cn.oraclestar.sce.system.router.core {
             }
             else if (input.equals("2"))
             {
-                cn.oraclestar.sce.system.resManager.core.changeVaule("cardDataSavePath",cn.oraclestar.sce.system.tools.gui.selectorD());
+                try{
+                    cn.oraclestar.sce.system.resManager.core.changeVaule("cardDataSavePath",cn.oraclestar.sce.system.tools.gui.selectorD());
+                }catch(Exception e){
+                    //兜底方案
+                    _ui.display("无法打开gui",true,cn.oraclestar.sce.system.UI.Color.RED);
+                    cn.oraclestar.sce.system.resManager.core.changeVaule("cardDataSavePath",displayEditInfo("支援卡保存路径",(String)cn.oraclestar.sce.system.resManager.core.getVaule("cardDataSavePath")));
+                }
             }
             //else if (input.equals("3"))
             //{
@@ -59,7 +65,12 @@ public class file extends cn.oraclestar.sce.system.router.core {
             //}
             else if (input.equals("3"))
             {
-                cn.oraclestar.sce.system.resManager.core.changeVaule("settingDataSavePath", cn.oraclestar.sce.system.tools.gui.selectorD());
+                try{
+                    cn.oraclestar.sce.system.resManager.core.changeVaule("settingDataSavePath", cn.oraclestar.sce.system.tools.gui.selectorD());
+                }catch(Exception e){
+                    _ui.display("无法打开gui",true,cn.oraclestar.sce.system.UI.Color.RED);
+                    cn.oraclestar.sce.system.resManager.core.changeVaule("settingDataSavePath",displayEditInfo("配置文件导出路径",(String)cn.oraclestar.sce.system.resManager.core.getVaule("settingDataSavePath")));
+                }
             }
             else if (input.equals("0"))
             {
