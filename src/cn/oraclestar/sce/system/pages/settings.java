@@ -21,31 +21,31 @@ public class settings extends cn.oraclestar.sce.system.router.core {
     @Override
     protected short handlePageInput(String input) 
     {
-        if (input == "1")
+        if (input.equals("1"))
         {
             return cn.oraclestar.sce.system.router.pages.DISPLAY;
         }
-        else if (input == "2")
+        else if (input.equals("2"))
         {
             return cn.oraclestar.sce.system.router.pages.CALCULATE;
         }
-        else if (input == "3")
+        else if (input.equals("3"))
         {
             return cn.oraclestar.sce.system.router.pages.FILE;
         }
-        else if (input == "4")
+        else if (input.equals("4"))
         {
             return cn.oraclestar.sce.system.router.pages.SYSTEM;
         }
-        else if (input == "5")
+        else if (input.equals("5"))
         {
             return cn.oraclestar.sce.system.router.pages.PREVIEW;
         }
-        else if (input == "6")
+        else if (input.equals("6"))
         {
             return cn.oraclestar.sce.system.router.pages.DEVELOPER;
         }
-        else if (input == "0")
+        else if (input.equals("0"))
         {
             return cn.oraclestar.sce.system.router.pages.MAIN;
         }

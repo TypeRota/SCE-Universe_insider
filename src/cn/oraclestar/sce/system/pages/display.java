@@ -2,7 +2,7 @@ package cn.oraclestar.sce.system.pages;
 
 import cn.oraclestar.sce.system.UI.Color;
 
-public class set_display extends cn.oraclestar.sce.system.router.core {
+public class display extends cn.oraclestar.sce.system.router.core {
     @Override
     protected void buildPage() throws Exception
     {
@@ -13,6 +13,7 @@ public class set_display extends cn.oraclestar.sce.system.router.core {
         {
             _ui.insertText("{ 开 }");
             _ui.insertHint("在预设界面会展示支援卡的友情训练倍率", Color.GRAY);
+            _ui.insertNewLine();
             _ui.insertOptionWithoutNewLine("展示总友情倍率 ", (short)5);
             if ((Boolean)(cn.oraclestar.sce.system.resManager.core.getVaule("isShowAllFriendshipRate")))
             {
@@ -44,8 +45,8 @@ public class set_display extends cn.oraclestar.sce.system.router.core {
         _ui.insertNewLine();
         // _ui.insertOption("控制台高度 { " + std::to_string(set1.getSetting<unsigned short>("height")) + " }", 3);
         // _ui.insertOption("控制台宽度 { " + std::to_string(set1.getSetting<unsigned short>("width")) + " }", 4);
-        _ui.insertHint("高度不得低于 500 宽度不得低于 450", Color.GRAY);
-        _ui.insertHint("重启生效", Color.GRAY);
+        // _ui.insertHint("高度不得低于 500 宽度不得低于 450", Color.GRAY);
+        // _ui.insertHint("重启生效", Color.GRAY);
         
         _ui.insertNewLine();
         _ui.insertOption("主界面标题 { " + (String)(cn.oraclestar.sce.system.resManager.core.getVaule("homeTitle")) + " }", (short)6);
@@ -68,12 +69,12 @@ public class set_display extends cn.oraclestar.sce.system.router.core {
             else if (input.equals("5"))
             {
                 
-                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowFriendshipRate");
+                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowAllFriendshipRate");
                 
             }
             else if (input.equals("2"))
             {
-                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowFriendshipRate");
+                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowTrueSpecialtyRate");
             }
             else if (input.equals("6"))
             {

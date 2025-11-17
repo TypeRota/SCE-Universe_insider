@@ -6,16 +6,16 @@ import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileSystemView;
 
 public class gui {
-    public static File selectorD(){
+    public static String selectorD(){
         JFileChooser filechooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
         filechooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         filechooser.showOpenDialog(null);
-        return filechooser.getSelectedFile();
+        return filechooser.getSelectedFile().getAbsolutePath();
     };
-    public static File selector(){
+    public static String selector(){
         JFileChooser fileChooser = new JFileChooser(FileSystemView.getFileSystemView().getHomeDirectory());
         fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
         fileChooser.showOpenDialog(null);
-        return fileChooser.getSelectedFile();
+        return fileChooser.getSelectedFile().getAbsolutePath();
     }
 }
