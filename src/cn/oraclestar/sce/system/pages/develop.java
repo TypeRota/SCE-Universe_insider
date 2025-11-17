@@ -12,6 +12,9 @@ public class develop extends cn.oraclestar.sce.system.router.core {
             _ui.insertText(" }");
             
             _ui.insertNewLine();
+            _ui.insertOptionWithoutNewLine("返回",(short)0);
+            _ui.insertNewLine();
+            _ui.insertNewLine();
             _ui.insertInput();
         }
         catch (Exception e){
@@ -24,7 +27,9 @@ public class develop extends cn.oraclestar.sce.system.router.core {
         try{
             if (input.equals("1"))
             {
-                cn.oraclestar.sce.system.resManager.core.changeVaule("port", toNum(displayEditInfo("WebUI端口", String.valueOf((Integer)(cn.oraclestar.sce.system.resManager.core.getVaule("port"))))));
+                cn.oraclestar.sce.system.resManager.core.changeVaule("port", (int)toNum(displayEditInfo("WebUI端口", String.valueOf((Integer)(cn.oraclestar.sce.system.resManager.core.getVaule("port"))))));
+            }else if (input.equals("0")){
+                return cn.oraclestar.sce.system.router.pages.SETTING;
             }
             return cn.oraclestar.sce.system.router.pages.CURRENT;
         } catch (Exception e){
