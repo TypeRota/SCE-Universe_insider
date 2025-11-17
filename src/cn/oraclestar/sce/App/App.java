@@ -20,6 +20,13 @@ public class App {
             // 添加设置
             
             cn.oraclestar.sce.system.resManager.core.addSet("homeTitle","SCE-UNIVERSE");
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowFriendshipRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowAllFriendshipRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowNonSpecialtyRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowAllNonSpecialtyRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowNonSpecialtySpRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowTrueSpecialtyRate",false);
+            cn.oraclestar.sce.system.resManager.core.addSet("isShowSpecialtySpRate",false);
             
             // 注册页面
             cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.ABOUT,new cn.oraclestar.sce.system.pages.about());
@@ -32,7 +39,7 @@ public class App {
             cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.DESCRIPTION,new cn.oraclestar.sce.system.pages.description());
             cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.LICENSE,new cn.oraclestar.sce.system.pages.license());
             cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.SOURCE,new cn.oraclestar.sce.system.pages.source());
-            
+            cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.START,new cn.oraclestar.sce.system.pages.start());
             //设置首页
             router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
         } catch(Exception e){

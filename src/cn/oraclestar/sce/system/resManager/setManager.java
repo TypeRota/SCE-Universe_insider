@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import cn.oraclestar.sce.system.pages.start;
+
 public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map {
     protected static void inputSet(int type,Map<String,?> tempMap){
         if(type == cn.oraclestar.sce.system.resManager.type.string){
@@ -167,5 +169,20 @@ public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map 
             throw(new Exception("Unknow Error"));
         }
         throw(new Exception("ResManager.setManager: 未定义的设置"));
+    };
+
+    public static void toggleSetting(String key){
+        for(Map<String,Boolean> maps : cn.oraclestar.sce.system.resManager.list_Boolen_Map.temp_maps){
+            if(maps == null) continue;
+            for(Map.Entry<String,Boolean> e : maps.entrySet()){
+                if(e.getKey().toString().equals(key)){
+                    if(e.getValue()){
+                        maps.put(key,false);
+                    } else {
+                        maps.put(key,true);
+                    }
+                }
+            }
+        }
     }
 }

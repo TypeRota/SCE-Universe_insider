@@ -18,5 +18,5 @@ public class core extends setManager {
 
     private core() throws Exception{
         super();
-    }    
+    };
 }
