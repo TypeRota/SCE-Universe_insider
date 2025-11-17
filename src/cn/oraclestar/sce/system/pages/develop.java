@@ -28,6 +28,7 @@ public class develop extends cn.oraclestar.sce.system.router.core {
             }
             return cn.oraclestar.sce.system.router.pages.CURRENT;
         } catch (Exception e){
+            //TODO Fix the bug 
             e.printStackTrace();
         }
         return cn.oraclestar.sce.system.router.pages.CURRENT;
