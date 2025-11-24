@@ -2,6 +2,17 @@ package cn.oraclestar.sce.system.pages;
 
 import cn.oraclestar.sce.system.UI.Color;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class display extends cn.oraclestar.sce.system.router.core {
     @Override
     protected void buildPage() throws Exception
@@ -9,13 +20,13 @@ public class display extends cn.oraclestar.sce.system.router.core {
         _ui.insertTitle("(设置) 显示");
         
         _ui.insertOptionWithoutNewLine("展示友情倍率 ", (short)1);
-        if ((Boolean)(cn.oraclestar.sce.system.resManager.core.getVaule("isShowFriendshipRate")))
+        if ((Boolean)(cn.oraclestar.sce.system.setManager.core.getVaule("isShowFriendshipRate")))
         {
             _ui.insertText("{ 开 }");
             _ui.insertHint("在预设界面会展示支援卡的友情训练倍率", Color.GRAY);
             _ui.insertNewLine();
             _ui.insertOptionWithoutNewLine("展示总友情倍率 ", (short)5);
-            if ((Boolean)(cn.oraclestar.sce.system.resManager.core.getVaule("isShowAllFriendshipRate")))
+            if ((Boolean)(cn.oraclestar.sce.system.setManager.core.getVaule("isShowAllFriendshipRate")))
             {
                 _ui.insertText("{ 开 }");
                 _ui.insertHint("在预设界面会展示包含属性加成的支援卡友情训练倍率", Color.GRAY);
@@ -32,7 +43,7 @@ public class display extends cn.oraclestar.sce.system.router.core {
         
         _ui.insertNewLine();
         _ui.insertOptionWithoutNewLine("展示真实得意率 ", (short)2);
-        if ((Boolean)(cn.oraclestar.sce.system.resManager.core.getVaule("isShowTrueSpecialtyRate")))
+        if ((Boolean)(cn.oraclestar.sce.system.setManager.core.getVaule("isShowTrueSpecialtyRate")))
         {
             _ui.insertText("{ 开 }");
             _ui.insertHint("在预设界面会展示支援卡的真实得意训练概率", Color.GRAY);
@@ -49,7 +60,7 @@ public class display extends cn.oraclestar.sce.system.router.core {
         // _ui.insertHint("重启生效", Color.GRAY);
         
         _ui.insertNewLine();
-        _ui.insertOption("主界面标题 { " + (String)(cn.oraclestar.sce.system.resManager.core.getVaule("homeTitle")) + " }", (short)6);
+        _ui.insertOption("主界面标题 { " + (String)(cn.oraclestar.sce.system.setManager.core.getVaule("homeTitle")) + " }", (short)6);
         
         _ui.insertNewLine();
         _ui.insertOption("返回", (short)0);
@@ -62,23 +73,23 @@ public class display extends cn.oraclestar.sce.system.router.core {
         try{
             if (input.equals("1"))
             {
-                if((Boolean)(cn.oraclestar.sce.system.resManager.core.getVaule("isShowFriendshipRate")))
-                {cn.oraclestar.sce.system.resManager.core.changeVaule("isShowFriendshipRate",false);}
-                else {cn.oraclestar.sce.system.resManager.core.changeVaule("isShowFriendshipRate",true);}
+                if((Boolean)(cn.oraclestar.sce.system.setManager.core.getVaule("isShowFriendshipRate")))
+                {cn.oraclestar.sce.system.setManager.core.changeVaule("isShowFriendshipRate",false);}
+                else {cn.oraclestar.sce.system.setManager.core.changeVaule("isShowFriendshipRate",true);}
             }
             else if (input.equals("5"))
             {
                 
-                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowAllFriendshipRate");
+                cn.oraclestar.sce.system.setManager.core.toggleSetting("isShowAllFriendshipRate");
                 
             }
             else if (input.equals("2"))
             {
-                cn.oraclestar.sce.system.resManager.core.toggleSetting("isShowTrueSpecialtyRate");
+                cn.oraclestar.sce.system.setManager.core.toggleSetting("isShowTrueSpecialtyRate");
             }
             else if (input.equals("6"))
             {
-                cn.oraclestar.sce.system.resManager.core.changeVaule("homeTitle", displayEditInfo("主界面标题", cn.oraclestar.sce.system.resManager.core.getVaule("homeTitle")));
+                cn.oraclestar.sce.system.setManager.core.changeVaule("homeTitle", displayEditInfo("主界面标题", cn.oraclestar.sce.system.setManager.core.getVaule("homeTitle")));
             }
             else if (input.equals("0"))
             {

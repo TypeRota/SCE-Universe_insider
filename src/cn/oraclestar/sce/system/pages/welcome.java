@@ -5,6 +5,17 @@ import cn.oraclestar.sce.system.UI.listitem;
 import cn.oraclestar.sce.system.router.core;
 import cn.oraclestar.sce.system.router.pages;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class welcome extends core {
     @Override
     protected void buildPage(){

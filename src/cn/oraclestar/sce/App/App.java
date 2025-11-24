@@ -2,13 +2,23 @@ package cn.oraclestar.sce.App;
 
 import cn.oraclestar.sce.system.router.core;
 
+/*
+################################################
+#                                              #
+#        Another:xingguangcuican6666           #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class App {
     public static cn.oraclestar.sce.system.router.core router = new core();
     public static void main(String[] args) throws Exception {
         
 
         // 获取设置实例
-        cn.oraclestar.sce.system.resManager.core.getCore();
+        cn.oraclestar.sce.system.setManager.core.getCore();
         // 注册
         register();
 
@@ -18,25 +28,25 @@ public class App {
     private static void register(){
         try{
             // 添加设置
-            cn.oraclestar.sce.system.resManager.core.addSet("homeTitle","SCE-UNIVERSE");
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowFriendshipRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowAllFriendshipRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowNonSpecialtyRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowAllNonSpecialtyRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowNonSpecialtySpRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowTrueSpecialtyRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isShowSpecialtySpRate",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isCalcV2",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isCalcV3",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isCalcV4",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isCalcV5",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("isV5rectify",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("defaultLoopV5",1);
-            cn.oraclestar.sce.system.resManager.core.addSet("isAutoSaveCardData",true);
-            cn.oraclestar.sce.system.resManager.core.addSet("cardDataSavePath","");
-            cn.oraclestar.sce.system.resManager.core.addSet("isCalcDI",false);
-            cn.oraclestar.sce.system.resManager.core.addSet("port",8080);
-            cn.oraclestar.sce.system.resManager.core.addSet("settingDataSavePath","");
+            cn.oraclestar.sce.system.setManager.core.addSet("homeTitle","SCE-UNIVERSE");
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowFriendshipRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowAllFriendshipRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowNonSpecialtyRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowAllNonSpecialtyRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowNonSpecialtySpRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowTrueSpecialtyRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isShowSpecialtySpRate",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isCalcV2",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isCalcV3",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isCalcV4",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isCalcV5",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("isV5rectify",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("defaultLoopV5",1);
+            cn.oraclestar.sce.system.setManager.core.addSet("isAutoSaveCardData",true);
+            cn.oraclestar.sce.system.setManager.core.addSet("cardDataSavePath","");
+            cn.oraclestar.sce.system.setManager.core.addSet("isCalcDI",false);
+            cn.oraclestar.sce.system.setManager.core.addSet("port",8080);
+            cn.oraclestar.sce.system.setManager.core.addSet("settingDataSavePath","");
 
             // 注册页面
             cn.oraclestar.sce.system.router.core.addPage(cn.oraclestar.sce.system.router.pages.ABOUT,new cn.oraclestar.sce.system.pages.about());

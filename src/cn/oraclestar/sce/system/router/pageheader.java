@@ -5,6 +5,17 @@ import java.util.Scanner;
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.UI.core;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 abstract public class pageheader implements AutoCloseable {
     protected static core _ui = new core();
     // @Deprecated

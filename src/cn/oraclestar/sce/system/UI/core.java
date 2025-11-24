@@ -4,6 +4,16 @@ import java.rmi.NoSuchObjectException;
 import java.util.ListIterator;
 import java.util.Scanner;
 
+/*
+################################################
+#                                              #
+#        Another:xingguangcuican6666           #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 // import cn.oraclestar.sce.system.UI.fmt.rgb;
 import cn.oraclestar.sce.system.UI.fmt.*;
 

@@ -4,6 +4,17 @@ import java.util.List;
 
 import cn.oraclestar.sce.system.UI.fmt.rgb;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 abstract public class ui_header {
     protected static List<Tiles> article;
     protected static boolean isBuild = false;

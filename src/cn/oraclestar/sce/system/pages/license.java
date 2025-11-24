@@ -5,6 +5,17 @@ import java.io.IOException;
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.router.pages;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class license extends cn.oraclestar.sce.system.router.core {
     public static boolean openWeb(String url) {
         String os = System.getProperty("os.name").toLowerCase();

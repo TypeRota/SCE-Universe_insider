@@ -1,9 +1,20 @@
 package cn.oraclestar.sce.system.pages;
  
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class main extends cn.oraclestar.sce.system.router.core {
     @Override
     protected void buildPage() throws Exception{
-        _ui.insertTitle(cn.oraclestar.sce.system.resManager.core.getVaule("homeTitle"));
+        _ui.insertTitle(cn.oraclestar.sce.system.setManager.core.getVaule("homeTitle"));
         _ui.insertOption("开始", (short)1);
         _ui.insertOption("设置", (short)2);
         _ui.insertOption("关于", (short)3);

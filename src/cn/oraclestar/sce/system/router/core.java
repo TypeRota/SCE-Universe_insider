@@ -2,6 +2,17 @@ package cn.oraclestar.sce.system.router;
 
 import java.util.Map;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class core extends PageManager {
     public short run() throws Exception{
         short nextPage = pages.CURRENT;

@@ -2,6 +2,17 @@ package cn.oraclestar.sce.system.UI;
 
 import cn.oraclestar.sce.system.UI.fmt.rgb;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class Tiles {
     public Tiles(short type,String text,rgb colorRgb){
         this.type =type;

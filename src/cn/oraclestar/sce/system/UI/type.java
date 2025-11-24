@@ -1,5 +1,16 @@
 package cn.oraclestar.sce.system.UI;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class type {
     public static final short TEXT = 0;
 	public static final short HINT = 1;

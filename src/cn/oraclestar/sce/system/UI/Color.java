@@ -2,6 +2,16 @@ package cn.oraclestar.sce.system.UI;
 
 import cn.oraclestar.sce.system.UI.fmt.rgb;
 
+/*
+################################################
+#                                              #
+#        Another:xingguangcuican6666           #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class Color {
     public static rgb DEFAULT = new rgb(253, 254, 255);
 	public static rgb RED = new rgb(255, 107, 107);

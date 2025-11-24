@@ -1,5 +1,16 @@
 package cn.oraclestar.sce.system.pages;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class about extends cn.oraclestar.sce.system.router.core {
     @Override
     protected void buildPage() 

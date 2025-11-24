@@ -1,5 +1,16 @@
 package cn.oraclestar.sce.system.router;
 
+/*
+################################################
+#                                              #
+#        Another:Lat-SKY                       #
+#        mofity by xingguangcuican6666         #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class pages {
     // 退出应用
 	public static final short EXIT = -1;
