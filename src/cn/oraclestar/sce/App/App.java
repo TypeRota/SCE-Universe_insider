@@ -1,5 +1,6 @@
 package cn.oraclestar.sce.App;
 
+import cn.oraclestar.sce.system.global;
 import cn.oraclestar.sce.system.router.router_core;
 
 /*
@@ -17,9 +18,8 @@ public class App {
     public static cn.oraclestar.sce.system.router.router_core router = new router_core();
     public static void main(String[] args) throws Exception {
         
-
-        // 获取设置实例
-        cn.oraclestar.sce.system.setManager.setManager_core.getCore();
+        global.getcore();
+       
         // 注册
         register();
 
