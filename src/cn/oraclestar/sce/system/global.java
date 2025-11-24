@@ -14,17 +14,18 @@ import cn.oraclestar.sce.system.umaCore.umaCore_core;
 
 public class global {
     volatile private static global core = null;
-    public umaCore_core uma1 = null;
+    public static umaCore_core uma1 = null;
     private global() throws Exception{
         // 获取设置实例
         cn.oraclestar.sce.system.setManager.setManager_core.getCore();
         umaCore_core uma1 = new umaCore_core();
     }
     public static global getcore(){
-        if(core !=null) return core;
+        if(core !=null || uma1 != null) return core;
         synchronized(global.class){
-            if(core == null){
+            if(core == null || uma1 == null){
                 try {
+                    uma1 = new umaCore_core();
                     core = new global();
                     return core;
                 }catch(Exception e){

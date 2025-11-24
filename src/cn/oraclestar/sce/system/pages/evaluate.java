@@ -18,6 +18,7 @@ import cn.oraclestar.sce.system.setManager.setManager_core;
 */
 
 //TODO add some settings
+//TODO fix bug for set settings
 public class evaluate extends router_core {
     private global global_var = global.getcore();
     private boolean isUnique = false;
@@ -145,6 +146,7 @@ public class evaluate extends router_core {
         }
         catch(Exception e){
             e.printStackTrace();
+            System.exit(1);
         }
     }
     @Override
@@ -307,6 +309,7 @@ public class evaluate extends router_core {
             }
         } catch(Exception e){
             e.printStackTrace();
+            System.exit(1);
         }
         return pages.CURRENT;
     }

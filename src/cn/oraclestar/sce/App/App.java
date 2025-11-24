@@ -68,6 +68,8 @@ public class App {
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.PREVIEW,new cn.oraclestar.sce.system.pages.preview());
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.SYSTEM,new cn.oraclestar.sce.system.pages.system());
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.DEVELOPER,new cn.oraclestar.sce.system.pages.develop());
+            cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.EVALUATE,new cn.oraclestar.sce.system.pages.evaluate());
+            
             //设置首页
             router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
         } catch(Exception e){
