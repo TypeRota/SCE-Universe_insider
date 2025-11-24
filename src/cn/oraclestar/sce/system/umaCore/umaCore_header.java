@@ -1,7 +1,5 @@
 package cn.oraclestar.sce.system.umaCore;
 
-import cn.oraclestar.sce.system.pages.about;
-
 /*
 ################################################
 #                                              #

@@ -1,4 +1,5 @@
 package cn.oraclestar.sce.system.pages;
+import cn.oraclestar.sce.system.global;
 
 /*
 ################################################
@@ -12,7 +13,8 @@ package cn.oraclestar.sce.system.pages;
 */
 
 public class start extends cn.oraclestar.sce.system.router.router_core {
-    
+    // 获取global下的uma1实例
+    private global global_var = global.getcore();
     protected void buildPage()
     {
         _ui.insertTitle("(主界面) 开始");
@@ -29,7 +31,7 @@ public class start extends cn.oraclestar.sce.system.router.router_core {
     {
         if (input.equals("1"))
         {
-            //TODO uma1.destory();
+            global_var.uma1.destory();
             return cn.oraclestar.sce.system.router.pages.EVALUATE;
         }
         else if (input.equals("2"))

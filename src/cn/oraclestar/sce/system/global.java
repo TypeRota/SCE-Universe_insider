@@ -2,8 +2,19 @@ package cn.oraclestar.sce.system;
 
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
 
+/*
+################################################
+#                                              #
+#        Another:xingguangcuican6666           #
+#        Date:2025-11-24                       #
+#        Copyright 2025-2026 OracleLoadStar    #
+#                                              #
+################################################
+*/
+
 public class global {
     volatile private static global core = null;
+    public umaCore_core uma1 = null;
     private global() throws Exception{
         // 获取设置实例
         cn.oraclestar.sce.system.setManager.setManager_core.getCore();
