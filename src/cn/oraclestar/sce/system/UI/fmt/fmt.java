@@ -1,5 +1,15 @@
 package cn.oraclestar.sce.system.UI.fmt;
 
+/*
+ ################################################
+ #                                              #
+ #        Another:xingguangcuican6666           #
+ #        Date:2025-11-24                       #
+ #        Copyright 2025-2026 OracleLoadStar    #
+ #                                              #
+ ################################################
+ */
+
 public class fmt {
     @Deprecated
     public static void print(String Controllor,String format,String text){

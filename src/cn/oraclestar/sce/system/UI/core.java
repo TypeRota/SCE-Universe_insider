@@ -1,6 +1,5 @@
 package cn.oraclestar.sce.system.UI;
 
-import java.rmi.NoSuchObjectException;
 import java.util.ListIterator;
 import java.util.Scanner;
 

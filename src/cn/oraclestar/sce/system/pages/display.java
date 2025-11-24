@@ -6,7 +6,7 @@ import cn.oraclestar.sce.system.UI.Color;
 ################################################
 #                                              #
 #        Another:Lat-SKY                       #
-#        mofity by xingguangcuican6666         #
+#        Mofity by xingguangcuican6666         #
 #        Date:2025-11-24                       #
 #        Copyright 2025-2026 OracleLoadStar    #
 #                                              #

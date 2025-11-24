@@ -5,7 +5,8 @@ import cn.oraclestar.sce.system.router.core;
 /*
 ################################################
 #                                              #
-#        Another:xingguangcuican6666           #
+#        Another:Lat-SKY                       #
+#                xingguangcuican               #
 #        Date:2025-11-24                       #
 #        Copyright 2025-2026 OracleLoadStar    #
 #                                              #
