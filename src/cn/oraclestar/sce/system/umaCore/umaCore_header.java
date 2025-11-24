@@ -1,10 +1,12 @@
 package cn.oraclestar.sce.system.umaCore;
 
+import cn.oraclestar.sce.system.pages.about;
+
 /*
 ################################################
 #                                              #
 #        Another:Lat-SKY                       #
-#        Mofity by xingguangcuican6666         #
+#        mofity by xingguangcuican6666         #
 #        Date:2025-11-24                       #
 #        Copyright 2025-2026 OracleLoadStar    #
 #                                              #
@@ -123,7 +125,7 @@ abstract public class umaCore_header {
     public umaCore_header(){};
     //析构函数 -> ~umaSCE_Main() = default;
     //释放属性
-    abstract public void destroy();
+    abstract public void destory();
     //复制构造函数 -> umaSCE_Main(const umaSCE_Main& other) = default;
     public umaCore_header(umaCore_header other){
         if(other == null){return;}
@@ -225,8 +227,8 @@ abstract public class umaCore_header {
         _basic.name = name; 
     };
     public void getType(int type) { _basic.type = type; }
-    abstract public void getRate(String attr, short value);
-    abstract public void getUnique(String attr, short value);
-    abstract public void getBonus(String attr, short value);
+    abstract public void getRate(String attr, int value) throws Exception;
+    abstract public void getUnique(String attr, int value) throws Exception;
+    abstract public void getBonus(String attr, int value) throws Exception;
     public void getId(int id) { this.id = id; };
 }

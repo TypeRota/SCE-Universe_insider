@@ -10,23 +10,23 @@ package cn.oraclestar.sce.system.setManager;
 ################################################
 */
 
-public class core extends setManager {
+public class setManager_core extends setManager {
     //init
-    volatile static core rescore = null;
+    volatile static setManager_core rescore = null;
 
-    public static cn.oraclestar.sce.system.setManager.core getCore() throws Exception{
+    public static cn.oraclestar.sce.system.setManager.setManager_core getCore() throws Exception{
         if(rescore != null){
             return rescore;
         }
-        synchronized(cn.oraclestar.sce.system.setManager.core.class){
+        synchronized(cn.oraclestar.sce.system.setManager.setManager_core.class){
             if(rescore == null){
-                rescore = new core();
+                rescore = new setManager_core();
             }
         }
         return rescore;
     }
 
-    private core() throws Exception{
+    private setManager_core() throws Exception{
         super();
     };
 }

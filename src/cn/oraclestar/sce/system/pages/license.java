@@ -16,7 +16,7 @@ import cn.oraclestar.sce.system.router.pages;
 ################################################
 */
 
-public class license extends cn.oraclestar.sce.system.router.core {
+public class license extends cn.oraclestar.sce.system.router.router_core {
     public static boolean openWeb(String url) {
         String os = System.getProperty("os.name").toLowerCase();
         try {

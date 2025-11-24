@@ -11,7 +11,7 @@ package cn.oraclestar.sce.system.router;
 ################################################
 */
 
-public class core extends PageManager {
+public class router_core extends PageManager {
     public short run() throws Exception{
         short nextPage = pages.CURRENT;
         while (nextPage == pages.CURRENT){

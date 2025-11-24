@@ -11,14 +11,14 @@ package cn.oraclestar.sce.system.pages;
 ################################################
 */
 
-public class preview extends cn.oraclestar.sce.system.router.core {
+public class preview extends cn.oraclestar.sce.system.router.router_core {
     @Override
     protected void buildPage()
     {
         try{
         _ui.insertTitle("(设置) 预览");
         _ui.insertOptionWithoutNewLine("Declincrease评估 { ", (short)10);
-        if ((Boolean)cn.oraclestar.sce.system.setManager.core.getVaule("isCalcDI"))
+        if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcDI"))
         {
             _ui.insertText("开 }");
         }
@@ -29,7 +29,7 @@ public class preview extends cn.oraclestar.sce.system.router.core {
         
         _ui.insertNewLine();
         _ui.insertOptionWithoutNewLine("模拟评分(V5) { ", (short)11);
-        if ((Boolean)cn.oraclestar.sce.system.setManager.core.getVaule("isCalcV5"))
+        if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV5"))
         {
             _ui.insertText("开 }");
         }
@@ -57,11 +57,11 @@ public class preview extends cn.oraclestar.sce.system.router.core {
         }
         else if (input.equals("10"))
         {
-            cn.oraclestar.sce.system.setManager.core.toggleSetting("isCalcDI");
+            cn.oraclestar.sce.system.setManager.setManager_core.toggleSetting("isCalcDI");
         }
         else if (input.equals("11"))
         {
-            cn.oraclestar.sce.system.setManager.core.toggleSetting("isCalcV5");
+            cn.oraclestar.sce.system.setManager.setManager_core.toggleSetting("isCalcV5");
         }
         return cn.oraclestar.sce.system.router.pages.CURRENT;
     }

@@ -73,21 +73,21 @@ public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map 
         
     }
     public static void changeVaule(String key,Object vaule) throws Exception{
-        cn.oraclestar.sce.system.setManager.core.RemoveSet(key);
+        cn.oraclestar.sce.system.setManager.setManager_core.RemoveSet(key);
         if(vaule instanceof Integer){
             Map<String,Integer> temp_Map = new HashMap<>();
             temp_Map.put(key,(Integer)vaule);
-            cn.oraclestar.sce.system.setManager.core.inputSet(cn.oraclestar.sce.system.setManager.type.Int,temp_Map);
+            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.Int,temp_Map);
             return;
         } else if (vaule instanceof String){
             Map<String,String> temp_Map = new HashMap<>();
             temp_Map.put(key,(String)vaule);
-            cn.oraclestar.sce.system.setManager.core.inputSet(cn.oraclestar.sce.system.setManager.type.string,temp_Map);
+            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.string,temp_Map);
             return;
         } else if (vaule instanceof Boolean){
             Map<String,Boolean> temp_Map = new HashMap<>();
             temp_Map.put(key,(Boolean)vaule);
-            cn.oraclestar.sce.system.setManager.core.inputSet(cn.oraclestar.sce.system.setManager.type.bool,temp_Map);
+            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.bool,temp_Map);
             return;
         }
         throw(new Exception("resManager.setManager: No any key found of " + key));

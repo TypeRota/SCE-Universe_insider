@@ -2,7 +2,7 @@ package cn.oraclestar.sce.system.pages;
 
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.UI.listitem;
-import cn.oraclestar.sce.system.router.core;
+import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.router.pages;
 
 /*
@@ -16,7 +16,7 @@ import cn.oraclestar.sce.system.router.pages;
 ################################################
 */
 
-public class welcome extends core {
+public class welcome extends router_core {
     @Override
     protected void buildPage(){
         _ui.insertText("欢迎来到SCE-UNIVERSE！");

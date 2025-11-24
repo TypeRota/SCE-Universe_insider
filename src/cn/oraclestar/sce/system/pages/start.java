@@ -11,7 +11,7 @@ package cn.oraclestar.sce.system.pages;
 ################################################
 */
 
-public class start extends cn.oraclestar.sce.system.router.core {
+public class start extends cn.oraclestar.sce.system.router.router_core {
     
     protected void buildPage()
     {

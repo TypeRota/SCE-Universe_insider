@@ -16,8 +16,8 @@ import java.util.Scanner;
 // import cn.oraclestar.sce.system.UI.fmt.rgb;
 import cn.oraclestar.sce.system.UI.fmt.*;
 
-public class core extends ui_header {
-    public core(){
+public class UI_core extends ui_header {
+    public UI_core(){
         super();
     }
 

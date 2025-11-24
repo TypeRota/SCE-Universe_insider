@@ -11,10 +11,10 @@ package cn.oraclestar.sce.system.pages;
 ################################################
 */
 
-public class main extends cn.oraclestar.sce.system.router.core {
+public class main extends cn.oraclestar.sce.system.router.router_core {
     @Override
     protected void buildPage() throws Exception{
-        _ui.insertTitle(cn.oraclestar.sce.system.setManager.core.getVaule("homeTitle"));
+        _ui.insertTitle(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("homeTitle"));
         _ui.insertOption("开始", (short)1);
         _ui.insertOption("设置", (short)2);
         _ui.insertOption("关于", (short)3);

@@ -14,7 +14,7 @@ import cn.oraclestar.sce.system.router.pages;
 ################################################
 */
 
-public class description extends cn.oraclestar.sce.system.router.core {
+public class description extends cn.oraclestar.sce.system.router.router_core {
     @Override
     protected void buildPage()
     {
