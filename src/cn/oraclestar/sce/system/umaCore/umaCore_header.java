@@ -20,15 +20,26 @@ abstract public class umaCore_header {
     protected Ept _ept;
     //特殊属性
     public class Basic{
+        public Basic(){
+            this.name = "Unnamed";
+            this.type = 0;
+        }
         public Basic(Basic other){
             this.name = other.name;
             this.type = other.type;
             
         }
-        public static String name = "Unnamed";
-        public static int type =0;
+        public String name = "Unnamed";
+        public int type =0;
     }
     public class Rate{
+        public Rate(){
+            this.friendshipBonus = 0;
+            this.moodEffect = 0;
+            this.traningEffect = 0;
+            this.initalFriendship = 0;
+            this.specialtyPriority = 0;
+        }
         public Rate(Rate other){
             this.friendshipBonus = other.friendshipBonus;
             this.moodEffect = other.moodEffect;
@@ -36,13 +47,20 @@ abstract public class umaCore_header {
             this.initalFriendship = other.initalFriendship;
             this.specialtyPriority = other.specialtyPriority;
         }
-        public static int friendshipBonus = 0;
-        public static int moodEffect = 0;
-        public static int traningEffect = 0;
-        public static int initalFriendship = 0;
-        public static int specialtyPriority = 0;
+        public int friendshipBonus = 0;
+        public int moodEffect = 0;
+        public int traningEffect = 0;
+        public int initalFriendship = 0;
+        public int specialtyPriority = 0;
     }
     public class Unique{
+        public Unique(){
+            this.friendshipBonus = 0;
+            this.moodEffect = 0;
+            this.traningEffect = 0;
+            this.initalFriendship = 0;
+            this.specialtyPriority = 0;
+        }
         public Unique(Unique other){
             this.friendshipBonus = other.friendshipBonus;
             this.moodEffect = other.moodEffect;
@@ -50,13 +68,21 @@ abstract public class umaCore_header {
             this.initalFriendship = other.initalFriendship;
             this.specialtyPriority = other.specialtyPriority;
         }
-        public static int friendshipBonus = 0;
-        public static int moodEffect = 0;
-        public static int traningEffect = 0;
-        public static int initalFriendship = 0;
-        public static int specialtyPriority = 0;
+        public int friendshipBonus = 0;
+        public int moodEffect = 0;
+        public int traningEffect = 0;
+        public int initalFriendship = 0;
+        public int specialtyPriority = 0;
     }
     public class Bonus{
+        public Bonus(){
+            this.speed = 0;
+            this.stamina = 0;
+            this.power = 0;
+            this.guts = 0;
+            this.wit = 0;
+            this.sp = 0;
+        }
         public Bonus(Bonus other){
             this.speed = other.speed;
             this.stamina = other.stamina;
@@ -65,14 +91,30 @@ abstract public class umaCore_header {
             this.wit = other.wit;
             this.sp = other.sp;
         }
-        public static int speed = 0; 
-        public static int stamina = 0;
-        public static int power = 0;
-        public static int guts = 0;
-        public static int wit=0;
-        public static int sp =0;
+        public int speed = 0; 
+        public int stamina = 0;
+        public int power = 0;
+        public int guts = 0;
+        public int wit=0;
+        public int sp =0;
     }
     public class Ept{
+        public Ept(){
+            this.friendshipRate = 0.0f;
+            this.nonSpecialtyRate = 0.0f;
+            this.allFriendshipRate = 0.0f;
+            this.allNonSpecialtyRate = 0.0f;
+            this.nonSpecialtySpRate = 0.0f;
+            this.specialtySpRate = 0.0f;
+            this.specialtyRate = 0.0f;
+            this.unspecialtyRate = 0.0f;
+            this.nonTrainingRate = 0.0f;
+            this.failureRate = 0.0f;
+            this.v3 = 0;
+            this.v4main = 0;
+            this.v4fold = 0;
+            this.v4sp = 0;
+        }
         public Ept(Ept other){
             this.friendshipRate = other.friendshipRate;
             this.nonSpecialtyRate = other.nonSpecialtyRate;
@@ -90,34 +132,34 @@ abstract public class umaCore_header {
             this.v4sp = other.v4sp;
         }
         //基础友情训练倍率(v1_ept)
-        public static float friendshipRate = 0.0f;
+        public float friendshipRate = 0.0f;
         //基础训练倍率(unstrike_v1_ept)
-        public static float nonSpecialtyRate = 0.0f;
+        public float nonSpecialtyRate = 0.0f;
         //总友情训练倍率 含属性加成(v2_ept/strike_v2_ept)
-        public static float allFriendshipRate = 0.0f;
+        public float allFriendshipRate = 0.0f;
         //总训练倍率 含属性加成(unstrike_v2_ept)
-        public static float allNonSpecialtyRate = 0.0f;
+        public float allNonSpecialtyRate = 0.0f;
         
         //基础SP加成（v2）不包含友情加成，仅计算了单个逛街训练
-        public static float nonSpecialtySpRate = 0.0f;
+        public float nonSpecialtySpRate = 0.0f;
         //友情训练SP加成（v2）
-        public static float specialtySpRate = 0.0f;
+        public float specialtySpRate = 0.0f;
         
         //真实得意训练率(strike_rate)
-        public static float specialtyRate = 0.0f;
+        public float specialtyRate = 0.0f;
         //逛街训练率(unstrike_rate)
-        public static float unspecialtyRate = 0.0f;
+        public float unspecialtyRate = 0.0f;
         //逃训率(v3)
-        public static float nonTrainingRate = 0.0f;
+        public float nonTrainingRate = 0.0f;
         
         //失效率(failure_rate)
-        public static float failureRate = 0.0f;
+        public float failureRate = 0.0f;
         
-        public static int v3 = 0;
+        public int v3 = 0;
         
-        public static int v4main = 0;
-        public static int v4fold = 0;
-        public static int v4sp = 0;
+        public int v4main = 0;
+        public int v4fold = 0;
+        public int v4sp = 0;
     }
     //构造函数 -> umaSCE_Main() = default;
     public umaCore_header(){};

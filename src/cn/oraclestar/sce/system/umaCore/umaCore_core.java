@@ -12,6 +12,15 @@ package cn.oraclestar.sce.system.umaCore;
 */
 
 public class umaCore_core extends umaCore_header {
+    
+    public umaCore_core() {
+        _basic = new Basic();
+        _rate = new Rate();
+        _unique = new Unique();
+        _bonus = new Bonus();
+        _ept = new Ept();
+    }
+    
     public boolean getAttributes(Basic basic, Rate rate, Unique unique, Bonus bonus)
     {
         try
@@ -45,8 +54,10 @@ public class umaCore_core extends umaCore_header {
     
     public void destory()
     {
-        _basic.name = "未命名";
-        _basic.type = 0;
+        if (_basic != null) {
+            _basic.name = "未命名";
+            _basic.type = 0;
+        }
         
     }
     
@@ -262,9 +273,27 @@ public class umaCore_core extends umaCore_header {
     
     public int pushRate(String attr)
     {
-        short carrier = 0;
-        pushRate(attr, carrier);
-        return carrier;
+        if (attr == "friendshipBonus")
+            {
+            return _rate.friendshipBonus;
+        }
+        else if (attr == "moodEffect")
+            {
+            return _rate.moodEffect;
+        }
+        else if (attr == "traningEffect")
+            {
+            return _rate.traningEffect;
+        }
+        else if (attr == "initalFriendship")
+            {
+            return _rate.initalFriendship;
+        }
+        else if (attr == "specialtyPriority")
+            {
+            return _rate.specialtyPriority;
+        }
+        return 0;
     }
     
     public void pushUnique(String attr, int carrier)
@@ -293,9 +322,27 @@ public class umaCore_core extends umaCore_header {
     
     public int pushUnique(String attr)
     {
-        short carrier = 0;
-        pushUnique(attr, carrier);
-        return carrier;
+        if (attr == "friendshipBonus")
+            {
+            return _unique.friendshipBonus;
+        }
+        else if (attr == "moodEffect")
+            {
+            return _unique.moodEffect;
+        }
+        else if (attr == "traningEffect")
+            {
+            return _unique.traningEffect;
+        }
+        else if (attr == "initalFriendship")
+            {
+            return _unique.initalFriendship;
+        }
+        else if (attr == "specialtyPriority")
+            {
+            return _unique.specialtyPriority;
+        }
+        return 0;
     }
     
     public void pushBonus(String attr, int carrier)
@@ -328,9 +375,31 @@ public class umaCore_core extends umaCore_header {
     
     public int pushBonus(String attr)
     {
-        short carrier = 0;
-        pushBonus(attr, carrier);
-        return carrier;
+        if (attr == "speed")
+            {
+            return _bonus.speed;
+        }
+        else if (attr == "stamina")
+            {
+            return _bonus.stamina;
+        }
+        else if (attr == "power")
+            {
+            return _bonus.power;
+        }
+        else if (attr == "guts")
+            {
+            return _bonus.guts;
+        }
+        else if (attr == "wit")
+            {
+            return _bonus.wit;
+        }
+        else if (attr == "sp")
+            {
+            return _bonus.sp;
+        }
+        return 0;
     }
     
     public void pushEpt(String attr, float carrier)
@@ -399,16 +468,68 @@ public class umaCore_core extends umaCore_header {
     
     public float pushEpt(String attr)
     {
-        float carrier = 0.0f;
-        pushEpt(attr, carrier);
-        return carrier;
+        if (attr == "friendshipRate")
+            {
+            return _ept.friendshipRate;
+        }
+        else if (attr == "nonSpecialtyRate")
+            {
+            return _ept.nonSpecialtyRate;
+        }
+        else if (attr == "allFriendshipRate")
+            {
+            return _ept.allFriendshipRate;
+        }
+        else if (attr == "allNonSpecialtyRate")
+            {
+            return _ept.allNonSpecialtyRate;
+        }
+        else if (attr == "nonSpecialtySpRate")
+            {
+            return _ept.nonSpecialtySpRate;
+        }
+        else if (attr == "specialtySpRate")
+            {
+            return _ept.specialtySpRate;
+        }
+        else if (attr == "specialtyRate")
+            {
+            return _ept.specialtyRate;
+        }
+        else if (attr == "unspecialtyRate")
+            {
+            return _ept.unspecialtyRate;
+        }
+        else if (attr == "nonTrainingRate")
+            {
+            return _ept.nonTrainingRate;
+        }
+        else if (attr == "failureRate")
+            {
+            return _ept.failureRate;
+        }
+        return 0.0f;
     }
     
     public int pushIntEpt(String attr)
     {
-        int carrier = 0;
-        pushEpt(attr, carrier);
-        return carrier;
+        if (attr == "v3")
+            {
+            return (_ept.v3);
+        }
+        else if (attr == "v4main")
+            {
+            return (_ept.v4main);
+        }
+        else if (attr == "v4fold")
+            {
+            return (_ept.v4fold);
+        }
+        else if (attr == "v4sp")
+            {
+            return (_ept.v4sp);
+        }
+        return 0;
     }
     
     public void getRate(String attr, int value) throws Exception
