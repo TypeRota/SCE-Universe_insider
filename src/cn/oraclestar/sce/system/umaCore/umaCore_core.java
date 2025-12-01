@@ -57,6 +57,28 @@ public class umaCore_core extends umaCore_header {
         if (_basic != null) {
             _basic.name = "未命名";
             _basic.type = 0;
+        };
+        if (_bonus != null){
+            _bonus.guts = 0;
+            _bonus.power = 0;
+            _bonus.sp = 0;
+            _bonus.speed = 0;
+            _bonus.stamina = 0;
+            _bonus.wit = 0;
+        }
+        if (_rate != null){
+            _rate.friendshipBonus = 0;
+            _rate.initalFriendship = 0;
+            _rate.moodEffect = 0;
+            _rate.specialtyPriority = 0;
+            _rate.traningEffect = 0;
+        };
+        if (_unique != null){
+            _unique.friendshipBonus = 0;
+            _unique.initalFriendship = 0;
+            _unique.moodEffect = 0;
+            _unique.specialtyPriority = 0;
+            _unique.traningEffect = 0;
         }
         
     }

@@ -1,6 +1,8 @@
 package cn.oraclestar.sce.App;
 
 import cn.oraclestar.sce.system.global;
+import cn.oraclestar.sce.system.pages.system;
+import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
 
 /*
@@ -71,7 +73,10 @@ public class App {
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.SYSTEM,new cn.oraclestar.sce.system.pages.system());
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.DEVELOPER,new cn.oraclestar.sce.system.pages.develop());
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.EVALUATE,new cn.oraclestar.sce.system.pages.evaluate());
-            
+            router_core.addPage(pages.ONLINE,new cn.oraclestar.sce.system.pages.online());
+            router_core.addPage(pages.COMPARE,new cn.oraclestar.sce.system.pages.compare());
+            router_core.addPage(pages.OPEN,new cn.oraclestar.sce.system.pages.open());
+
             //设置首页
             router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
         } catch(Exception e){
