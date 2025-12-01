@@ -22,7 +22,9 @@ public class App {
        
         // 注册
         register();
-
+        // write_umaCore.saveRes(global.uma1);
+        // read_umaCore.readRes(global.uma1);
+        // System.exit(0);
         router.start();
 
     }
