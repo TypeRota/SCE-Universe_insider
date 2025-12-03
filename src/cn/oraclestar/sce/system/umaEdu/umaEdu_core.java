@@ -276,7 +276,7 @@ public class umaEdu_core extends umaEdu_header {
             }
         }
     }
-
+    
     protected void score(){
         for(int i = 0;i< sorceEpt.size();i++){
             sorceEpt.set(i,(trainingDataVector.get(i).speed
@@ -287,5 +287,29 @@ public class umaEdu_core extends umaEdu_header {
             + trainingDataVector.get(i).sp));
         }
     }
-    //TODO protected void simulateClick()
+    protected void simulateClick(){
+        int index = 0;
+        int maxEpt = 0;
+        for(var ept : sorceEpt){
+            if(ept>maxEpt){
+                maxEpt = ept;
+                index = sorceEpt.indexOf(ept);
+            }
+        } 
+        //点击对应的训练场地
+        umaAttr.set(type.speed,umaAttr.get(type.speed)+trainingDataVector.get(index).speed);
+        umaAttr.set(type.stamina,umaAttr.get(type.stamina)+trainingDataVector.get(index).stamina);
+        umaAttr.set(type.power,umaAttr.get(type.power)+trainingDataVector.get(index).power);
+        umaAttr.set(type.guts,umaAttr.get(type.guts)+trainingDataVector.get(index).guts);
+        umaAttr.set(type.wit,umaAttr.get(type.wit)+trainingDataVector.get(index).wit);
+        umaAttr.set(type.sp,umaAttr.get(type.sp)+trainingDataVector.get(index).sp);
+        
+        //此训练场所有支援卡羁绊+5
+        for (var card : cardAllocation.get(index))
+            {
+            card.friendship += 5;
+        }
+        
+        clickNum.set(index,(clickNum.get(index)+ 1));
+    } 
 }
