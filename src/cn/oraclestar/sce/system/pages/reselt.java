@@ -8,6 +8,9 @@ import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.tools.Json;
 import cn.oraclestar.sce.system.tools.write_umaCore;
 
+//TODO Fix V5
+//TODO Setiings save
+
 public class reselt extends router_core {
     @Override
     protected void buildPage()
