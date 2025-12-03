@@ -16,9 +16,10 @@ public class Json {
         return rawJson + "}";
     }
     public static Map<String,String> toMap(String json){
-        json.replaceAll("[{}]","");
-        json.replaceAll(",","\n");
-        json.replaceAll(":","=");
+        json = json.replaceAll("[{}]","");
+        json = json.replaceAll(",","\n");
+        json = json.replaceAll(":","=");
+        json = json.replaceAll("\"","");
         Properties props = new Properties();
         StringReader sr = new StringReader(json);
         try{

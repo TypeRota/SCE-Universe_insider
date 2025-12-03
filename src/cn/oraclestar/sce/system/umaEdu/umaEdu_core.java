@@ -312,4 +312,264 @@ public class umaEdu_core extends umaEdu_header {
         
         clickNum.set(index,(clickNum.get(index)+ 1));
     } 
+    protected void roundTidy(){
+        for(var tr : trainingDataVector){
+            tr.speed=0;
+            tr.stamina=0;
+            tr.power=0;
+            tr.guts=0;
+            tr.wit=0;
+            tr.sp=0;
+        }
+        if(clickNum.get(type.speed)%5 ==0){
+            
+            if(trainingLv.get(type.speed)==1){
+                trainingBonusVector.get(type.speed).speed =12;
+                trainingBonusVector.get(type.speed).ph = -22;
+                trainingLv.set(type.speed,2);
+            }
+            else if(trainingLv.get(type.speed)==2){
+                trainingBonusVector.get(type.speed).speed =13;
+                trainingBonusVector.get(type.speed).ph = -23;
+                trainingBonusVector.get(type.speed).power=3;
+                trainingLv.set(type.speed,3);
+            }
+            else if(trainingLv.get(type.speed)==3){
+                trainingBonusVector.get(type.speed).speed =14;
+                trainingBonusVector.get(type.speed).ph = -25;
+                trainingLv.set(type.speed,3);
+            }
+            else if(trainingLv.get(type.speed)==4){
+                trainingBonusVector.get(type.speed).speed =15;
+                trainingBonusVector.get(type.speed).ph = -26;
+                trainingBonusVector.get(type.speed).power =4;
+                trainingLv.set(type.speed,5);
+            }
+        }
+        if (clickNum.get(type.stamina)%5 ==0)
+            {
+            if (trainingLv.get(type.stamina) == 1)
+                {
+                trainingBonusVector.get(type.stamina).stamina = 9;
+                trainingBonusVector.get(type.stamina).ph = -23;
+                trainingLv.set(type.stamina,2);
+            }
+            else if (trainingLv.get(type.stamina) == 2)
+                {
+                trainingBonusVector.get(type.stamina).stamina = 10;
+                trainingBonusVector.get(type.stamina).guts = 7;
+                trainingBonusVector.get(type.stamina).ph = -24;
+                trainingLv.set(type.stamina,3);
+            }
+            else if (trainingLv.get(type.stamina) == 3)
+                {
+                trainingBonusVector.get(type.stamina).stamina = 11;
+                trainingBonusVector.get(type.stamina).ph = -26;
+                trainingLv.set(type.stamina,4);
+            }
+            else if (trainingLv.get(type.stamina) == 4)
+                {
+                trainingBonusVector.get(type.stamina).stamina = 12;
+                trainingBonusVector.get(type.stamina).guts = 8;
+                trainingBonusVector.get(type.stamina).ph = -27;
+                trainingLv.set(type.stamina,5);
+            }
+        }
+        if (clickNum.get(type.power) % 5 == 0)
+            {
+            if (trainingLv.get(type.power) == 1)
+                {
+                trainingBonusVector.get(type.power).power = 11;
+                trainingBonusVector.get(type.power).ph = -23;
+                trainingLv.set(type.power,2);
+            }
+            else if (trainingLv.get(type.power) == 2)
+                {
+                trainingBonusVector.get(type.power).power = 12;
+                trainingBonusVector.get(type.power).stamina = 5;
+                trainingBonusVector.get(type.power).ph = -24;
+                trainingLv.set(type.power,3);
+            }
+            else if (trainingLv.get(type.power) == 3)
+                {
+                trainingBonusVector.get(type.power).power = 13;
+                trainingBonusVector.get(type.power).ph = -26;
+                trainingLv.set(type.power,4);
+            }
+            else if (trainingLv.get(type.power) == 4)
+                {
+                trainingBonusVector.get(type.power).power = 14;
+                trainingBonusVector.get(type.power).stamina = 6;
+                trainingBonusVector.get(type.power).ph = -27;
+                trainingLv.set(type.power,5);
+            }
+        }
+        if (clickNum.get(type.guts) % 5 == 0)
+            {
+            if (trainingLv.get(type.guts) == 1)
+                {
+                trainingBonusVector.get(type.guts).guts = 11;
+                trainingBonusVector.get(type.guts).ph = -23;
+                trainingLv.set(type.guts,2);
+            }
+            else if (trainingLv.get(type.guts) == 2)
+                {
+                trainingBonusVector.get(type.guts).guts = 12;
+                trainingBonusVector.get(type.guts).ph = -24;
+                trainingLv.set(type.guts,3);
+            }
+            else if (trainingLv.get(type.guts) == 3)
+                {
+                trainingBonusVector.get(type.guts).guts = 13;
+                trainingBonusVector.get(type.guts).ph = -26;
+                trainingLv.set(type.guts,4);
+            }
+            else if (trainingLv.get(type.guts) == 4)
+                {
+                trainingBonusVector.get(type.guts).guts = 14;
+                trainingBonusVector.get(type.guts).speed = 3;
+                trainingBonusVector.get(type.guts).power = 3;
+                trainingBonusVector.get(type.guts).ph = -27;
+                trainingLv.set(type.guts,5);
+            }
+        }
+        if (clickNum.get(type.wit) % 5 == 0)
+            {
+            if (trainingLv.get(type.wit) == 1)
+                {
+                trainingBonusVector.get(type.wit).wit = 8;
+                trainingLv.set(type.wit,2);
+            }
+            else if (trainingLv.get(type.wit) == 2)
+                {
+                trainingBonusVector.get(type.wit).wit = 9;
+                trainingBonusVector.get(type.wit).speed = 4;
+                trainingLv.set(type.wit,3);
+            }
+            else if (trainingLv.get(type.wit) == 3)
+                {
+                trainingBonusVector.get(type.wit).wit = 10;
+                trainingLv.set(type.wit,4);
+            }
+            else if (trainingLv.get(type.wit) == 4)
+                {
+                trainingBonusVector.get(type.wit).wit = 11;
+                trainingBonusVector.get(type.wit).speed = 5;
+                trainingLv.set(type.wit,5);
+            }
+        }
+        //随机事件（现在为空）
+    }
+    
+    protected void evalV5(int simNum){
+        EPT eptTemp = new EPT();
+        switch(cards.get(0).pushType()){
+            case 0:
+            eptTemp.v5main = umaAttr.get(type.speed) + umaAttr.get(type.power);
+            eptTemp.v5fold = umaAttr.get(type.stamina) + umaAttr.get(type.guts) + umaAttr.get(type.wit);
+            eptTemp.v5sp = umaAttr.get(type.sp);
+            break;
+            case 1:
+            eptTemp.v5main =
+            umaAttr.get(type.stamina) +
+            umaAttr.get(type.guts)
+            ;
+            eptTemp.v5fold =
+            umaAttr.get(type.speed) +
+            umaAttr.get(type.power) +
+            umaAttr.get(type.wit)
+            ;
+            eptTemp.v5sp = umaAttr.get(type.sp);
+            break;
+            case 2:
+            eptTemp.v5main =
+            umaAttr.get(type.power) +
+            umaAttr.get(type.stamina)
+            ;
+            eptTemp.v5fold =
+            umaAttr.get(type.speed) +
+            umaAttr.get(type.guts) +
+            umaAttr.get(type.wit)
+            ;
+            eptTemp.v5sp = umaAttr.get(type.sp);
+            break;
+            case 3:
+            eptTemp.v5main =
+            umaAttr.get(type.speed) +
+            umaAttr.get(type.power) +
+            umaAttr.get(type.guts)
+            ;
+            eptTemp.v5fold =
+            umaAttr.get(type.stamina) +
+            umaAttr.get(type.wit)
+            ;
+            eptTemp.v5sp = umaAttr.get(type.sp);
+            break;
+            case 4:
+            eptTemp.v5main =
+            umaAttr.get(type.wit) +
+            umaAttr.get(type.speed)
+            ;
+            eptTemp.v5fold =
+            umaAttr.get(type.power) +
+            umaAttr.get(type.guts) +
+            umaAttr.get(type.wit)
+            ;
+            eptTemp.v5sp = umaAttr.get(type.sp);
+            break;
+            default:
+            break;
+        };
+        
+        //更新平均评分
+        eptEx.v5main += (eptTemp.v5main - eptEx.v5main) / simNum;
+        eptEx.v5fold += (eptTemp.v5fold - eptEx.v5fold) / simNum;
+        eptEx.v5sp += (eptTemp.v5sp - eptEx.v5sp) / simNum;
+        
+        // 更新最高评分
+        if (eptTemp.v5main + eptTemp.v5fold > eptHighest.v5main + eptHighest.v5fold)
+        {
+            eptHighest = eptTemp;
+        }
+        // 更新最低评分 (检查 eptLowest 是否仍为初始最大值)
+        if (eptLowest.v5main == (int)0xffff || eptTemp.v5main + eptTemp.v5fold < eptLowest.v5main + eptLowest.v5fold)
+            {
+            eptLowest = eptTemp;
+        }
+        eptLast = eptTemp;
+    }
+
+    public boolean run(umaCore_core uma,int loop){
+        eptHighest.v5fold = 0;
+        eptHighest.v5main = 0;
+        eptHighest.v5sp = 0;
+        eptLowest.v5fold = (int)0xffff;
+        eptLowest.v5main = (int)0xffff;
+        eptLowest.v5sp = (int)0xffff;
+        eptEx.v5fold = 0;
+        eptEx.v5main = 0;
+        eptEx.v5sp = 0;
+        eptLast.v5fold = 0;
+        eptLast.v5main = 0;
+        eptLast.v5sp = 0;
+
+        for(int m = 0; m < loop;m++){
+            int update_interval = (loop < 100) ? 1 : (loop / 100);
+            if(m % update_interval == 0 || m == loop -1){
+                float progress = (float)m / loop*100;
+                bar.set_progress(progress);
+            }
+
+            initialize(uma);
+            for(int i = 0; i < 72;i++){
+                tidy();
+                roundLoop();
+                roundTidy();
+            }
+            evalV5(m + 1);
+        }
+        bar.set_progress(100);
+
+        return true;
+    };
 }

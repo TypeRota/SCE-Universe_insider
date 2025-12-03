@@ -1,0 +1,155 @@
+﻿#pragma once
+#include<vector>
+#include<map>
+#include<random>
+#include<indicators/progress_bar.hpp>
+#include"umaSCE_Main.h"
+namespace umaSCE_main::umaSCE_edu
+{
+	enum type
+	{
+		speed = 0,
+		stamina = 1,
+		power = 2,
+		guts = 3,
+		wit = 4,
+		sp = 5
+	};
+
+	class umaSCE_Card : public umaSCE_Main
+	{
+	public:
+		//委托构造
+		umaSCE_Card(const umaSCE_Main& uma) :umaSCE_Main(uma){}
+		~umaSCE_Card() = default;
+
+		//当前羁绊
+		unsigned short friendship = 0;
+		//所在训练场地
+		short trainingType = type::sp;
+	};
+
+	class umaSCE_EDU
+	{
+	public:
+		//评分结构
+		struct EPT
+		{
+			int v5main = 0;
+			int v5fold = 0;
+			int v5sp = 0;
+		};
+		//训练数据 - 单位：单场地
+		struct trainingData
+		{
+			unsigned short speed = 0;
+			unsigned short stamina = 0;
+			unsigned short power = 0;
+			unsigned short guts = 0;
+			unsigned short wit = 0;
+			unsigned short sp = 0;
+		};
+		struct trainingBonus
+		{
+			unsigned short speed = 0;
+			unsigned short stamina = 0;
+			unsigned short power = 0;
+			unsigned short guts = 0;
+			unsigned short wit = 0;
+			unsigned short sp = 0;
+
+			//体力消耗
+			short ph = 0;
+		};
+		//umaSCE_Main抽象结构体
+		struct umaMain
+		{
+			unsigned short friendshipBonus = 0;
+			unsigned short moodEffect = 0;
+			unsigned short traningEffect = 0;
+		};
+
+	private:
+		std::mt19937 rng;
+
+		//初始化 - 育成策略选择 - 支援卡分配 - 
+		bool initialize(umaSCE_Main uma);
+		//回合整理
+		void tidy();
+		//回合循环
+		void roundLoop();
+		//场地分配
+		void allocate();
+		//支援卡数据预处理
+		void pretreatment();
+		//评分
+		void score();
+		//模拟点击
+		void simulateClick();
+		//回合结束清理
+		void roundTidy();
+
+		//计算第五代评分
+		void evalV5(int simNum);
+
+		//进度条
+		indicators::ProgressBar bar
+		{
+			indicators::option::BarWidth{25},
+			indicators::option::Start{"["},
+			indicators::option::Fill{"="},
+			indicators::option::Lead{">"},
+			indicators::option::Remainder{" "},
+			indicators::option::End{"]"},
+			indicators::option::ForegroundColor{indicators::Color::white},
+			indicators::option::ShowPercentage{true},
+			indicators::option::ShowElapsedTime{true},
+			indicators::option::ShowRemainingTime{true}
+		};
+
+	protected:
+		//支援卡组
+		std::vector<umaSCE_Card>cards{};
+
+		//训练场属性收益集合
+		std::vector<trainingData>trainingDataVector{
+			{},{},{},{},{},{}
+		};
+		std::vector<trainingBonus>trainingBonusVector{};
+
+		//训练场被点击次数
+		std::vector<unsigned short>clickNum{ 0,0,0,0,0 };
+		//训练场等级
+		std::vector<unsigned short>trainingLv{ 1,1,1,1,1 };
+
+		//支援卡分配场地信息
+		std::map<unsigned short,std::vector<umaSCE_Card>>cardAllocation{
+			{type::speed,{}},
+			{type::stamina,{}},
+			{type::power,{}},
+			{type::guts,{}},
+			{type::wit,{}},
+			{type::sp,{}}
+		};
+
+		//场地评分
+		std::vector<int>sorceEpt{ 0,0,0,0,0 };
+
+		//马娘属性 - 向量
+		std::vector<unsigned short>umaAttr{ 100,100,100,100,100,300 };
+
+		//评分
+		EPT eptHighest{ 0 };
+		EPT eptLowest{ 0 };
+		EPT eptEx{ 0 };
+		EPT eptLast{ 0 };
+		
+	public:
+		umaSCE_EDU();
+		//开始计算
+		bool run(umaSCE_Main uma, int loop);
+		EPT pushHighestEpt() const noexcept { return eptHighest; }
+		EPT pushLowestEpt() const noexcept { return eptLowest; }
+		EPT pushExEpt() const noexcept { return eptEx; }
+	};
+}

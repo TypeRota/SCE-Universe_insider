@@ -2,10 +2,12 @@ package cn.oraclestar.sce.system.pages;
 
 import cn.oraclestar.sce.system.global;
 import cn.oraclestar.sce.system.UI.Color;
+import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.tools.Json;
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
+import cn.oraclestar.sce.system.umaEdu.umaEdu_core;
 
 /*
 ################################################
@@ -77,107 +79,147 @@ public class v5rectify extends router_core {
     @Override
     protected short handlePageInput(String input)
     {
-        umaCore_core uma0 = global.uma0;
-
-        uma0.destory();
-        if (input == "100")
-            {
-            uma0.getType(0);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
-        }
-        else if (input == "101")
-            {
-            uma0.getType(1);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
-        }
-        else if (input == "102")
-            {
-            uma0.getType(2);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultPower", { ept.v5main,ept.v5fold,ept.v5sp });
-        }
-        else if (input == "103")
-            {
-            uma0.getType(3);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultGuts", { ept.v5main,ept.v5fold,ept.v5sp });
-        }
-        else if (input == "104")
-            {
-            uma0.getType(4);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultWit", { ept.v5main,ept.v5fold,ept.v5sp });
-        }
-        else if (input == "1")
-            {
-            uma0.getType(0);
-            umaSCE_edu::umaSCE_EDU edu;
-            edu.run(uma0, rectifyNum);
-            auto ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
-            set1.setSetting<bool>("isV5Speedrectify",true);
+        try
+        {
+            umaCore_core uma0 = global.uma0;
             
-            uma0.getType(1);
-            edu.run(uma0, rectifyNum);
-            ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
-            set1.setSetting<bool>("isV5Staminarectify", true);
-            
-            uma0.getType(2);
-            edu.run(uma0, rectifyNum);
-            ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultPower", { ept.v5main,ept.v5fold,ept.v5sp });
-            set1.setSetting<bool>("isV5Powerrectify", true);
-            
-            uma0.getType(3);
-            edu.run(uma0, rectifyNum);
-            ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultGuts", { ept.v5main,ept.v5fold,ept.v5sp });
-            set1.setSetting<bool>("isV5Gutsrectify", true);
-            
-            uma0.getType(4);
-            edu.run(uma0, rectifyNum);
-            ept = edu.pushExEpt();
-            set1.setSetting<std::vector<int>>("v5DefaultWit", { ept.v5main,ept.v5fold,ept.v5sp });
-            set1.setSetting<bool>("isV5Witrectify", true);
-        }
-        else if (input == "2")
-            {
-            rectifyNum = toInt(displayEditInfo("校正次数", rectifyNum));
-        }
-        else if (input == "0")
-            {
-            return page::CALCULATE;
-        }
-        
-        if (set1.getSetting<bool>("isV5Speedrectify"))
-            {
-            if (set1.getSetting<bool>("isV5Staminarectify"))
+            uma0.destory();
+            if (input.equals("100"))
                 {
-                if (set1.getSetting<bool>("isV5Powerrectify"))
+                uma0.getType(0);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                // ept.toString();
+                // set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
+                setManager.changeVaule("v5DefaultSpeed",ept.toString());
+            }
+            else if (input.equals("101"))
+                {
+                uma0.getType(1);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                // set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
+                setManager.changeVaule("v5DefaultStamina",ept.toString());
+            }
+            else if (input.equals("102"))
+                {
+                uma0.getType(2);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultPower", ept.toString());
+            }
+            else if (input.equals("103"))
+                {
+                uma0.getType(3);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultGuts", ept.toString());
+            }
+            else if (input.equals("104"))
+                {
+                uma0.getType(4);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultWit", ept.toString());
+            }
+            else if (input.equals("1"))
+                {
+                uma0.getType(0);
+                umaEdu_core edu = new umaEdu_core();
+                edu.run(uma0, rectifyNum);
+                var ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultSpeed", ept.toString());
+                setManager.changeVaule("isV5Speedrectify",true);
+                
+                uma0.getType(1);
+                edu.run(uma0, rectifyNum);
+                ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultStamina", ept.toString());
+                setManager.changeVaule("isV5Staminarectify", true);
+                
+                uma0.getType(2);
+                edu.run(uma0, rectifyNum);
+                ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultPower", ept.toString());
+                setManager.changeVaule("isV5Powerrectify", true);
+                
+                uma0.getType(3);
+                edu.run(uma0, rectifyNum);
+                ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultGuts", ept.toString());
+                setManager.changeVaule("isV5Gutsrectify", true);
+                
+                uma0.getType(4);
+                edu.run(uma0, rectifyNum);
+                ept = edu.pushExEpt();
+                ept.v5main /= rectifyNum;
+                ept.v5fold /= rectifyNum;
+                ept.v5sp /= rectifyNum;
+                setManager.changeVaule("v5DefaultWit", ept.toString());
+                setManager.changeVaule("isV5Witrectify", true);
+            }
+            else if (input.equals("2"))
+                {
+                rectifyNum = toInt(displayEditInfo("校正次数", rectifyNum));
+            }
+            else if (input.equals("0"))
+                {
+                return pages.CALCULATE;
+            }
+            
+            if ((boolean)setManager.getVaule("isV5Speedrectify"))
+                {
+                if ((boolean)setManager.getVaule("isV5Staminarectify"))
                     {
-                    if (set1.getSetting<bool>("isV5Gutsrectify"))
+                    if ((boolean)setManager.getVaule("isV5Powerrectify"))
                         {
-                        if (set1.getSetting<bool>("isV5Witrectify"))
+                        if ((boolean)setManager.getVaule("isV5Gutsrectify"))
                             {
-                            set1.setSetting<bool>("isV5rectify", true);
+                            if ((boolean)setManager.getVaule("isV5Witrectify"))
+                                {
+                                setManager.changeVaule("isV5rectify", true);
+                            }
                         }
                     }
                 }
             }
+            return pages.CURRENT;
+        } catch (Exception e){
+            e.printStackTrace();
+            System.exit(0);
         }
-        return page::CURRENT;
+        return pages.CURRENT;
     }
 }

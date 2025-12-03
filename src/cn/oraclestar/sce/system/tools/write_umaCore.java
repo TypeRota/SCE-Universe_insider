@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileWriter;
 
 import cn.oraclestar.sce.system.global;
+import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
 
 /*
@@ -18,9 +19,10 @@ import cn.oraclestar.sce.system.umaCore.umaCore_core;
 
 public class write_umaCore {
     umaCore_core uma1 = global.uma1;
+
     public static boolean saveRes(umaCore_core runtime){
-        String path = gui.selectorD();
         // {"type":int,"name":""}
+        String path = null;
         String json_write = "{" + "\"type\":" + String.valueOf(runtime.pushType()) + "," 
                             + "\"name\":\"" + runtime.pushName() + "\","
                             + "\"friendshipBonus\":" + String.valueOf((int)(runtime.pushRate("friendshipBonus"))) + ","
@@ -42,6 +44,11 @@ public class write_umaCore {
                             + "}";
         FileWriter fw = null;
         try{
+            if(!((String)(setManager.getVaule("cardDataSavePath"))).equals("")){
+                path = gui.selectorD();
+            } else {
+                path = setManager.getVaule("cardDataSavePath");
+            }
             File file = new File(path + "\\" + runtime.pushName() + ".json");
             fw = new FileWriter(file);
             fw.write(json_write);

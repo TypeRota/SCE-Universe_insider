@@ -38,7 +38,7 @@ public class App {
         // temp.put("a","b");
         // temp.put("c","d");
         // System.out.println(json.toJson(temp));
-        System.exit(0);
+        // System.exit(0);
         router.start();
 
     }
@@ -69,7 +69,11 @@ public class App {
             setManager_core.addSet("v5DefaultStamina","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
             setManager_core.addSet("v5DefaultGuts","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
             setManager_core.addSet("v5DefaultWit","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
-
+            setManager_core.addSet("isV5Speedrectify",false);
+            setManager_core.addSet("isV5Staminarectify",false);
+            setManager_core.addSet("isV5Powerrectify",false);
+            setManager_core.addSet("isV5Gutsrectify",false);
+            setManager_core.addSet("isV5Witrectify",false);
             // 注册页面
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.ABOUT,new cn.oraclestar.sce.system.pages.about());
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.MAIN,new cn.oraclestar.sce.system.pages.main());
@@ -93,7 +97,10 @@ public class App {
             router_core.addPage(pages.ONLINE,new cn.oraclestar.sce.system.pages.online());
             router_core.addPage(pages.COMPARE,new cn.oraclestar.sce.system.pages.compare());
             router_core.addPage(pages.OPEN,new cn.oraclestar.sce.system.pages.open());
-
+            router_core.addPage(pages.CALCULATE_MAIN,new cn.oraclestar.sce.system.pages.calculate_main());
+            router_core.addPage(pages.CALCULATE_V5,new cn.oraclestar.sce.system.pages.calculate_v5());
+            router_core.addPage(pages.RESULT,new cn.oraclestar.sce.system.pages.reselt());
+            router_core.addPage(pages.V5RECTIFY,new cn.oraclestar.sce.system.pages.v5rectify());
             //设置首页
             router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
         } catch(Exception e){

@@ -1,12 +1,22 @@
 package cn.oraclestar.sce.system.umaEdu;
 
 import java.security.SecureRandom;
+import java.security.Timestamp;
+import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.TimeUnit;
+
 import cn.oraclestar.sce.system.UI.Color;
 import cn.oraclestar.sce.system.indicators.ProgressBar;
+import cn.oraclestar.sce.system.tools.Json;
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
 
 class umaEdu_header_a extends umaCore_core {
@@ -21,10 +31,18 @@ class umaEdu_header_a extends umaCore_core {
 }
 
 abstract public class umaEdu_header {
-    public class EPT {
+    public static class EPT {
         public int v5main = 0;
         public int v5fold = 0;
         public int v5sp = 0;
+        @Override
+        public String toString(){
+            Map<String,String> temp = new HashMap<>();
+            temp.put("main",String.valueOf(v5main));
+            temp.put("sub",String.valueOf(v5fold));
+            temp.put("SP",String.valueOf(v5sp));
+            return Json.toJson(temp);
+        }
     };
     public class trainingData {
         public int speed = 0;
@@ -111,7 +129,7 @@ abstract public class umaEdu_header {
     }};
     
     protected Map<Integer,List<umaEdu_header_a>> cardAllocation = new HashMap<Integer,List<umaEdu_header_a>>(){{
-        put(type.speed,List.of());put(type.stamina,List.of());put(type.power,List.of());put(type.guts,List.of());put(type.wit,List.of());put(type.sp,List.of());
+        put(type.speed,new ArrayList<>());put(type.stamina,new ArrayList<>());put(type.power,new ArrayList<>());put(type.guts,new ArrayList<>());put(type.wit,new ArrayList<>());put(type.sp,new ArrayList<>());
     }};
     
     protected List<Integer> sorceEpt = new ArrayList<>(){{
@@ -123,24 +141,30 @@ abstract public class umaEdu_header {
     }};
     
     protected EPT eptHighest = new EPT(){{
-        eptHighest.v5fold=0;eptHighest.v5main=0;eptHighest.v5sp=0;
+        v5fold=0;v5main=0;v5sp=0;
     }};
     
     protected EPT eptLowest = new EPT(){{
-        eptLowest.v5fold=0;eptLowest.v5main=0;eptLowest.v5sp=0;
+        v5fold=0;v5main=0;v5sp=0;
     }};
     
     protected EPT eptEx = new EPT(){{
-        eptEx.v5fold=0;eptEx.v5main=0;eptEx.v5sp=0;
+        v5fold=0;v5main=0;v5sp=0;
     }};
     
     protected EPT eptLast = new EPT(){{
-        eptLast.v5fold=0;eptLast.v5main=0;eptLast.v5sp=0;
+        v5fold=0;v5main=0;v5sp=0;
     }};
     
     abstract public boolean run(umaCore_core uma,int loop);
     
-    public umaEdu_header(){};
+    public umaEdu_header(){
+        LocalTime a = LocalTime.now();
+        LocalDate b = LocalDate.now();
+        LocalDateTime c = LocalDateTime.of(b,a);
+        long Timestamp = c.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+        rng.setSeed(Timestamp);
+    };
     public EPT pushHighestEpt(){return eptHighest;};
     public EPT pushLowestEpt(){return eptLowest;};
     public EPT pushExEpt(){return eptEx;};

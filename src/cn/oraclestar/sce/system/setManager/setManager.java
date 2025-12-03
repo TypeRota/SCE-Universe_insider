@@ -175,7 +175,7 @@ public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map 
             //No Anything
             throw(new Exception("Unknow Error"));
         }
-        throw(new Exception("ResManager.setManager: 未定义的设置"));
+        throw(new Exception("ResManager.setManager: 未定义的设置 - " + key));
     };
 
     public static void toggleSetting(String key){
