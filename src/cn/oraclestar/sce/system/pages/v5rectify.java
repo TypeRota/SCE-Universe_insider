@@ -7,7 +7,8 @@ import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.tools.Json;
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
-import cn.oraclestar.sce.system.umaEdu.umaEdu_core;
+import cn.oraclestar.sce.system.umaEdu.umaSCE_EDU;
+import cn.oraclestar.sce.system.umaEdu.umaSCE_EDU;
 
 /*
 ################################################
@@ -87,12 +88,12 @@ public class v5rectify extends router_core {
             if (input.equals("100"))
                 {
                 uma0.getType(0);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 // ept.toString();
                 // set1.setSetting<std::vector<int>>("v5DefaultSpeed", { ept.v5main,ept.v5fold,ept.v5sp });
                 setManager.changeVaule("v5DefaultSpeed",ept.toString());
@@ -100,93 +101,93 @@ public class v5rectify extends router_core {
             else if (input.equals("101"))
                 {
                 uma0.getType(1);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 // set1.setSetting<std::vector<int>>("v5DefaultStamina", { ept.v5main,ept.v5fold,ept.v5sp });
                 setManager.changeVaule("v5DefaultStamina",ept.toString());
             }
             else if (input.equals("102"))
                 {
                 uma0.getType(2);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultPower", ept.toString());
             }
             else if (input.equals("103"))
                 {
                 uma0.getType(3);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultGuts", ept.toString());
             }
             else if (input.equals("104"))
                 {
                 uma0.getType(4);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultWit", ept.toString());
             }
             else if (input.equals("1"))
                 {
                 uma0.getType(0);
-                umaEdu_core edu = new umaEdu_core();
+                umaSCE_EDU edu = new umaSCE_EDU();
                 edu.run(uma0, rectifyNum);
                 var ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultSpeed", ept.toString());
                 setManager.changeVaule("isV5Speedrectify",true);
                 
                 uma0.getType(1);
                 edu.run(uma0, rectifyNum);
                 ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultStamina", ept.toString());
                 setManager.changeVaule("isV5Staminarectify", true);
                 
                 uma0.getType(2);
                 edu.run(uma0, rectifyNum);
                 ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultPower", ept.toString());
                 setManager.changeVaule("isV5Powerrectify", true);
                 
                 uma0.getType(3);
                 edu.run(uma0, rectifyNum);
                 ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultGuts", ept.toString());
                 setManager.changeVaule("isV5Gutsrectify", true);
                 
                 uma0.getType(4);
                 edu.run(uma0, rectifyNum);
                 ept = edu.pushExEpt();
-                ept.v5main /= rectifyNum;
-                ept.v5fold /= rectifyNum;
-                ept.v5sp /= rectifyNum;
+                // ept.v5main /= rectifyNum;
+                // ept.v5fold /= rectifyNum;
+                // ept.v5sp /= rectifyNum;
                 setManager.changeVaule("v5DefaultWit", ept.toString());
                 setManager.changeVaule("isV5Witrectify", true);
             }
