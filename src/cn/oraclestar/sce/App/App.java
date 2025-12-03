@@ -1,9 +1,17 @@
 package cn.oraclestar.sce.App;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import cn.oraclestar.sce.system.global;
 import cn.oraclestar.sce.system.pages.system;
 import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
+import cn.oraclestar.sce.system.setManager.setManager;
+import cn.oraclestar.sce.system.setManager.setManager_core;
+import cn.oraclestar.sce.system.tools.Json;
 
 /*
 ################################################
@@ -26,7 +34,11 @@ public class App {
         register();
         // write_umaCore.saveRes(global.uma1);
         // read_umaCore.readRes(global.uma1);
-        // System.exit(0);
+        // Map<String,String> temp = new HashMap<String,String>();
+        // temp.put("a","b");
+        // temp.put("c","d");
+        // System.out.println(json.toJson(temp));
+        System.exit(0);
         router.start();
 
     }
@@ -52,6 +64,11 @@ public class App {
             cn.oraclestar.sce.system.setManager.setManager_core.addSet("isCalcDI",false);
             cn.oraclestar.sce.system.setManager.setManager_core.addSet("port",8080);
             cn.oraclestar.sce.system.setManager.setManager_core.addSet("settingDataSavePath","");
+            setManager_core.addSet("v5DefaultSpeed","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
+            setManager_core.addSet("v5DefaultPower","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
+            setManager_core.addSet("v5DefaultStamina","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
+            setManager_core.addSet("v5DefaultGuts","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
+            setManager_core.addSet("v5DefaultWit","{\"main\":\"0\",\"sub\":\"0\",\"SP\":\"0\"}");
 
             // 注册页面
             cn.oraclestar.sce.system.router.router_core.addPage(cn.oraclestar.sce.system.router.pages.ABOUT,new cn.oraclestar.sce.system.pages.about());

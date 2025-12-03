@@ -21,14 +21,28 @@ public class umaCore_core extends umaCore_header {
         _ept = new Ept();
     }
     
-    public boolean getAttributes(Basic basic, Rate rate, Unique unique, Bonus bonus)
+    public boolean getAttributes(String name,int type,int rate_friendshipBonus,int rate_moodEffect,int rate_traningEffect,int rate_initalFriendship,int rate_specialtyPriority,int unique_friendshipBonus,int unique_moodEffect,int unique_traningEffect,int unique_initalFriendship,int unique_specialtyPriority,int speed,int stamina,int power,int guts,int wit,int sp)
     {
         try
         {
-            _basic = basic;
-            _rate = rate;
-            _unique = unique;
-            _bonus = bonus;
+            _basic.name = name;
+            _basic.type = type;
+            _rate.friendshipBonus = rate_friendshipBonus;
+            _rate.initalFriendship = rate_initalFriendship;
+            _rate.moodEffect = rate_moodEffect;
+            _rate.specialtyPriority = rate_specialtyPriority;
+            _rate.traningEffect = rate_traningEffect;
+            _unique.friendshipBonus = unique_friendshipBonus;
+            _unique.initalFriendship = unique_initalFriendship;
+            _unique.moodEffect = unique_moodEffect;
+            _unique.specialtyPriority = unique_specialtyPriority;
+            _unique.traningEffect = unique_traningEffect;
+            _bonus.speed = speed;
+            _bonus.stamina = stamina;
+            _bonus.power = power;
+            _bonus.guts = guts;
+            _bonus.wit = wit;
+            _bonus.sp = sp;
         }
         catch (Exception err)
         {
