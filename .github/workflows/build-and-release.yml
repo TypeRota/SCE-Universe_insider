@@ -24,6 +24,7 @@ jobs:
       
       - name: Compile Java source
         run: |
+          rm -rvf bin
           mkdir -p bin
           javac -d bin -sourcepath src $(find src -name "*.java")
       

@@ -44,7 +44,7 @@ public class write_umaCore {
                             + "}";
         FileWriter fw = null;
         try{
-            if(!((String)(setManager.getVaule("cardDataSavePath"))).equals("")){
+            if(((String)(setManager.getVaule("cardDataSavePath"))).equals("")){
                 path = gui.selectorD();
             } else {
                 path = setManager.getVaule("cardDataSavePath");
