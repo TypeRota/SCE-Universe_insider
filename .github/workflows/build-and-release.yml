@@ -67,7 +67,15 @@ jobs:
         with:
           name: jar-file
       
-      - name: Create jpackage input directory
+      - name: Create jpackage input directory (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path jpackage-input
+          Copy-Item SCE-Universe.jar jpackage-input/
+      
+      - name: Create jpackage input directory (Linux)
+        if: matrix.os == 'ubuntu-latest'
         run: |
           mkdir -p jpackage-input
           cp SCE-Universe.jar jpackage-input/
@@ -122,8 +130,32 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       
-      - name: Download all artifacts
+      - name: Download JAR artifact
         uses: actions/download-artifact@v4
+        with:
+          name: jar-file
+          path: jar-file
+      
+      - name: Download Windows exe artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: package-exe
+          path: package-exe
+        continue-on-error: true
+      
+      - name: Download DEB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: package-deb
+          path: package-deb
+        continue-on-error: true
+      
+      - name: Download RPM artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: package-rpm
+          path: package-rpm
+        continue-on-error: true
       
       - name: Calculate SHA256 checksums
         id: sha256
