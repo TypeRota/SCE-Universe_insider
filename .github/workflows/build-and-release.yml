@@ -9,6 +9,9 @@ jobs:
   build-jar:
     runs-on: ubuntu-latest
     
+    permissions:
+      contents: read
+    
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -51,6 +54,9 @@ jobs:
             jpackage-args: --type rpm
     
     runs-on: ${{ matrix.os }}
+    
+    permissions:
+      contents: read
     
     steps:
       - name: Checkout code
