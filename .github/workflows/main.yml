@@ -124,19 +124,31 @@ jobs:
         mkdir -p i386/bin
         mkdir -p i386/Assets
         mkdir -p amd/Assets
-        cp -rvf /usr/include/x86_64-linux-gnu/sys/io.h ./lio.h
-        sudo bash ./build_windows.sh *.cpp -DNDEBUG -std=c++17
         mkdir -p ./linux/amd/bin
         mkdir -p ./linux/amd/Assets
         mkdir -p ./linux/aarch64/bin
         mkdir -p ./linux/aarch64/Assets
-        g++ ./*.cpp -DNDEBUG -o ./linux/amd/bin/SCE -std=c++17
-        aarch64-linux-gnu-g++ *.cpp -o ./linux/aarch64/bin/SCE -std=c++17
-        cp -rvf ./Assets/* i386/Assets/
-        cp -rvf ./Assets/* amd/Assets/
-        cp -rvf ./Assets/* ./linux/aarch64/Assets/
-        cp -rvf ./Assets/* ./linux/amd/Assets/
-        cp -rvf ./Assets/* ./android/arm64/Assets/
+        
+        # Build Windows x86_64 version
+        x86_64-w64-mingw32-g++ ./SCE-UNIVERSE/*.cpp -DNDEBUG -o ./amd/bin/SCE.exe -std=c++17 -static-libgcc -static-libstdc++
+        
+        # Build Windows i386 version
+        i686-w64-mingw32-g++ ./SCE-UNIVERSE/*.cpp -DNDEBUG -o ./i386/bin/SCE.exe -std=c++17 -static-libgcc -static-libstdc++
+        
+        # Build Linux x86_64 version
+        g++ ./SCE-UNIVERSE/*.cpp -DNDEBUG -o ./linux/amd/bin/SCE -std=c++17
+        
+        # Build Linux aarch64 version
+        aarch64-linux-gnu-g++ ./SCE-UNIVERSE/*.cpp -DNDEBUG -o ./linux/aarch64/bin/SCE -std=c++17
+        
+        # Copy Assets
+        cp -rvf ./Assets/* i386/Assets/ 2>/dev/null || true
+        cp -rvf ./Assets/* amd/Assets/ 2>/dev/null || true
+        cp -rvf ./Assets/* ./linux/aarch64/Assets/ 2>/dev/null || true
+        cp -rvf ./Assets/* ./linux/amd/Assets/ 2>/dev/null || true
+        cp -rvf ./Assets/* ./android/arm64/Assets/ 2>/dev/null || true
+        
+        # Create archives
         tar -czvf SCE_Win_amd64.tgz ./amd/
         tar -czvf SCE_Linux_arm64_base.tgz ./linux/aarch64/
         tar -czvf SCE_linux_amd64_base.tgz ./linux/amd/
