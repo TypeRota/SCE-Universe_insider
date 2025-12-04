@@ -12,6 +12,8 @@ permissions:
 
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+  LINUX_BRANCH: Linux
+  VCPKG_COMMIT: a42af01b72c28a8e1d7b48107b33e4f286a55ef6
 jobs:
   create_release:
     runs-on: ubuntu-latest
@@ -39,7 +41,7 @@ jobs:
     - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
-        ref: Linux
+        ref: ${{ env.LINUX_BRANCH }}
         submodules: true
 
     - name: Set up JDK 11
@@ -118,7 +120,7 @@ jobs:
     - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
-        ref: Linux
+        ref: ${{ env.LINUX_BRANCH }}
         submodules: true
     - name: Build for Linux
       run: |
@@ -181,25 +183,27 @@ jobs:
       run: |
         git clone https://github.com/Microsoft/vcpkg.git
         cd vcpkg
+        git checkout ${{ env.VCPKG_COMMIT }}
         ./bootstrap-vcpkg.bat
         ./vcpkg integrate install
     
     - name: Install vcpkg packages
       run: |
         cd vcpkg
-        # Install common C++ dependencies - adjust based on project needs
+        # TODO: Install required dependencies based on project needs
+        # Currently installing nlohmann-json as it's commonly used for JSON parsing
         ./vcpkg install nlohmann-json:x64-windows
         ./vcpkg install nlohmann-json:x86-windows
     
     - name: Build Windows x64
       run: |
         cd SCE-UNIVERSE
-        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=x64 /p:VcpkgRoot=${{ github.workspace }}\vcpkg
+        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=x64 /p:VcpkgEnabled=true
     
     - name: Build Windows x86
       run: |
         cd SCE-UNIVERSE
-        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:VcpkgRoot=${{ github.workspace }}\vcpkg
+        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:VcpkgEnabled=true
     
     - name: Package Windows builds
       shell: pwsh
@@ -260,7 +264,7 @@ jobs:
     - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
-        ref: Linux
+        ref: ${{ env.LINUX_BRANCH }}
         submodules: true
     - name: Set up Env
       run: |
