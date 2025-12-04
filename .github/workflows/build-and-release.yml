@@ -87,6 +87,7 @@ jobs:
           cp SCE-Universe.jar jpackage-input/
       
       - name: Build package with jpackage
+        shell: bash
         run: |
           jpackage \
             --input jpackage-input \
