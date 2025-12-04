@@ -193,15 +193,25 @@ jobs:
         New-Item -ItemType Directory -Force -Path amd/bin, amd/Assets, i386/bin, i386/Assets
         
         # Copy x64 build
-        Copy-Item -Path "SCE-UNIVERSE\x64\Release\SCE-UNIVERSE.exe" -Destination "amd\bin\SCE.exe" -ErrorAction SilentlyContinue
+        if (Test-Path "SCE-UNIVERSE\x64\Release\SCE-UNIVERSE.exe") {
+          Copy-Item -Path "SCE-UNIVERSE\x64\Release\SCE-UNIVERSE.exe" -Destination "amd\bin\SCE.exe"
+        } else {
+          Write-Error "x64 build not found"
+          exit 1
+        }
         
         # Copy x86 build
-        Copy-Item -Path "SCE-UNIVERSE\Release\SCE-UNIVERSE.exe" -Destination "i386\bin\SCE.exe" -ErrorAction SilentlyContinue
+        if (Test-Path "SCE-UNIVERSE\Release\SCE-UNIVERSE.exe") {
+          Copy-Item -Path "SCE-UNIVERSE\Release\SCE-UNIVERSE.exe" -Destination "i386\bin\SCE.exe"
+        } else {
+          Write-Error "x86 build not found"
+          exit 1
+        }
         
         # Copy Assets if they exist
         if (Test-Path "Assets") {
-          Copy-Item -Path "Assets\*" -Destination "amd\Assets\" -Recurse -Force -ErrorAction SilentlyContinue
-          Copy-Item -Path "Assets\*" -Destination "i386\Assets\" -Recurse -Force -ErrorAction SilentlyContinue
+          Copy-Item -Path "Assets\*" -Destination "amd\Assets\" -Recurse -Force
+          Copy-Item -Path "Assets\*" -Destination "i386\Assets\" -Recurse -Force
         }
         
         # Create archives
