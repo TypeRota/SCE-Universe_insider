@@ -36,9 +36,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: create_release
     steps:
-    - name: Checkout
+    - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
+        ref: Linux
         submodules: true
 
     - name: Set up JDK 11
@@ -114,9 +115,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: create_release
     steps:
-    - name: Checkout
+    - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
+        ref: Linux
         submodules: true
     - name: Build for Linux
       run: |
@@ -176,20 +178,28 @@ jobs:
       uses: microsoft/setup-msbuild@v1.1
     
     - name: Setup vcpkg
-      uses: lukka/run-vcpkg@v11
-      with:
-        vcpkgDirectory: '${{ github.workspace }}/vcpkg'
-        vcpkgGitCommitId: 'a42af01b72c28a8e1d7b48107b33e4f286a55ef6'
+      run: |
+        git clone https://github.com/Microsoft/vcpkg.git
+        cd vcpkg
+        ./bootstrap-vcpkg.bat
+        ./vcpkg integrate install
+    
+    - name: Install vcpkg packages
+      run: |
+        cd vcpkg
+        # Install common C++ dependencies - adjust based on project needs
+        ./vcpkg install nlohmann-json:x64-windows
+        ./vcpkg install nlohmann-json:x86-windows
     
     - name: Build Windows x64
       run: |
         cd SCE-UNIVERSE
-        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=x64 /p:VcpkgEnabled=true
+        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=x64 /p:VcpkgRoot=${{ github.workspace }}\vcpkg
     
     - name: Build Windows x86
       run: |
         cd SCE-UNIVERSE
-        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:VcpkgEnabled=true
+        msbuild SCE-UNIVERSE.vcxproj /p:Configuration=Release /p:Platform=Win32 /p:VcpkgRoot=${{ github.workspace }}\vcpkg
     
     - name: Package Windows builds
       shell: pwsh
@@ -247,9 +257,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: create_release
     steps:
-    - name: Checkout
+    - name: Checkout Linux branch
       uses: actions/checkout@master
       with:
+        ref: Linux
         submodules: true
     - name: Set up Env
       run: |
