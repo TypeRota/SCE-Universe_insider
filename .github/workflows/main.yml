@@ -21,7 +21,7 @@ jobs:
       upload_url: ${{ steps.create_release.outputs.upload_url }}
     steps:
     - name: Checkout
-      uses: actions/checkout@master
+      uses: actions/checkout@v4
       with:
         submodules: true
     - name: Create Release
@@ -39,7 +39,7 @@ jobs:
     needs: create_release
     steps:
     - name: Checkout Linux branch
-      uses: actions/checkout@master
+      uses: actions/checkout@v4
       with:
         ref: ${{ env.LINUX_BRANCH }}
         submodules: true
@@ -118,7 +118,7 @@ jobs:
     needs: create_release
     steps:
     - name: Checkout Linux branch
-      uses: actions/checkout@master
+      uses: actions/checkout@v4
       with:
         ref: ${{ env.LINUX_BRANCH }}
         submodules: true
@@ -172,12 +172,12 @@ jobs:
     needs: create_release
     steps:
     - name: Checkout
-      uses: actions/checkout@master
+      uses: actions/checkout@v4
       with:
         submodules: true
     
     - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v1.1
+      uses: microsoft/setup-msbuild@v2
     
     - name: Setup vcpkg
       run: |
@@ -190,10 +190,9 @@ jobs:
     - name: Install vcpkg packages
       run: |
         cd vcpkg
-        # TODO: Install required dependencies based on project needs
-        # Currently installing nlohmann-json as it's commonly used for JSON parsing
-        ./vcpkg install nlohmann-json:x64-windows
-        ./vcpkg install nlohmann-json:x86-windows
+        # Install required dependencies: icu, fmt, and nlohmann-json
+        ./vcpkg install icu:x64-windows fmt:x64-windows nlohmann-json:x64-windows
+        ./vcpkg install icu:x86-windows fmt:x86-windows nlohmann-json:x86-windows
     
     - name: Build Windows x64
       run: |
@@ -262,7 +261,7 @@ jobs:
     needs: create_release
     steps:
     - name: Checkout Linux branch
-      uses: actions/checkout@master
+      uses: actions/checkout@v4
       with:
         ref: ${{ env.LINUX_BRANCH }}
         submodules: true
