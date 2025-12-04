@@ -106,17 +106,24 @@ jobs:
           if ($package) {
             Rename-Item $package.FullName "SCE-Universe.exe"
             Write-Output "Package created: SCE-Universe.exe"
+          } else {
+            Write-Error "Error: No package file found"
+            exit 1
           }
       
       - name: Find and rename package (Linux)
         if: matrix.os == 'ubuntu-latest'
         run: |
+          set -e
           if ls *.deb 1> /dev/null 2>&1; then
             mv *.deb SCE-Universe.deb
             echo "Package created: SCE-Universe.deb"
           elif ls *.rpm 1> /dev/null 2>&1; then
             mv *.rpm SCE-Universe.rpm
             echo "Package created: SCE-Universe.rpm"
+          else
+            echo "Error: No package file found"
+            exit 1
           fi
       
       - name: Upload package artifact
