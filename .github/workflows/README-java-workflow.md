@@ -40,7 +40,7 @@ Simply push your code to the `java` branch:
 ```bash
 git checkout java
 git add .
-git commit -m "你的提交信息"
+git commit -m "你的提交信息 / Your commit message"
 git push origin java
 ```
 

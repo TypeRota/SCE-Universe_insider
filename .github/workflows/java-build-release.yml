@@ -6,9 +6,6 @@ on:
       - java
   workflow_dispatch:
 
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
