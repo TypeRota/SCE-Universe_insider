@@ -36,6 +36,10 @@ jobs:
         run: |
           echo "Compiling Java sources..."
           find src -name "*.java" > sources.txt
+          if [ ! -s sources.txt ]; then
+            echo "Error: No Java source files found in src directory"
+            exit 1
+          fi
           javac -d bin -encoding UTF-8 @sources.txt
           echo "Compilation completed successfully"
       
@@ -56,27 +60,17 @@ jobs:
           echo "tag=${TAG}" >> $GITHUB_OUTPUT
           echo "Generated tag: ${TAG}"
       
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Create Release and Upload JAR
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
-          release_name: Java Release ${{ steps.tag.outputs.tag }}
+          name: Java Release ${{ steps.tag.outputs.tag }}
           body: |
             Automated release from java branch
             Commit: ${{ github.sha }}
             Built on: ${{ github.run_id }}
+          files: ./release/SCE-Universe.jar
           draft: false
           prerelease: false
-      
-      - name: Upload JAR to Release
-        uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./release/SCE-Universe.jar
-          asset_name: SCE-Universe.jar
-          asset_content_type: application/java-archive
