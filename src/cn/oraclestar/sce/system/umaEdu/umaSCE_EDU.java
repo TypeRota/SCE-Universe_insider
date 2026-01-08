@@ -5,6 +5,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import cn.oraclestar.sce.system.UI.fmt.rgb;
 import cn.oraclestar.sce.system.indicators.ProgressBar;
@@ -48,6 +53,16 @@ public class umaSCE_EDU {
         public String toString() {
             return "{\"main\": " + v5main + ", \"sub\": " + v5fold + ", \"SP\": " + v5sp + "}";
         }
+    }
+
+    private static class EptAggregate {
+        int count = 0;
+        long sumMain = 0;
+        long sumFold = 0;
+        long sumSp = 0;
+        EPT highest = new EPT(0, 0, 0);
+        EPT lowest = new EPT(65535, 65535, 65535);
+        EPT last = new EPT(0, 0, 0);
     }
 
     public static class trainingData {
@@ -111,6 +126,11 @@ public class umaSCE_EDU {
     protected EPT eptLowest = new EPT();
     protected EPT eptEx = new EPT();
     protected EPT eptLast = new EPT();
+
+    private long totalMain = 0;
+    private long totalFold = 0;
+    private long totalSp = 0;
+    private int totalCount = 0;
 
     public umaSCE_EDU() {
         rng = new Random();
@@ -476,6 +496,100 @@ public class umaSCE_EDU {
     }
 
     private void evalV5(int simNum) {
+        updateEptStats(evaluateCurrentEpt(), simNum);
+    }
+
+    public boolean run(umaCore_header uma, int loop) {
+        return runMultithread(uma, loop);
+    }
+
+    public boolean runMultithread(umaCore_header uma, int loop) {
+        return runMultithread(uma, loop, Runtime.getRuntime().availableProcessors());
+    }
+
+    public boolean runMultithread(umaCore_header uma, int loop, int threadCount) {
+        resetEptStats();
+
+        int threads = Math.max(1, threadCount);
+        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        List<Future<EptAggregate>> futures = new ArrayList<>();
+
+        bar.set_progress(0);
+
+        int batchSize = Math.max(1, (int)Math.ceil(loop / (threads * 4.0))); // coarser tasks keep CPUs busy
+        int submitted = 0;
+        while (submitted < loop) {
+            final int runCount = Math.min(batchSize, loop - submitted);
+            futures.add(executor.submit(new Callable<EptAggregate>() {
+                @Override
+                public EptAggregate call() {
+                    umaSCE_EDU sim = new umaSCE_EDU();
+                    EptAggregate agg = new EptAggregate();
+                    for (int i = 0; i < runCount; i++) {
+                        EPT ept = sim.simulateOnce(uma);
+                        agg.count++;
+                        agg.sumMain += ept.v5main;
+                        agg.sumFold += ept.v5fold;
+                        agg.sumSp += ept.v5sp;
+                        if (ept.v5main + ept.v5fold > agg.highest.v5main + agg.highest.v5fold) {
+                            agg.highest = ept;
+                        }
+                        if (agg.lowest.v5main == 65535 || ept.v5main + ept.v5fold < agg.lowest.v5main + agg.lowest.v5fold) {
+                            agg.lowest = ept;
+                        }
+                        agg.last = ept;
+                    }
+                    return agg;
+                }
+            }));
+            submitted += runCount;
+        }
+
+        int processed = 0;
+        float lastProgress = 0f;
+        try {
+            for (Future<EptAggregate> future : futures) {
+                EptAggregate result = future.get();
+                mergeAggregate(result);
+                processed += result.count;
+                float progress = (float)processed / loop * 100;
+                if (progress - lastProgress >= 0.5f || processed == loop) {
+                    bar.set_progress(progress);
+                    lastProgress = progress;
+                }
+            }
+        } catch (InterruptedException | ExecutionException e) {
+            Thread.currentThread().interrupt();
+            return false;
+        } finally {
+            executor.shutdownNow();
+            bar.set_progress(100);
+        }
+        return true;
+    }
+
+    private void resetEptStats() {
+        eptHighest = new EPT(0, 0, 0);
+        eptLowest = new EPT(65535, 65535, 65535);
+        eptEx = new EPT(0, 0, 0);
+        eptLast = new EPT(0, 0, 0);
+        totalMain = 0;
+        totalFold = 0;
+        totalSp = 0;
+        totalCount = 0;
+    }
+
+    private EPT simulateOnce(umaCore_header uma) {
+        initialize(uma);
+        for (int i = 0; i < 72; i++) {
+            tidy();
+            roundLoop();
+            roundTidy();
+        }
+        return evaluateCurrentEpt();
+    }
+
+    private EPT evaluateCurrentEpt() {
         EPT eptTemp = new EPT();
         switch (cards.get(0).pushType()) {
         case 0:
@@ -506,46 +620,46 @@ public class umaSCE_EDU {
         default:
             break;
         }
+        return eptTemp;
+    }
 
-        //更新平均评分
-        eptEx.v5main += (eptTemp.v5main - eptEx.v5main) / simNum;
-        eptEx.v5fold += (eptTemp.v5fold - eptEx.v5fold) / simNum;
-        eptEx.v5sp += (eptTemp.v5sp - eptEx.v5sp) / simNum;
+    private void updateEptStats(EPT eptTemp, int simNum) {
+        totalCount++;
+        totalMain += eptTemp.v5main;
+        totalFold += eptTemp.v5fold;
+        totalSp += eptTemp.v5sp;
+        eptEx.v5main = (int)(totalMain / totalCount);
+        eptEx.v5fold = (int)(totalFold / totalCount);
+        eptEx.v5sp = (int)(totalSp / totalCount);
 
-        // 更新最高评分
         if (eptTemp.v5main + eptTemp.v5fold > eptHighest.v5main + eptHighest.v5fold) {
             eptHighest = eptTemp;
         }
-        // 更新最低评分 (检查 eptLowest 是否仍为初始最大值)
         if (eptLowest.v5main == 65535 || eptTemp.v5main + eptTemp.v5fold < eptLowest.v5main + eptLowest.v5fold) {
             eptLowest = eptTemp;
         }
         eptLast = eptTemp;
     }
 
-    public boolean run(umaCore_header uma, int loop) {
-        eptHighest = new EPT(0, 0, 0);
-        eptLowest = new EPT(65535, 65535, 65535);
-        eptEx = new EPT(0, 0, 0);
-        eptLast = new EPT(0, 0, 0);
-
-        for (int m = 0; m < loop; m++) {
-            int update_interval = (loop < 100) ? 1 : (loop / 100);
-            if (m % update_interval == 0 || m == loop - 1) {
-                float progress = (float)m / loop * 100;
-                bar.set_progress(progress);
-            }
-
-            initialize(uma);
-            for (int i = 0; i < 72; i++) {
-                tidy();
-                roundLoop();
-                roundTidy();
-            }
-            evalV5(m + 1);
+    private void mergeAggregate(EptAggregate agg) {
+        if (agg == null || agg.count == 0) {
+            return;
         }
-        bar.set_progress(100);
 
-        return true;
+        totalCount += agg.count;
+        totalMain += agg.sumMain;
+        totalFold += agg.sumFold;
+        totalSp += agg.sumSp;
+        eptEx.v5main = (int)(totalMain / totalCount);
+        eptEx.v5fold = (int)(totalFold / totalCount);
+        eptEx.v5sp = (int)(totalSp / totalCount);
+
+        if (agg.highest.v5main + agg.highest.v5fold > eptHighest.v5main + eptHighest.v5fold) {
+            eptHighest = agg.highest;
+        }
+        if (eptLowest.v5main == 65535 || agg.lowest.v5main + agg.lowest.v5fold < eptLowest.v5main + eptLowest.v5fold) {
+            eptLowest = agg.lowest;
+        }
+        eptLast = agg.last;
     }
 }
