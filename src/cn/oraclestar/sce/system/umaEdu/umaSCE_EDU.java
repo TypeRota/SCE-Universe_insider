@@ -12,7 +12,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import cn.oraclestar.sce.system.UI.fmt.rgb;
-import cn.oraclestar.sce.system.indicators.ProgressBar;
+import cn.oraclestar.sce.system.UI.indicators.ProgressBar;
 import cn.oraclestar.sce.system.umaCore.umaCore_core;
 import cn.oraclestar.sce.system.umaCore.umaCore_header;
 

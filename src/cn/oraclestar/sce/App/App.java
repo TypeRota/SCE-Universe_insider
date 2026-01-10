@@ -1,17 +1,11 @@
 package cn.oraclestar.sce.App;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import cn.oraclestar.sce.system.global;
-import cn.oraclestar.sce.system.pages.system;
+import cn.oraclestar.sce.system.modloader.modlist;
+import cn.oraclestar.sce.system.modloader.modloader_main;
 import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
-import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.setManager.setManager_core;
-import cn.oraclestar.sce.system.tools.Json;
 
 /*
 ################################################
@@ -23,6 +17,7 @@ import cn.oraclestar.sce.system.tools.Json;
 #                                              #
 ################################################
 */
+
 
 public class App {
     public static cn.oraclestar.sce.system.router.router_core router = new router_core();
@@ -39,9 +34,26 @@ public class App {
         // temp.put("c","d");
         // System.out.println(json.toJson(temp));
         // System.exit(0);
+        if(args.length > 0)
+        {
+            if(args[0].equals("-mod")){
+                cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",true);
+                modlist mod = new modlist();
+                mod.loadmod();
+            } else {
+                cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",false);
+            }
+        }else {
+            cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",false);
+        }
+        //设置首页
+        router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
+        System.err.println("[Main] 准备启动路由...");
         router.start();
+        // System.out.println("[Main] 路由已关闭。");
 
-    }
+    };
+
     private static void register(){
         try{
             // 添加设置
@@ -101,8 +113,7 @@ public class App {
             router_core.addPage(pages.CALCULATE_V5,new cn.oraclestar.sce.system.pages.calculate_v5());
             router_core.addPage(pages.RESULT,new cn.oraclestar.sce.system.pages.reselt());
             router_core.addPage(pages.V5RECTIFY,new cn.oraclestar.sce.system.pages.v5rectify());
-            //设置首页
-            router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
+            router_core.addPage(pages.MODLIST,new cn.oraclestar.sce.system.pages.modlist());
         } catch(Exception e){
             e.printStackTrace();
         }

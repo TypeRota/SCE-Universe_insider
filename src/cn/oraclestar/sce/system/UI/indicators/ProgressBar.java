@@ -1,4 +1,4 @@
-package cn.oraclestar.sce.system.indicators;
+package cn.oraclestar.sce.system.UI.indicators;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

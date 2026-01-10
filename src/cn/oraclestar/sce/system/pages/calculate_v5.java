@@ -7,7 +7,6 @@ import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.setManager.setManager;
 import cn.oraclestar.sce.system.tools.write_umaCore;
 import cn.oraclestar.sce.system.umaEdu.umaSCE_EDU;
-import cn.oraclestar.sce.system.umaEdu.umaSCE_EDU;
 
 public class calculate_v5 extends router_core {
     private boolean isPass = false;

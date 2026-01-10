@@ -76,4 +76,5 @@ public class pages {
 	public static final short CALCULATE_V5 = 26;
 	//计算结果
 	public static final short RESULT = 24;
+	public static final short MODLIST = 30;
 }
