@@ -1,5 +1,10 @@
 package cn.oraclestar.sce.system.router;
 
+import java.util.Map;
+
+import cn.oraclestar.sce.system.modloader.modlist;
+import cn.oraclestar.sce.system.modloader.modloader_main;
+
 /*
 ################################################
 #                                              #
@@ -12,6 +17,11 @@ package cn.oraclestar.sce.system.router;
 */
 
 public class router_core extends PageManager {
+    public static void innermod(){
+        for(Map.Entry<String,cn.oraclestar.sce.system.modloader.modloader_main> temp : cn.oraclestar.sce.system.modloader.modlist.modlist_core.entrySet()){
+            temp.getValue().innerToPage(_ui,_currentPage);
+        }
+    }
     public short run() throws Exception{
         short nextPage = pages.CURRENT;
         while (nextPage == pages.CURRENT){
@@ -19,8 +29,14 @@ public class router_core extends PageManager {
             _ui.reset();
             buildPage();
             _ui.run();
+            System.err.printf("[Main] 当前页面ID："+String.valueOf(_currentPage)+"\n");
             String input = _ui.getUserInput();
             nextPage = handlePageInput(input);
+            if(nextPage != pages.CURRENT)return nextPage;
+            for(Map.Entry<String,cn.oraclestar.sce.system.modloader.modloader_main> temp : cn.oraclestar.sce.system.modloader.modlist.modlist_core.entrySet()){
+                nextPage = temp.getValue().innerHandle(input,_currentPage);
+                if(nextPage != pages.CURRENT)break;
+            }
         }
         return nextPage;
     }

@@ -192,6 +192,7 @@ public class UI_core extends ui_header {
         if (isBuild)isBuild=false;
     }
     public void insertInput(){
+        cn.oraclestar.sce.system.router.router_core.innermod();
         ensureArticle();
         article.add(new Tiles(type.INPUT,"# ",Color.YELLOW));
         if (isBuild)isBuild=false;

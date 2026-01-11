@@ -2,7 +2,6 @@ package cn.oraclestar.sce.App;
 
 import cn.oraclestar.sce.system.global;
 import cn.oraclestar.sce.system.modloader.modlist;
-import cn.oraclestar.sce.system.modloader.modloader_main;
 import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.setManager.setManager_core;
@@ -22,6 +21,7 @@ import cn.oraclestar.sce.system.setManager.setManager_core;
 public class App {
     public static cn.oraclestar.sce.system.router.router_core router = new router_core();
     public static void main(String[] args) throws Exception {
+        modlist mod = new modlist();
         
         global.getcore();
        
@@ -38,7 +38,6 @@ public class App {
         {
             if(args[0].equals("-mod")){
                 cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",true);
-                modlist mod = new modlist();
                 mod.loadmod();
             } else {
                 cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",false);
