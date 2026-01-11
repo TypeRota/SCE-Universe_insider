@@ -14,13 +14,13 @@ import cn.oraclestar.sce.system.UI.fmt.rgb;
 */
 
 public class Tiles {
-    public Tiles(short type,String text,rgb colorRgb){
+    public Tiles(int type,String text,rgb colorRgb){
         this.type =type;
         this.textContent = text;
         this.color =colorRgb;
     }
     @Deprecated
-    public Tiles(short type,String text){
+    public Tiles(int type,String text){
         this.type =type;
         this.textContent = text;
     }
@@ -35,7 +35,7 @@ public class Tiles {
     * 7-Span
     * 8-无换行选项
     */
-    public short type = 0;
+    public int type = 0;
     public String textContent = "";
     /*
     * 0-无颜色

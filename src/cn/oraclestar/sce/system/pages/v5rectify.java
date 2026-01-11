@@ -34,42 +34,42 @@ public class v5rectify extends router_core {
                 _ui.insertHint("当前状态: { 未校正 }", Color.RED);
             }
             _ui.insertNewLine();
-            _ui.insertOption("速度", (short)100);
+            _ui.insertOption("速度", (int)100);
             _ui.insertText("{ " + Json.toMap((String)setManager.getVaule("v5DefaultSpeed")).get("main").toString() + "(主) " +
             Json.toMap((String)setManager.getVaule("v5DefaultSpeed")).get("sub").toString() + "(副) " +
             Json.toMap((String)setManager.getVaule("v5DefaultSpeed")).get("SP").toString() + "(SP) }");
             
             _ui.insertNewLine();
-            _ui.insertOption("耐力", (short)101);
+            _ui.insertOption("耐力", (int)101);
             _ui.insertText("{ " + Json.toMap((String)setManager.getVaule("v5DefaultStamina")).get("main").toString() + "(主) " +
             Json.toMap((String)setManager.getVaule("v5DefaultStamina")).get("sub").toString() + "(副) " +
             Json.toMap((String)setManager.getVaule("v5DefaultStamina")).get("SP").toString() + "(SP) }");
             
             _ui.insertNewLine();
-            _ui.insertOption("力量", (short)102);
+            _ui.insertOption("力量", (int)102);
             _ui.insertText("{ " + Json.toMap((String)setManager.getVaule("v5DefaultPower")).get("main").toString() + "(主) " +
             Json.toMap((String)setManager.getVaule("v5DefaultPower")).get("sub").toString() + "(副) " +
             Json.toMap((String)setManager.getVaule("v5DefaultPower")).get("SP").toString() + "(SP) }");
             
             _ui.insertNewLine();
-            _ui.insertOption("根性", (short)103);
+            _ui.insertOption("根性", (int)103);
             _ui.insertText("{ " + Json.toMap((String)setManager.getVaule("v5DefaultGuts")).get("main").toString() + "(主) " +
             Json.toMap((String)setManager.getVaule("v5DefaultGuts")).get("sub").toString() + "(副) " +
             Json.toMap((String)setManager.getVaule("v5DefaultGuts")).get("SP").toString() + "(SP) }");
             
             _ui.insertNewLine();
-            _ui.insertOption("智力", (short)104);
+            _ui.insertOption("智力", (int)104);
             _ui.insertText("{ " + Json.toMap((String)setManager.getVaule("v5DefaultWit")).get("main").toString() + "(主) " +
             Json.toMap((String)setManager.getVaule("v5DefaultWit")).get("sub").toString() + "(副) " +
             Json.toMap((String)setManager.getVaule("v5DefaultWit")).get("SP").toString() + "(SP) }");
             
             _ui.insertNewLine();
-            _ui.insertOption("校正全部", (short)1);
-            _ui.insertOptionWithoutNewLine("校正次数 : { ", (short)2);
+            _ui.insertOption("校正全部", (int)1);
+            _ui.insertOptionWithoutNewLine("校正次数 : { ", (int)2);
             _ui.insertText(String.valueOf(rectifyNum) + " }");
             
             _ui.insertNewLine();
-            _ui.insertOption("返回", (short)0);
+            _ui.insertOption("返回", (int)0);
             
             _ui.insertInput();
         } catch (Exception e){
@@ -78,7 +78,7 @@ public class v5rectify extends router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         try
         {

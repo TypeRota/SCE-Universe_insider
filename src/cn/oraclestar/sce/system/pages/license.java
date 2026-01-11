@@ -60,12 +60,12 @@ public class license extends cn.oraclestar.sce.system.router.router_core {
         //_ui.insertText("under certain conditions; type `show c' for details.");
         
         _ui.insertNewLine();
-        _ui.insertOption("查看完整协议", (short)1);
-        _ui.insertOption("返回", (short)0);
+        _ui.insertOption("查看完整协议", (int)1);
+        _ui.insertOption("返回", (int)0);
         _ui.insertInput();
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input.equals("1")) 
         {

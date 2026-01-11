@@ -18,12 +18,12 @@ public class develop extends cn.oraclestar.sce.system.router.router_core {
         try
         {
             _ui.insertTitle("(设置) 开发者");
-            _ui.insertOptionWithoutNewLine("WebUI端口 { ",(short)1);
+            _ui.insertOptionWithoutNewLine("WebUI端口 { ",(int)1);
             _ui.insertSpan(String.valueOf((Integer)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("port")));
             _ui.insertText(" }");
             
             _ui.insertNewLine();
-            _ui.insertOptionWithoutNewLine("返回",(short)0);
+            _ui.insertOptionWithoutNewLine("返回",(int)0);
             _ui.insertNewLine();
             _ui.insertNewLine();
             _ui.insertInput();
@@ -33,7 +33,7 @@ public class develop extends cn.oraclestar.sce.system.router.router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         try{
             if (input.equals("1"))

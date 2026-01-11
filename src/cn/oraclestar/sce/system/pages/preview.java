@@ -17,7 +17,7 @@ public class preview extends cn.oraclestar.sce.system.router.router_core {
     {
         try{
         _ui.insertTitle("(设置) 预览");
-        _ui.insertOptionWithoutNewLine("Declincrease评估 { ", (short)10);
+        _ui.insertOptionWithoutNewLine("Declincrease评估 { ", (int)10);
         if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcDI"))
         {
             _ui.insertText("开 }");
@@ -28,7 +28,7 @@ public class preview extends cn.oraclestar.sce.system.router.router_core {
         }
         
         _ui.insertNewLine();
-        _ui.insertOptionWithoutNewLine("模拟评分(V5) { ", (short)11);
+        _ui.insertOptionWithoutNewLine("模拟评分(V5) { ", (int)11);
         if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV5"))
         {
             _ui.insertText("开 }");
@@ -39,7 +39,7 @@ public class preview extends cn.oraclestar.sce.system.router.router_core {
         }
         
         _ui.insertNewLine();
-        _ui.insertOption("返回", (short)0);
+        _ui.insertOption("返回", (int)0);
         
         _ui.insertNewLine();
         _ui.insertInput();
@@ -49,7 +49,7 @@ public class preview extends cn.oraclestar.sce.system.router.router_core {
 }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input.equals("0"))
         {

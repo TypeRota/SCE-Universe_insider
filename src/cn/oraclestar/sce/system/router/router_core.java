@@ -22,8 +22,8 @@ public class router_core extends PageManager {
             temp.getValue().innerToPage(_ui,_currentPage);
         }
     }
-    public short run() throws Exception{
-        short nextPage = pages.CURRENT;
+    public int run() throws Exception{
+        int nextPage = pages.CURRENT;
         while (nextPage == pages.CURRENT){
             _ui.cls();
             _ui.reset();
@@ -41,7 +41,7 @@ public class router_core extends PageManager {
         return nextPage;
     }
     
-    public void setInitialPage(short id){
+    public void setInitialPage(int id){
         if (_pages.containsKey(id)){
             _currentPage = id;
         }
@@ -61,7 +61,7 @@ public class router_core extends PageManager {
                 if (page == null) {                       // 等同于 it == _pages.end()
                     break;
                 }
-                short nextPage = page.run();              // 调用页面的 run()
+                int nextPage = page.run();              // 调用页面的 run()
                 _currentPage = nextPage;
             }
         }

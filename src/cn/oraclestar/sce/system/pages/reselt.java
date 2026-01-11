@@ -142,17 +142,17 @@ public class reselt extends router_core {
             }
             
             _ui.insertNewLine();
-            _ui.insertOption("修改支援卡名称", (short)1);
-            _ui.insertOption("修改属性", (short)2);
-            _ui.insertOption("重新评估", (short)3);
-            _ui.insertOption("保存预设", (short)4);
-            _ui.insertOption("转到支援卡对比", (short)5);
+            _ui.insertOption("修改支援卡名称", (int)1);
+            _ui.insertOption("修改属性", (int)2);
+            _ui.insertOption("重新评估", (int)3);
+            _ui.insertOption("保存预设", (int)4);
+            _ui.insertOption("转到支援卡对比", (int)5);
             
             _ui.insertNewLine();
-            _ui.insertOption("回到开始界面", (short)6);
+            _ui.insertOption("回到开始界面", (int)6);
             
             _ui.insertNewLine();
-            _ui.insertOption("退出程序", (short)0);
+            _ui.insertOption("退出程序", (int)0);
             
             _ui.insertNewLine();
             _ui.insertInput();
@@ -161,7 +161,7 @@ public class reselt extends router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input.equals("1"))
             {

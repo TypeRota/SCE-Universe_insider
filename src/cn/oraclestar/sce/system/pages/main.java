@@ -18,20 +18,20 @@ public class main extends cn.oraclestar.sce.system.router.router_core {
     @Override
     protected void buildPage() throws Exception{
         _ui.insertTitle(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("homeTitle"));
-        _ui.insertOption("开始", (short)1);
-        _ui.insertOption("设置", (short)2);
-        _ui.insertOption("关于", (short)3);
+        _ui.insertOption("开始", (int)1);
+        _ui.insertOption("设置", (int)2);
+        _ui.insertOption("关于", (int)3);
         if((Boolean)setManager_core.getVaule("mod")){
-            _ui.insertOption("插件设置",(short)4);
+            _ui.insertOption("插件设置",(int)4);
         }
         _ui.insertNewLine();
-        _ui.insertOption("退出", (short)0);
+        _ui.insertOption("退出", (int)0);
         
         _ui.insertNewLine();
         _ui.insertInput();
     };
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input == null) {
             return cn.oraclestar.sce.system.router.pages.CURRENT;

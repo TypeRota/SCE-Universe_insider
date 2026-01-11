@@ -40,7 +40,7 @@ public class welcome extends router_core {
 		_ui.insertInput(true);
     };
     @Override
-    protected short handlePageInput(String input){
+    protected int handlePageInput(String input){
         return pages.MAIN;
     }
 }

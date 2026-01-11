@@ -5,6 +5,6 @@ public interface modloader_main {
     final String version = "";
     void onEnable();
     void onDisable();
-    void innerToPage(cn.oraclestar.sce.system.UI.UI_core ui_core,short now_page);
-    short innerHandle(String Input,short now_page);
+    void innerToPage(cn.oraclestar.sce.system.UI.UI_core ui_core,int now_page);
+    int innerHandle(String Input,int now_page);
 }

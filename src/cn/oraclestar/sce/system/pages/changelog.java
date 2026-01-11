@@ -29,7 +29,7 @@ public class changelog extends cn.oraclestar.sce.system.router.router_core {
         _ui.insertInput(true);
     };
     @Override    
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         return cn.oraclestar.sce.system.router.pages.ABOUT;
     }

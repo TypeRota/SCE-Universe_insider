@@ -39,7 +39,12 @@ public class App {
             if(args[0].equals("-mod")){
                 cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",true);
                 mod.loadmod();
-            } else {
+            } 
+            else if(args[0].equals("-h")||args[0].equals("--help")){
+                System.out.printf("参数：");
+                System.out.printf("     -mod    启用插件功能");
+            }
+            else {
                 cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",false);
             }
         }else {

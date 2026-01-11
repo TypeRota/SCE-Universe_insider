@@ -17,7 +17,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
     {
         try{
             _ui.insertTitle("(设置) 计算");
-            _ui.insertOptionWithoutNewLine("计算总倍率 { ", (short)1);
+            _ui.insertOptionWithoutNewLine("计算总倍率 { ", (int)1);
             if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV2"))
             {
                 _ui.insertText("开 }");
@@ -29,7 +29,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
             }
             
             _ui.insertNewLine();
-            _ui.insertOptionWithoutNewLine("计算期望评分 { ", (short)2);
+            _ui.insertOptionWithoutNewLine("计算期望评分 { ", (int)2);
             if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV3"))
             {
                 _ui.insertText("开 }");
@@ -41,7 +41,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
             }
             
             _ui.insertNewLine();
-            _ui.insertOptionWithoutNewLine("计算期望+评分 { ",(short)3);
+            _ui.insertOptionWithoutNewLine("计算期望+评分 { ",(int)3);
             if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV4"))
             {
                 _ui.insertText("开 }");
@@ -52,7 +52,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
                 _ui.insertText("关 }");
             }
             _ui.insertNewLine();
-            _ui.insertOptionWithoutNewLine("计算模拟育成评分 { ", (short)4);
+            _ui.insertOptionWithoutNewLine("计算模拟育成评分 { ", (int)4);
             if((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV5"))
             {
                 _ui.insertText("开 }");
@@ -60,14 +60,14 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
                 _ui.insertNewLine();
                 if ((Boolean)cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isCalcV5"))
                 {
-                    _ui.insertOption("默认循环次数: { " + String.valueOf((Integer)(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("defaultLoopV5"))) + " }", (short)5);
+                    _ui.insertOption("默认循环次数: { " + String.valueOf((Integer)(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("defaultLoopV5"))) + " }", (int)5);
                     _ui.insertHint("最大循环次数: " + String.valueOf(2147483647), cn.oraclestar.sce.system.UI.Color.GRAY);
                     _ui.insertNewLine();
                     if((Boolean)(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isV5rectify"))){
-                        _ui.insertOption("校正 : { 已校正 }", (short)6);
+                        _ui.insertOption("校正 : { 已校正 }", (int)6);
                     } else 
                     {
-                        _ui.insertOption("校正 : { 未校正 }", (short)6);
+                        _ui.insertOption("校正 : { 未校正 }", (int)6);
                     }
                 }
             }
@@ -77,7 +77,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
             }
             
             _ui.insertNewLine();
-            _ui.insertOption("返回", (short)0);
+            _ui.insertOption("返回", (int)0);
             
             _ui.insertNewLine();
             _ui.insertInput();
@@ -86,7 +86,7 @@ public class calculate extends cn.oraclestar.sce.system.router.router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     { 
         try{
             if (input.equals("1"))

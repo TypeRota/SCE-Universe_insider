@@ -56,17 +56,17 @@ abstract public class ui_header {
     abstract public void insertNewLine();
     
     //color::DEFAULT
-    abstract public void insertOption(String textContent, short index, rgb color);
-    abstract public void insertOption(String textContent, short index);
+    abstract public void insertOption(String textContent, int index, rgb color);
+    abstract public void insertOption(String textContent, int index);
     
     //color::DEFAULT
-    abstract public void insertOptionWithoutNewLine(String textContent, short index, rgb color);
-    abstract public void insertOptionWithoutNewLine(String textContent, short index);
+    abstract public void insertOptionWithoutNewLine(String textContent, int index, rgb color);
+    abstract public void insertOptionWithoutNewLine(String textContent, int index);
     
     public static void insertList(listitem...listitems){
         ensureArticle();
         for (listitem item : listitems){
-            Tiles temp = new Tiles((short)0,"");
+            Tiles temp = new Tiles((int)0,"");
             temp.type = type.LIST;
             temp.textContent = item.textContent;
             temp.color = item.color;

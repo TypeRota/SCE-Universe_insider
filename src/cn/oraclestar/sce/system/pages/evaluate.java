@@ -26,8 +26,8 @@ public class evaluate extends router_core {
     protected void buildPage(){
         try{
             _ui.insertTitle("(开始) " + global_var.uma1.pushName() + "预设");
-            if (isUnique) _ui.insertOption("切换至基础属性", (short)200, Color.GRAY); else _ui.insertOption("切换至固有属性", (short)200, Color.GRAY);
-            _ui.insertOptionWithoutNewLine("类型: ", (short)100);
+            if (isUnique) _ui.insertOption("切换至基础属性", (int)200, Color.GRAY); else _ui.insertOption("切换至固有属性", (int)200, Color.GRAY);
+            _ui.insertOptionWithoutNewLine("类型: ", (int)100);
             switch (global_var.uma1.pushType())
             {
                 case 0:
@@ -52,11 +52,11 @@ public class evaluate extends router_core {
             _ui.insertNewLine();
             if (!isUnique)
                 {
-                _ui.insertOptionWithoutNewLine("友情加成: ", (short)101);
+                _ui.insertOptionWithoutNewLine("友情加成: ", (int)101);
                 _ui.insertText(String.valueOf(global_var.uma1.pushRate("friendshipBonus")));
-                _ui.insertOptionWithoutNewLine("训练加成: ", (short)102);
+                _ui.insertOptionWithoutNewLine("训练加成: ", (int)102);
                 _ui.insertText(String.valueOf(global_var.uma1.pushRate("traningEffect")));
-                _ui.insertOptionWithoutNewLine("干劲加成: ", (short)103);
+                _ui.insertOptionWithoutNewLine("干劲加成: ", (int)103);
                 _ui.insertText(String.valueOf(global_var.uma1.pushRate("moodEffect")));
                 if ((Boolean)setManager_core.getVaule("isShowFriendshipRate"))
                     {
@@ -64,7 +64,7 @@ public class evaluate extends router_core {
                     _ui.insertHint("友情训练倍率 { " + String.valueOf(global_var.uma1.pushEpt("friendshipRate")) + " }", Color.GRAY);
                     _ui.insertNewLine();
                 }
-                _ui.insertOptionWithoutNewLine("得 意 率: ", (short)104);
+                _ui.insertOptionWithoutNewLine("得 意 率: ", (int)104);
                 _ui.insertText(String.valueOf(global_var.uma1.pushRate("specialtyPriority")));
                 if ((Boolean)setManager_core.getVaule("isShowTrueSpecialtyRate"))
                     {
@@ -75,17 +75,17 @@ public class evaluate extends router_core {
                     String.valueOf(global_var.uma1.pushEpt("nonTrainingRate")) + " }",Color.GRAY);
                     _ui.insertNewLine();
                 }
-                _ui.insertOptionWithoutNewLine("初期羁绊: ", (short)105);
+                _ui.insertOptionWithoutNewLine("初期羁绊: ", (int)105);
                 _ui.insertText(String.valueOf(global_var.uma1.pushRate("initalFriendship")));
             }
             else
                 {
-                _ui.insertOptionWithoutNewLine("友情加成: ", (short)101);
+                _ui.insertOptionWithoutNewLine("友情加成: ", (int)101);
                 _ui.insertText(String.valueOf(global_var.uma1.pushUnique("friendshipBonus")));
                 _ui.insertNewLine();
-                _ui.insertOptionWithoutNewLine("训练加成: ", (short)102);
+                _ui.insertOptionWithoutNewLine("训练加成: ", (int)102);
                 _ui.insertText(String.valueOf(global_var.uma1.pushUnique("traningEffect")));
-                _ui.insertOptionWithoutNewLine("干劲加成: ", (short)103);
+                _ui.insertOptionWithoutNewLine("干劲加成: ", (int)103);
                 _ui.insertText(String.valueOf(global_var.uma1.pushUnique("moodEffect")));
                 if ((Boolean)setManager_core.getVaule("isShowFriendshipRate"))
                     {
@@ -93,7 +93,7 @@ public class evaluate extends router_core {
                     _ui.insertHint("友情训练倍率 { " + String.valueOf(global_var.uma1.pushEpt("friendshipRate")) + " }", Color.GRAY);
                     _ui.insertNewLine();
                 }
-                _ui.insertOptionWithoutNewLine("得 意 率: ", (short)104);
+                _ui.insertOptionWithoutNewLine("得 意 率: ", (int)104);
                 _ui.insertText(String.valueOf(global_var.uma1.pushUnique("specialtyPriority")));
                 if ((Boolean)setManager_core.getVaule("isShowTrueSpecialtyRate"))
                     {
@@ -104,21 +104,21 @@ public class evaluate extends router_core {
                     String.valueOf(global_var.uma1.pushEpt("nonTrainingRate")) + " }", Color.GRAY);
                     _ui.insertNewLine();
                 }
-                _ui.insertOptionWithoutNewLine("初期羁绊: ", (short)105);
+                _ui.insertOptionWithoutNewLine("初期羁绊: ", (int)105);
                 _ui.insertText(String.valueOf(global_var.uma1.pushUnique("initalFriendship")));
             }
             _ui.insertNewLine();
-            _ui.insertOptionWithoutNewLine("速度加成: ", (short)111);
+            _ui.insertOptionWithoutNewLine("速度加成: ", (int)111);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("speed")));
-            _ui.insertOptionWithoutNewLine("耐力加成: ", (short)112);
+            _ui.insertOptionWithoutNewLine("耐力加成: ", (int)112);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("stamina")));
-            _ui.insertOptionWithoutNewLine("力量加成: ", (short)113);
+            _ui.insertOptionWithoutNewLine("力量加成: ", (int)113);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("power")));
-            _ui.insertOptionWithoutNewLine("根性加成: ", (short)114);
+            _ui.insertOptionWithoutNewLine("根性加成: ", (int)114);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("guts")));
-            _ui.insertOptionWithoutNewLine("智力加成: ", (short)115);
+            _ui.insertOptionWithoutNewLine("智力加成: ", (int)115);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("wit")));
-            _ui.insertOptionWithoutNewLine("S P 加成: ", (short)116);
+            _ui.insertOptionWithoutNewLine("S P 加成: ", (int)116);
             _ui.insertText(String.valueOf(global_var.uma1.pushBonus("sp")));
             if ((Boolean)setManager_core.getVaule("isShowAllFriendshipRate"))
                 {
@@ -126,20 +126,20 @@ public class evaluate extends router_core {
             }
             _ui.insertNewLine();
             
-            _ui.insertOption("修改支援卡名称",(short)1);
-            _ui.insertOption("清空预设", (short)2);
-            _ui.insertOption("开始评估", (short)3,Color.GREEN);
+            _ui.insertOption("修改支援卡名称",(int)1);
+            _ui.insertOption("清空预设", (int)2);
+            _ui.insertOption("开始评估", (int)3,Color.GREEN);
             
             if ((Boolean)setManager_core.getVaule("isCalcV5"))
                 {
                 _ui.insertNewLine();
-                _ui.insertOptionWithoutNewLine("循环次数: { ", (short)4, Color.GRAY);
+                _ui.insertOptionWithoutNewLine("循环次数: { ", (int)4, Color.GRAY);
                 _ui.insertSpan(String.valueOf((int)(setManager_core.getVaule("defaultLoopV5"))), Color.GRAY);
                 _ui.insertText(" }", Color.GRAY);
             }
             
             _ui.insertNewLine();
-            _ui.insertOption("返回", (short)0);
+            _ui.insertOption("返回", (int)0);
             
             _ui.insertNewLine();
             _ui.insertInput();
@@ -150,7 +150,7 @@ public class evaluate extends router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         try{
             if (input.equals("200"))

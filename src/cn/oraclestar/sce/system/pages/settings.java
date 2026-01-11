@@ -16,21 +16,21 @@ public class settings extends cn.oraclestar.sce.system.router.router_core {
     protected void buildPage()
     {
         _ui.insertTitle("(主界面) 设置");
-        _ui.insertOption("显示", (short)1);
-        _ui.insertOption("计算", (short)2);
-        _ui.insertOption("文件", (short)3);
-        _ui.insertOption("系统", (short)4);
-        _ui.insertOption("预览", (short)5);
-        _ui.insertOption("开发者", (short)6);
+        _ui.insertOption("显示", (int)1);
+        _ui.insertOption("计算", (int)2);
+        _ui.insertOption("文件", (int)3);
+        _ui.insertOption("系统", (int)4);
+        _ui.insertOption("预览", (int)5);
+        _ui.insertOption("开发者", (int)6);
         
         _ui.insertNewLine();
-        _ui.insertOption("返回", (short)0);
+        _ui.insertOption("返回", (int)0);
         
         _ui.insertNewLine();
         _ui.insertInput();
     }
     @Override
-    protected short handlePageInput(String input) 
+    protected int handlePageInput(String input) 
     {
         if (input.equals("1"))
         {

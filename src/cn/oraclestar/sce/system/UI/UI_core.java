@@ -204,13 +204,13 @@ public class UI_core extends ui_header {
         if(isBuild)isBuild=false;
     };
     
-    public void insertOption(String textContent,short index,rgb color){
+    public void insertOption(String textContent,int index,rgb color){
         ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION,fullOption,color));
         if(isBuild)isBuild= false;
     }
-    public void insertOption(String textContent,short index){
+    public void insertOption(String textContent,int index){
         ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION,fullOption,Color.DEFAULT));
@@ -218,13 +218,13 @@ public class UI_core extends ui_header {
     }
     
     //color::DEFAULT
-    public void insertOptionWithoutNewLine(String textContent, short index, rgb color){
+    public void insertOptionWithoutNewLine(String textContent, int index, rgb color){
         ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION_WITHOUT_NEWLINE,fullOption,color));
         if(isBuild)isBuild= false;
     }
-    public void insertOptionWithoutNewLine(String textContent, short index){
+    public void insertOptionWithoutNewLine(String textContent, int index){
         ensureArticle();
         String fullOption = "[" + String.valueOf(index) + "]" + textContent;
         article.add(new Tiles(type.OPTION_WITHOUT_NEWLINE,fullOption,Color.DEFAULT));

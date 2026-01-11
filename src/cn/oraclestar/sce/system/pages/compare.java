@@ -27,7 +27,7 @@ public class compare extends router_core {
         _ui.insertInput();
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         return pages.START;
     }

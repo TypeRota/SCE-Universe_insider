@@ -19,19 +19,19 @@ public class source extends cn.oraclestar.sce.system.router.router_core {
     protected void buildPage()
     {
         _ui.insertTitle("(关于) 源代码");
-        _ui.insertOption("SCE-UNIVERSE", (short)1, Color.GREEN);
-        _ui.insertOption("SCE-CREATION", (short)2);
-        _ui.insertOption("SCE-TRACK", (short)3);
-        _ui.insertOption("SCE-NEXT", (short)4, Color.RED);
+        _ui.insertOption("SCE-UNIVERSE", (int)1, Color.GREEN);
+        _ui.insertOption("SCE-CREATION", (int)2);
+        _ui.insertOption("SCE-TRACK", (int)3);
+        _ui.insertOption("SCE-NEXT", (int)4, Color.RED);
         
         _ui.insertNewLine();
-        _ui.insertOption("返回", (short)0);
+        _ui.insertOption("返回", (int)0);
         
         _ui.insertNewLine();
         _ui.insertInput();
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input.equals("0"))
         {

@@ -17,7 +17,7 @@ public class file extends cn.oraclestar.sce.system.router.router_core {
     {
         try{
             _ui.insertTitle("(设置) 文件");
-            _ui.insertOptionWithoutNewLine("自动保存支援卡 { ", (short)1);
+            _ui.insertOptionWithoutNewLine("自动保存支援卡 { ", (int)1);
             if ((Boolean) cn.oraclestar.sce.system.setManager.setManager_core.getVaule("isAutoSaveCardData"))
             {
                 _ui.insertText("开 }");
@@ -29,7 +29,7 @@ public class file extends cn.oraclestar.sce.system.router.router_core {
             }
             
             _ui.insertNewLine();
-            _ui.insertOption("支援卡默认保存路径", (short)2);
+            _ui.insertOption("支援卡默认保存路径", (int)2);
             _ui.insertHint("影响自动保存时的路径", cn.oraclestar.sce.system.UI.Color.GRAY);
             _ui.insertText("{ " + (String)(cn.oraclestar.sce.system.setManager.setManager_core.getVaule("cardDataSavePath")) + " }");
             
@@ -39,12 +39,12 @@ public class file extends cn.oraclestar.sce.system.router.router_core {
             //_ui.insertText("{ " + ws2s(set1.getSetting<wstring>("cardDataOpenPath")) + " }");
             
             _ui.insertNewLine();
-            _ui.insertOption("配置文件导出路径", (short)3);
+            _ui.insertOption("配置文件导出路径", (int)3);
             _ui.insertHint("影响导出配置文件时的路径", cn.oraclestar.sce.system.UI.Color.GRAY);
             _ui.insertText("{ " + (String) cn.oraclestar.sce.system.setManager.setManager_core.getVaule("settingDataSavePath") + " }");
             
             _ui.insertNewLine();
-            _ui.insertOption("返回", (short)0);
+            _ui.insertOption("返回", (int)0);
             
             _ui.insertNewLine();
             _ui.insertInput();
@@ -53,7 +53,7 @@ public class file extends cn.oraclestar.sce.system.router.router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         try{
             if (input.equals("1"))

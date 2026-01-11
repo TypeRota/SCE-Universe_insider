@@ -22,14 +22,14 @@ public class open extends router_core {
     protected void buildPage()
     {
         _ui.insertTitle("(开始) 打开支援卡");
-        _ui.insertOption("选择支援卡文件", (short)1);
-        _ui.insertOption("返回", (short)0);
+        _ui.insertOption("选择支援卡文件", (int)1);
+        _ui.insertOption("返回", (int)0);
         
         _ui.insertNewLine();
         _ui.insertInput();
     };
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (input .equals( "1")){
             if(read_umaCore.readRes(global.uma1))

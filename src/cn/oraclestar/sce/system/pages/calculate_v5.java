@@ -54,7 +54,7 @@ public class calculate_v5 extends router_core {
         }
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         if (!isPass)
         {

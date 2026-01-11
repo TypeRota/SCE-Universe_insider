@@ -221,23 +221,23 @@ abstract public class umaCore_header {
     public void pushName(String name){name = _basic.name;};
     public String pushName(){return _basic.name;};
     
-    //-> void pushType(short type) const noexcept { type = _basic.type; }
-    //-> short pushType() const noexcept { return _basic.type; }
+    //-> void pushType(int type) const noexcept { type = _basic.type; }
+    //-> int pushType() const noexcept { return _basic.type; }
     public void pushType(int type){type = _basic.type;};
     public int pushType(){return _basic.type;};
     
-    //-> void pushRate(const std::string& attr, short& carrier) const noexcept;
-    //-> short pushRate(const std::string& attr) const noexcept;
+    //-> void pushRate(const std::string& attr, int& carrier) const noexcept;
+    //-> int pushRate(const std::string& attr) const noexcept;
     abstract public void pushRate(String attr,int carrier);
     abstract public int pushRate(String attr);
     
-    //-> void pushUnique(const std::string& attr, short& carrier) const noexcept;
-    //-> short pushUnique(const std::string& attr) const noexcept;
+    //-> void pushUnique(const std::string& attr, int& carrier) const noexcept;
+    //-> int pushUnique(const std::string& attr) const noexcept;
     abstract public void pushUnique(String attr,int carrier);
     abstract public int pushUnique(String attr);
     
-    //-> void pushBonus(const std::string& attr, short& carrier) const noexcept;
-    //-> short pushBonus(const std::string& attr) const noexcept;
+    //-> void pushBonus(const std::string& attr, int& carrier) const noexcept;
+    //-> int pushBonus(const std::string& attr) const noexcept;
     abstract public void pushBonus(String attr,int carrier);
     abstract public int pushBonus(String attr);
     
@@ -250,18 +250,18 @@ abstract public class umaCore_header {
     abstract public float pushEpt(String attr);
     abstract public int pushIntEpt(String attr);
     
-    //-> void pushId(unsigned short& id) const noexcept { id = this->id; };
-    //-> unsigned short pushId() const noexcept { return this->id; };
+    //-> void pushId(unsigned int& id) const noexcept { id = this->id; };
+    //-> unsigned int pushId() const noexcept { return this->id; };
     public void pushId(int id){id = this.id;};
     public int pushId(){return this.id;};
     
     //获取单个属性
     //-> void getName(const std::string& name) noexcept 
-    //-> void getType(short type) noexcept { _basic.type = type; }
-    //-> void getRate(const std::string& attr, const short& value);
-    //-> void getUnique(const std::string& attr, const short& value);
-    //-> void getBonus(const std::string& attr, const short& value);
-    //-> void getId(unsigned short id) noexcept { this->id = id; };
+    //-> void getType(int type) noexcept { _basic.type = type; }
+    //-> void getRate(const std::string& attr, const int& value);
+    //-> void getUnique(const std::string& attr, const int& value);
+    //-> void getBonus(const std::string& attr, const int& value);
+    //-> void getId(unsigned int id) noexcept { this->id = id; };
     public void getName(String name) 
     { 
         _basic.name = name; 

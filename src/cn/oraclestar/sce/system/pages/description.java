@@ -41,7 +41,7 @@ public class description extends cn.oraclestar.sce.system.router.router_core {
         _ui.insertInput(true);
     }
     @Override
-    protected short handlePageInput(String input)
+    protected int handlePageInput(String input)
     {
         return pages.ABOUT;
     }
