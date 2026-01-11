@@ -1,8 +1,0 @@
-[Main] 准备启动路由...
-[Main] 当前页面ID：1
-Exception in thread "main" java.lang.Exception: ResManager.setManager: 未定义的设置 - mod
-	at cn.oraclestar.sce.system.setManager.setManager.getVaule(setManager.java:178)
-	at cn.oraclestar.sce.system.pages.main.buildPage(main.java:24)
-	at cn.oraclestar.sce.system.router.router_core.run(router_core.java:30)
-	at cn.oraclestar.sce.system.router.router_core.start(router_core.java:64)
-	at cn.oraclestar.sce.App.App.main(App.java:56)

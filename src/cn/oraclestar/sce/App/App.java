@@ -41,8 +41,8 @@ public class App {
                 mod.loadmod();
             } 
             else if(args[0].equals("-h")||args[0].equals("--help")){
-                System.out.printf("参数：");
-                System.out.printf("     -mod    启用插件功能");
+                System.out.printf("参数：\n");
+                System.out.printf("     -mod    启用插件功能\n");
                 System.exit(1);
             }
             else {
