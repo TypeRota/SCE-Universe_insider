@@ -19,13 +19,16 @@ public class modlist extends router_core {
         _ui.insertNewLine();
         if(!cn.oraclestar.sce.system.modloader.modlist.modlist_List.isEmpty())
         {
-            for(Map.Entry<String,Map<String,String>> modItem : cn.oraclestar.sce.system.modloader.modlist.modlist_List.entrySet()){
-                Map<String,String> modItem2 = modItem.getValue();
-                for(Map.Entry<String,String> modItem3 : modItem2.entrySet())
+            for(Map.Entry<String,Map<String,Map<String,String>>> modItem : cn.oraclestar.sce.system.modloader.modlist.modlist_List.entrySet()){
+                Map<String,Map<String,String>> modTemp = modItem.getValue();
+                for(Map.Entry<String,Map<String,String>> modItem2 : modTemp.entrySet())
                 {
-                    _ui.insertSpan(modItem.getKey()+"  "+modItem3.getKey()+"  "+modItem3.getValue());
-                    // _ui.insertSpan();
-                    _ui.insertNewLine();
+                    Map<String,String> modTemp2 = modItem2.getValue();
+                    for(Map.Entry<String,String> modItem3 : modTemp2.entrySet()){
+                        _ui.insertSpan(modItem.getKey()+"  "+modItem2.getKey()+"  "+modItem3.getKey()+"  "+modItem3.getValue());
+                        // _ui.insertSpan();
+                        _ui.insertNewLine();
+                    }
                 }
             }
         }

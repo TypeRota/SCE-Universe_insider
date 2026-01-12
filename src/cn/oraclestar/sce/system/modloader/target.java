@@ -11,4 +11,5 @@ public @interface target {
     String name();
     String author() default "未知";
     String version() default "1.0.0";
+    String Description() default "None";
 }

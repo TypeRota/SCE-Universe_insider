@@ -10,7 +10,7 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 public class modlist {
-    public static Map<String,Map<String,String>> modlist_List = new HashMap<String,Map<String,String>>();
+    public static Map<String,Map<String,Map<String,String>>> modlist_List = new HashMap<>();
     public static Map<String,cn.oraclestar.sce.system.modloader.modloader_main> modlist_core = new HashMap<String,cn.oraclestar.sce.system.modloader.modloader_main>();
     public void loadmod(){
         File mod_folder = new File("plugins");
@@ -41,21 +41,13 @@ public class modlist {
                                     plugin.onEnable();                                  
                                     target info = plugin.getClass().getAnnotation(target.class);
                                     Map<String,String> temp  = new HashMap<>();
+                                    Map<String,Map<String,String>> temp2 = new HashMap<>();
                                     String name = "未知扩展",author="未知作者",version="未知版本";
                                     if(info !=null){
-                                        if(info.author() != null){
-                                            author = info.author();
-                                            temp.put(info.author(),"未知版本");
-                                            if(info.version() != null){
-                                                temp.put(info.author(),info.version());
-                                                version=info.version();
-                                            }
-                                            if(info.name()==null){
-                                                modlist_List.put("未知扩展",temp);
-                                            } else {
-                                                modlist_List.put(info.name(),temp);
-                                                name=info.name();
-                                            }
+                                        if(!info.name().isEmpty()){
+                                            temp.put(info.version(),info.Description());
+                                            temp2.put(info.author(),temp);
+                                            modlist_List.put(info.name(),temp2);
                                         }
                                     }
                                     modlist_core.put(info.name(),plugin);
