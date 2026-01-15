@@ -28,11 +28,22 @@ public class modlist {
                     );
                     try(JarFile jarFile = new JarFile(file)){
                         Enumeration<JarEntry> entries = jarFile.entries();
-
+                        
                         while(entries.hasMoreElements()){
                             JarEntry entry = entries.nextElement();
                             String entryName = entry.getName();
-                            if(entryName.endsWith(".class")){
+                            if (!entryName.endsWith(".class")) continue;
+                            if (entryName.contains("module-info")) continue;
+                            if (entryName.startsWith("META-INF/")) continue; // 忽略多版本类和元数据
+                            
+                            // 忽略常见的 UI 库和系统库包名
+                            if (entryName.startsWith("com/formdev/") || // FlatLaf 
+                            entryName.startsWith("org/apache/") || 
+                            entryName.startsWith("com/google/") ||
+                            entryName.startsWith("javax/")) {
+                                continue;
+                            }
+                            if(entryName.endsWith(".class") && !entryName.contains("module-info")){
                                 String className = entryName.replace("/",".").substring(0,entryName.length()-6);
                                 Class<?> clazz = loader.loadClass(className);
                                 if(cn.oraclestar.sce.system.modloader.modloader_main.class.isAssignableFrom(clazz) && !clazz.isInterface()){
@@ -51,7 +62,7 @@ public class modlist {
                                         }
                                     }
                                     modlist_core.put(info.name(),plugin);
-                                    System.err.println("[ModLoader] Mod信息 "+name+" "+author+" "+version);
+                                    System.err.println("[ModLoader] Mod信息 "+info.name()+" "+info.author()+" "+info.version());
                                     // if(info != null)
                                     // {
                                     //     temp.put(info.author(),info.version());
