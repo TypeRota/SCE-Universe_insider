@@ -2,6 +2,7 @@ package cn.oraclestar.sce.App;
 
 import cn.oraclestar.sce.system.global;
 import cn.oraclestar.sce.system.modloader.modlist;
+import cn.oraclestar.sce.system.pages.errorloader;
 import cn.oraclestar.sce.system.router.pages;
 import cn.oraclestar.sce.system.router.router_core;
 import cn.oraclestar.sce.system.setManager.setManager_core;
@@ -38,6 +39,7 @@ public class App {
         {
             if(args[0].equals("-mod")){
                 cn.oraclestar.sce.system.setManager.setManager_core.addSet("mod",true);
+                mod._loadmod();
                 mod.loadmod();
             } 
             else if(args[0].equals("-h")||args[0].equals("--help")){
@@ -53,6 +55,11 @@ public class App {
         }
         //设置首页
         router.setInitialPage(cn.oraclestar.sce.system.router.pages.WELCOME);
+        System.err.printf("[Main]：加载设置\n");
+        if(!setManager_core.LoadSettings()){
+            router_core.addPage(pages.ERRORLOADER,new errorloader());
+            router.setInitialPage(pages.ERRORLOADER);
+        }
         System.err.println("[Main] 准备启动路由...");
         router.start();
         // System.out.println("[Main] 路由已关闭。");

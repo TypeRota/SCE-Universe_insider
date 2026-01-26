@@ -77,4 +77,5 @@ public class pages {
 	//计算结果
 	public static final int RESULT = 24;
 	public static final int MODLIST = 30;
+	public static final int ERRORLOADER = 40;
 }

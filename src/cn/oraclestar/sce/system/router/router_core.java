@@ -4,6 +4,7 @@ import java.util.Map;
 
 import cn.oraclestar.sce.system.modloader.modlist;
 import cn.oraclestar.sce.system.modloader.modloader_main;
+import cn.oraclestar.sce.system.setManager.setManager_core;
 
 /*
 ################################################
@@ -28,6 +29,8 @@ public class router_core extends PageManager {
             _ui.cls();
             _ui.reset();
             buildPage();
+            System.err.printf("[Settings]: 写入设置\n");
+            setManager_core.SaveSettings();
             _ui.run();
             System.err.printf("[Main] 当前页面ID："+String.valueOf(_currentPage)+"\n");
             String input = _ui.getUserInput();

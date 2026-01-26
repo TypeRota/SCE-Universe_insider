@@ -1,6 +1,15 @@
 package cn.oraclestar.sce.system.setManager;
 
+import java.beans.XMLDecoder;
+import java.beans.XMLEncoder;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /*
@@ -14,6 +23,7 @@ import java.util.Map;
 */
 
 public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map {
+    public static String ErrorMassger = null;
     protected static void inputSet(int type,Map<String,?> tempMap){
         if(type == cn.oraclestar.sce.system.setManager.type.string){
             cn.oraclestar.sce.system.setManager.list_String_Map.temp_maps.add((Map<String,String>)tempMap);
@@ -58,39 +68,58 @@ public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map 
     }
     
     public static void RemoveSet(String key){
-        for(Map<String,Integer> map : cn.oraclestar.sce.system.setManager.list_Int_Map.temp_maps){
-            if(map == null) continue;
-            map.remove(key);
-        }
-        for(Map<String,String> map : cn.oraclestar.sce.system.setManager.list_String_Map.temp_maps){
-            if(map == null) continue;
-            map.remove(key);
-        }
-        for(Map<String,Boolean> map : cn.oraclestar.sce.system.setManager.list_Boolen_Map.temp_maps){
-            if(map == null) continue;
-            map.remove(key);
-        }
-        
+        // for(Map<String,Integer> map : cn.oraclestar.sce.system.setManager.list_Int_Map.temp_maps){
+        //     if(map == null) continue;
+        //     map.remove(key);
+        // }
+        // for(Map<String,String> map : cn.oraclestar.sce.system.setManager.list_String_Map.temp_maps){
+        //     if(map == null) continue;
+        //     map.remove(key);
+        // }
+        // for(Map<String,Boolean> map : cn.oraclestar.sce.system.setManager.list_Boolen_Map.temp_maps){
+        //     if(map == null) continue;
+        //     map.remove(key);
+        // }
+        cn.oraclestar.sce.system.setManager.list_Int_Map.temp_maps.removeIf(map -> map != null && map.containsKey(key));
+        cn.oraclestar.sce.system.setManager.list_String_Map.temp_maps.removeIf(map -> map != null && map.containsKey(key));
+        cn.oraclestar.sce.system.setManager.list_Boolen_Map.temp_maps.removeIf(map -> map != null && map.containsKey(key));
     }
     public static void changeVaule(String key,Object vaule) throws Exception{
-        cn.oraclestar.sce.system.setManager.setManager_core.RemoveSet(key);
-        if(vaule instanceof Integer){
-            Map<String,Integer> temp_Map = new HashMap<>();
-            temp_Map.put(key,(Integer)vaule);
-            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.Int,temp_Map);
-            return;
-        } else if (vaule instanceof String){
-            Map<String,String> temp_Map = new HashMap<>();
-            temp_Map.put(key,(String)vaule);
-            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.string,temp_Map);
-            return;
-        } else if (vaule instanceof Boolean){
-            Map<String,Boolean> temp_Map = new HashMap<>();
-            temp_Map.put(key,(Boolean)vaule);
-            cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.bool,temp_Map);
-            return;
+        // cn.oraclestar.sce.system.setManager.setManager_core.RemoveSet(key);
+        // if(vaule instanceof Integer){
+        //     Map<String,Integer> temp_Map = new HashMap<>();
+        //     temp_Map.put(key,(Integer)vaule);
+        //     cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.Int,temp_Map);
+        //     return;
+        // } else if (vaule instanceof String){
+        //     Map<String,String> temp_Map = new HashMap<>();
+        //     temp_Map.put(key,(String)vaule);
+        //     cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.string,temp_Map);
+        //     return;
+        // } else if (vaule instanceof Boolean){
+        //     Map<String,Boolean> temp_Map = new HashMap<>();
+        //     temp_Map.put(key,(Boolean)vaule);
+        //     cn.oraclestar.sce.system.setManager.setManager_core.inputSet(cn.oraclestar.sce.system.setManager.type.bool,temp_Map);
+        //     return;
+        // }
+        // throw(new Exception("resManager.setManager: No any key found of " + key));
+        boolean updated = false;
+        if (vaule instanceof Integer) {
+            for (Map<String, Integer> map : cn.oraclestar.sce.system.setManager.list_Int_Map.temp_maps) {
+                if (map.containsKey(key)) { map.put(key, (Integer) vaule); updated = true; break; }
+            }
+        } else if (vaule instanceof String) {
+            for (Map<String, String> map : cn.oraclestar.sce.system.setManager.list_String_Map.temp_maps) {
+                if (map.containsKey(key)) { map.put(key, (String) vaule); updated = true; break; }
+            }
+        } else if (vaule instanceof Boolean) {
+            for (Map<String, Boolean> map : cn.oraclestar.sce.system.setManager.list_Boolen_Map.temp_maps) {
+                if (map.containsKey(key)) { map.put(key, (Boolean) vaule); updated = true; break; }
+            }
         }
-        throw(new Exception("resManager.setManager: No any key found of " + key));
+        if (!updated) {
+            addSet(key, vaule);
+        }
     };
     public static void addSet(String key,Object vaule) throws Exception{
         // check
@@ -189,6 +218,55 @@ public class setManager implements list_Boolen_Map,list_Int_Map,list_String_Map 
                         maps.put(key,true);
                     }
                 }
+            }
+        }
+    }
+    public static void SaveSettings(){
+        try(XMLEncoder encoder = new XMLEncoder(new BufferedOutputStream(new FileOutputStream("settings.xml")))){
+            encoder.writeObject(list_String_Map.temp_maps);
+            encoder.writeObject(list_Int_Map.temp_maps);
+            encoder.writeObject(list_Boolen_Map.temp_maps);
+            encoder.flush();
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    public static Boolean LoadSettings() throws Exception{
+        File file = new File("settings.xml");
+        if (!file.exists()) return false;
+        try(XMLDecoder decoder = new XMLDecoder(new BufferedInputStream(new FileInputStream("settings.xml")))){
+            Object sData = decoder.readObject();
+            if(sData instanceof List){
+                mergeMaps(list_String_Map.temp_maps,(List<Map<String,String>>) sData);
+            }
+
+            Object iData = decoder.readObject();
+            if (iData instanceof List) {
+                mergeMaps(list_Int_Map.temp_maps, (List<Map<String, Integer>>) iData);
+            }
+
+            Object bData = decoder.readObject();
+            if (bData instanceof List) {
+                mergeMaps(list_Boolen_Map.temp_maps, (List<Map<String, Boolean>>) bData);
+            }
+            
+            System.err.println("[Settings] 成功从文件合并配置数据");
+            return true;
+        } catch (Exception e){
+            e.printStackTrace();
+            ErrorMassger = e.getMessage();
+            System.err.println("[Settings] 加载失败或文件格式损坏，将维持当前内存状态");
+            return false;
+        }
+    }
+    private static <T> void mergeMaps(List<Map<String, T>> currenList, List<Map<String, T>> loadedList) {
+        if (loadedList == null) return;
+        int size = Math.min(currenList.size(), loadedList.size());
+        for (int i = 0; i < size; i++) {
+            Map<String, T> currentMap = currenList.get(i);
+            Map<String, T> loadedMap = loadedList.get(i);
+            if (currentMap != null && loadedMap != null) {
+                currentMap.putAll(loadedMap);
             }
         }
     }
